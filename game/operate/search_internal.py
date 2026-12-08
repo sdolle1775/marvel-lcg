@@ -16,6 +16,7 @@ class SearchInternal:
                                 full_search_display_faces: Sequence['CardFace']=(),
                                 full_search_decks: Sequence['Deck']=(),
                                 force_full_search_prompt: bool=False,
+                                legacy_same_name_search: bool=False,
                                 ) -> List[TC]:
 
         from game.card.face.card_face import CardFace
@@ -35,13 +36,15 @@ class SearchInternal:
         else:
             check_faces_deck: Dict[str, Deck] = {}
             for face in legal_faces:
-                face_name = face.name
-                if face_name in check_faces_deck:
-                    if check_faces_deck[face_name] != face.card.area:
+                # A shared title (or even subtitle) does not make different
+                # card definitions interchangeable, e.g. the two Wasp allies.
+                face_id = face.name if legacy_same_name_search else face.paper.card_id
+                if face_id in check_faces_deck:
+                    if check_faces_deck[face_id] != face.card.area:
                         skip_choose = False
                         break
                 else:
-                    check_faces_deck[face_name] = face.card.area
+                    check_faces_deck[face_id] = face.card.area
                     if len(check_faces_deck.keys()) > 1:
                         skip_choose = False
                         break

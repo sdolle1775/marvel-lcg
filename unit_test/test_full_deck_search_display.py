@@ -39,6 +39,7 @@ def make_deck(card_count=3, *, object_id_start=1, **kwargs):
     deck.faces = [
         SimpleNamespace(
             name=f"Card {index + 1}",
+            paper=SimpleNamespace(card_id=f"test_{index + 1}"),
             card=SimpleNamespace(
                 area=deck,
                 object_id=object_id_start + index,
@@ -52,6 +53,7 @@ def make_deck(card_count=3, *, object_id_start=1, **kwargs):
 def make_effect(*, legacy=False, current_step_id=0):
     scene = SimpleNamespace(
         UseLegacyFullSearchPrompt=MagicMock(return_value=legacy),
+        UseLegacySameNameSearch=MagicMock(return_value=False),
     )
     replay = SimpleNamespace(current_step_id=current_step_id)
     world = SimpleNamespace(
@@ -357,6 +359,7 @@ class TestFullDeckSearchDisplay(unittest.TestCase):
         deck = make_deck()
         for face in deck.faces:
             face.name = "Duplicate"
+            face.paper.card_id = "same_card"
         legal = deck.Get(True)[:2]
 
         result, player, controller, _, _ = self.run_internal_search(
@@ -389,6 +392,31 @@ class TestFullDeckSearchDisplay(unittest.TestCase):
                     deck.Get(True),
                 )
                 self.assertFalse(captured["force_choose"])
+
+    def test_distinct_same_name_cards_in_one_pile_require_a_choice(self):
+        for is_discards in (False, True):
+            with self.subTest(is_discards=is_discards):
+                deck = make_deck(card_count=2, is_discards=is_discards)
+                for face in deck.faces:
+                    face.name = "Wasp"
+                    # Even identical subtitles cannot identify a card version.
+                    face.paper.subtitle = "Same subtitle"
+                legal = deck.Get(True)
+                result, player, _, _, _ = self.run_internal_search(
+                    legal, selected_faces=[legal[1]],
+                )
+                player.AskChooseSelect.assert_called_once()
+                self.assertEqual(result, [legal[1]])
+
+    def test_identical_card_definitions_in_different_piles_require_a_choice(self):
+        deck = make_deck(card_count=1)
+        discard = make_deck(card_count=1, is_discards=True, object_id_start=10)
+        legal = deck.Get(True) + discard.Get(True)
+        result, player, _, _, _ = self.run_internal_search(
+            legal, selected_faces=[legal[1]],
+        )
+        player.AskChooseSelect.assert_called_once()
+        self.assertEqual(result, [legal[1]])
 
     def test_multiple_matches_keep_the_original_choice(self):
         deck = make_deck()

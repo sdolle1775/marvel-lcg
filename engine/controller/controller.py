@@ -243,6 +243,7 @@ class Controller:
 
         while True:
             user_input = ''
+            restoring_replay_input = False
 
             if not user_input:
                 # if controller_manager.replay.replay_step_id >= controller_manager.skip.skip_to or not replay_input:
@@ -258,6 +259,7 @@ class Controller:
 
                 if (controller_manager.skip.is_skipping or controller_manager.replay.replay_step_id < controller_manager.skip.skip_to) and replay_input:
                     user_input = convert_fallthrough_input
+                    restoring_replay_input = True
                     Log.DebugSilent("FAST_UNDO", f'{controller_manager.replay.current_step_id}, {user_input}, {len(effect_list)}')
                     
                     # Hack fix quickstrike
@@ -363,6 +365,7 @@ class Controller:
                         message.world.render.PresentForceNoWait()
                         continue
                     user_input = convert_fallthrough_input
+                    restoring_replay_input = True
                     controller_manager.console.SetCommand(replay_debug_cmd, message.world)
                     if controller_manager.console.Execute(message.GetReplayText(), message.world, effect_list):
                         return None, True
@@ -484,6 +487,11 @@ class Controller:
                 from core.lib.beep import Beep
                 Beep.Warning()
                 Log.Debug(CATEGORY_NAME, f'Input:  {user_input}')
+
+        if not restoring_replay_input and not controller_manager.replay.is_replay:
+            # A live choice after undo starts a new branch, even if the player
+            # repeats the recorded action. Its searches use the corrected rules.
+            message.world.scene.EndLegacySameNameSearch(controller_manager.replay.current_step_id)
 
         operation = OperationDescriptor(
             controller_manager.replay.current_step_id,

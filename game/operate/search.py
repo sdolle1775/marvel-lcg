@@ -400,6 +400,10 @@ class Search:
                 full_search_decks if legacy_full_search_prompt else []
             ),
             force_full_search_prompt=legacy_full_search_prompt,
+            legacy_same_name_search=bool(
+                scene and controller_manager and
+                scene.UseLegacySameNameSearch(controller_manager.replay.current_step_id)
+            ),
         )
 
     @staticmethod

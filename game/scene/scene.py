@@ -24,7 +24,7 @@ METADATA_KEY_BOOL = Literal[
 ]
 
 METADATA_KEY_INT = Literal[
-    "seed", "legacy_full_search_prompt_end_step"
+    "seed", "legacy_full_search_prompt_end_step", "legacy_same_name_search_end_step"
 ]
 
 METADATA_KEY_STR = Literal[
@@ -182,6 +182,7 @@ class Scene:
     def UpdateVersion(self):
         self.campaign.UpdateVersion()
         self.MigrateFullSearchDisplayRule()
+        self.MigrateSameNameSearch()
         self.MigrateAttachedHealthFlip()
         self.MigrateAttachedHealthSwap()
         self.MigrateGodOfLiesShatterTotal()
@@ -253,6 +254,23 @@ class Scene:
         return current_step_id < self.GetMetadataInt(
             "legacy_full_search_prompt_end_step"
         )
+
+    def MigrateSameNameSearch(self) -> None:
+        if "legacy_same_name_search_end_step" not in self.metadata:
+            # Old searches automatically selected different cards sharing a
+            # title. Reproduce those recorded results without inserting choices
+            # into history. New games start with an empty legacy segment.
+            self.SetMetadataInt("legacy_same_name_search_end_step", len(self.inputs))
+
+    def UseLegacySameNameSearch(self, current_step_id: int) -> bool:
+        end_step = self.GetMetadataInt("legacy_same_name_search_end_step")
+        # The controller records an action before resolving its searches, so
+        # the last recorded action must also finish under the legacy behavior.
+        return end_step > 0 and current_step_id <= end_step
+
+    def EndLegacySameNameSearch(self, current_step_id: int) -> None:
+        if self.UseLegacySameNameSearch(current_step_id):
+            self.SetMetadataInt("legacy_same_name_search_end_step", current_step_id)
 
     def MigrateAttachedHealthFlip(self) -> None:
         if ATTACHED_HEALTH_FLIP_RULE in self.rules:
