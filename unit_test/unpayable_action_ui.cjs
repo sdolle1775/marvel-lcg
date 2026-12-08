@@ -4,6 +4,7 @@ const vm = require('node:vm');
 const createClient = require('./shuri_optional_discard_ui.cjs');
 const fixture = process.argv[3] ? JSON.parse(fs.readFileSync(process.argv[3], 'utf8')) : null;
 const context = createClient(process.argv[2], fixture);
+let submittedCommand;
 vm.runInContext(`
     Effect.updateHighLight = () => {};
     Button.clean = () => {};
@@ -33,7 +34,27 @@ vm.runInContext(`
         Effect.setOptions();
     }
 `, context);
-if (fixture) {
+if (fixture?.playable_card) {
+    vm.runInContext(`
+        for (const autoTarget of [false, true]) {
+            for (const autoActivate of [false, true]) {
+                prepare(fixtures.ask, fixtures.cards, autoTarget, autoActivate);
+                assert.equal(Effect.response_json_ask.options[0].failure_reason, '',
+                    'Ignoring an event cost through Claws must not block the event');
+                Effect.update();
+                if (!submissions.length) {
+                    Effect.onCardClick(element(fixtures.playable_card), false);
+                    Effect.update();
+                }
+                if (!submissions.length) Button.doBtnOk();
+                assert.equal(submissions.length, 1, 'The selected event must be submitted exactly once');
+                assert.deepEqual(Array.from(submissions[0].resources), [],
+                    'An ignored cost does not require resource cards');
+            }
+        }
+    `, context);
+    submittedCommand = vm.runInContext('submissions[0]', context);
+} else if (fixture) {
     vm.runInContext(`
         for (const autoTarget of [false, true]) {
             for (const autoActivate of [false, true]) {
@@ -90,6 +111,8 @@ if (fixture) {
             [{0: {cost: '2', rule: [], payment: []}}, false],
             [{0: {cost: 'B|2', rule: [], payment: []}}, false],
             [{0: {cost: '0', rule: [], payment: []}}, true],
+            [{0: {cost: '*', rule: [], payment: []}}, true],
+            [{0: {cost: 'R|*', rule: [], payment: []}}, true],
             [{0: {cost: 'R|0', rule: [], payment: []}}, true],
             [{0: {cost: 'R', rule: ['UpTo'], payment: []}}, true],
             [{0: {cost: 'R', rule: [], payment: [{90: 'G'}]}}, true],
@@ -114,6 +137,8 @@ if (fixture) {
         }
         for (const payment of [
             {cost: '0', rule: [], payment: []},
+            {cost: '*', rule: [], payment: []},
+            {cost: 'R|*', rule: [], payment: []},
             {cost: 'R|0', rule: [], payment: []},
             {cost: 'R', rule: ['UpTo'], payment: []},
         ]) {
@@ -125,4 +150,4 @@ if (fixture) {
         }
     `, context);
 }
-console.log(JSON.stringify({ok: true}));
+console.log(JSON.stringify({ok: true, ...(submittedCommand ? {command: submittedCommand} : {})}));

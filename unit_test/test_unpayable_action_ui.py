@@ -1,4 +1,4 @@
-"""Issue #141: unavailable resources must not turn into an unpaid action."""
+"""Issues #141/#153: block unpayable actions while allowing ignored costs."""
 import contextlib
 import io
 import json
@@ -7,11 +7,14 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from engine import Engine
+from engine.lib import Ver
 from engine.log import Log, Notify
 from cards.database import CardsDB
+from game.scene import SceneLoader
+from game.scene.replay.operation import CommandDescriptor
 from game.test.headless import HeadlessDeviceManager
 from game.test.v18_timing_harness import initialize_database, run_scene_with_devices, validate_file
 from game.world.world_render import WorldRender
@@ -63,7 +66,9 @@ class TestUnpayableActionUI(unittest.TestCase):
               patch.object(Log, 'Warn') as warnings, patch.object(Notify, 'Game') as notices):
             game = run_scene_with_devices(scene, devices, load_type='InTesting')
         errors.assert_not_called()
-        warnings.assert_not_called()
+        expected_warnings = [call('VERSION', f'Version {scene.version} is lower than last version {Ver.version}')] \
+            if Ver(scene.version) < Ver.version else []
+        self.assertEqual(warnings.call_args_list, expected_warnings)
         notices.assert_not_called()
         # Re-recorded with Bodega's printed "is attacked" trigger. The same
         # player decisions still reach the reported unpaid-action position.
@@ -90,6 +95,85 @@ class TestUnpayableActionUI(unittest.TestCase):
 
     def test_payment_submission_and_availability_matrix(self):
         self.assertEqual(self.run_client(), {'ok': True})
+
+    def test_wolverine_claws_plays_attack_with_no_resource_cards_through_client(self):
+        for timing in ('v18_timing', 'no_v18_timing'):
+            with self.subTest(timing=timing):
+                scene = SceneLoader.NewScene('rhino', None, ['wolverine'], 153)
+                scene.rules = ['v16_all', timing]
+                setup = iter([
+                    'puzzle.ClearHand()',
+                    'puzzle.ChangeFormFor(0, "Hero")',
+                    'puzzle.Tough("Rhino")',
+                    'puzzle.CreateHandCards("35008")',
+                ])
+                activated = False
+                played = []
+
+                def choose(prompt):
+                    nonlocal activated
+                    world = Engine.game.world
+                    player = world.GetFirstPlayer()
+                    cards = world.object_manager.card_dict
+                    if prompt.event_name == 'WhenPlayerInTurn':
+                        command = next(setup, None)
+                        if command:
+                            Engine.game.controller_manager.console.SetCommand(command, world)
+                            return CommandDescriptor()
+                        if activated:
+                            return None
+                        activated = True
+                        claws = next(o for o in prompt.options
+                                     if cards[o['bind_id']].face.paper.card_id == '35002')
+                        event = player.hand_cards.Get()[0]
+                        self.assertEqual(event.paper.card_id, '35008')
+                        self.assertEqual(player.hand_cards.GetSize(), 1)
+                        return CommandDescriptor(HeadlessDeviceManager._DescriptorId(claws),
+                                                 [str(event.card.object_id)], [])
+                    if prompt.event_name == 'WhenPlayerLikeInTurn':
+                        option = next(o for o in prompt.options if o['name'] == 'Play')
+                        self.assertEqual(list(option['target_payment'].values()),
+                                         [{'cost': '*', 'payment': [], 'rule': []}])
+                        fixture = dict(
+                            ask=dict(options_json=json.dumps(prompt.options),
+                                     ability_type=prompt.ability_type, event_name=prompt.event_name,
+                                     show_cancel=prompt.show_cancel),
+                            cards=[dict(id=card.object_id, card_id=card.face.paper.card_id,
+                                        control_player=0, resources=[],
+                                        effects=[o['id'] for o in prompt.options
+                                                 if o['bind_id'] == card.object_id])
+                                   for card in cards.values()],
+                            playable_card=option['bind_id'],
+                        )
+                        result = self.run_client(fixture)
+                        self.assertTrue(result['ok'])
+                        played.append(result['command'])
+                        return CommandDescriptor(**result['command'])
+                    return (CommandDescriptor() if prompt.show_cancel
+                            else HeadlessDeviceManager._DefaultChoice(prompt))
+
+                devices = HeadlessDeviceManager(choice_provider=choose)
+                with (contextlib.redirect_stdout(io.StringIO()),
+                      patch('game.test.v18_timing_harness.initialize_database'),
+                      patch.object(WorldRender, 'ErrorOccurred') as errors,
+                      patch.object(Log, 'Warn') as warnings,
+                      patch.object(Notify, 'Game') as notices):
+                    game = run_scene_with_devices(scene, devices)
+                errors.assert_not_called()
+                warnings.assert_not_called()
+                notices.assert_not_called()
+                self.assertEqual(len(played), 1)
+                self.assertEqual(devices.stopped_prompt.event_name, 'WhenPlayerInTurn')
+                player = game.world.GetFirstPlayer()
+                hero = player.GetHero()
+                villain = game.world.GetScenario().area_villain.Get()[0]
+                self.assertEqual(hero.health, hero.max_health - 2)
+                self.assertEqual(villain.health, villain.max_health - 4)
+                self.assertFalse(villain.IsTough())
+                self.assertIn('35008', [face.paper.card_id for face in player.discard_pile.Get()])
+                claws = next(card.face for card in game.world.object_manager.card_dict.values()
+                             if card.face.paper.card_id == '35002')
+                self.assertTrue(claws.IsExhaust())
 
 
 if __name__ == '__main__':
