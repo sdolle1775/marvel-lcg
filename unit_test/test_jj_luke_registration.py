@@ -102,14 +102,22 @@ class TestPackRegistration(unittest.TestCase):
         from engine.device.web.server.server_files import GameServerFiles
         server = object.__new__(GameServerFiles)
         server.HeaderCache = {}
-        metadata = json.loads((ROOT / "packaging/artwork/collections/jessica-jones-luke-cage/pack-textures.json").read_text())
+        collections = ROOT / "packaging/artwork/collections"
+        textures = []
+        for pack in ("jessica-jones-luke-cage", "elektra-iron-fist", "shadowland"):
+            metadata = json.loads((collections / pack / "pack-textures.json").read_text())
+            textures.extend(metadata["textures"])
+        self.assertEqual({Path(t["path"]).stem for t in textures}, {
+            "61. Jessica Jones", "62. Luke Cage", "63. Elektra", "64. Iron Fist", "65. Shadowland",
+        })
         with patch.object(Cache, "cache", {}):
-            for texture in metadata["textures"]:
+            for texture in textures:
                 with self.subTest(texture=texture["path"]):
                     file = ROOT / texture["path"]
                     response = server.handle_sets_image(SimpleNamespace(path="/sets/" + file.stem))
                     self.assertEqual(response.content_type, "image/webp")
                     self.assertEqual(response.body, file.read_bytes())
+                    self.assertEqual(len(response.body), texture["bytes"])
                     self.assertEqual(hashlib.sha256(response.body).hexdigest(), texture["sha256"])
                     with Image.open(io.BytesIO(response.body)) as image:
                         self.assertEqual(list(image.size), texture["dimensions"])

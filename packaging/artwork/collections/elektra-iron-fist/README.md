@@ -22,9 +22,10 @@ Energy, Genius and Strength use the library's 01088–01090 artwork.
 supplied the remaining faces through its local Workshop JSON. No Workshop
 scripts were run. The obligation and nemesis entries are 63028–63033 and
 64026–64029. Eight are WebP files despite the PNG extension in the URL.
-The two Steam side schemes are PNG. The menu uses square tiles from the
-same mod's hero bag textures. See `pack-textures.json` for tile bounds,
-source hashes and lossless WebP output hashes.
+The two Steam side schemes are PNG. The deck menu uses the transparent
+hero pack images from Fantasy Flight Games for [Elektra](https://www.fantasyflightgames.com/product/elektra/)
+and [Iron Fist](https://www.fantasyflightgames.com/product/iron-fist/).
+See `pack-textures.json` for the original WebP URLs and hashes.
 
 ## Artwork installation and verification
 

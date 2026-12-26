@@ -28,8 +28,9 @@ URL, source hash, installed hash, size and rotation. Retain these entries
 when regenerating the catalog. The 68 upright faces keep their original
 WebP bytes. The other 25 faces are main and side schemes. They use a
 180-degree rotation and lossless PNG encoding to match the client.
-The set tile uses page 16 of the insert, clipped to (44,18)–(204,178)
-in PDF points at 3×. The insert SHA-256 is
+The menu uses the transparent [Shadowland Scenario Pack](https://www.fantasyflightgames.com/product/shadowland/)
+image from Fantasy Flight Games. See `pack-textures.json` for the original
+WebP URL and hash. The insert SHA-256 is
 `1ae5004916a065d0bf8c3141b4d4f9ef143781301c08b5e06363001001389b2c`.
 
 ## Campaign play
