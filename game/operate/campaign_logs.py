@@ -104,15 +104,16 @@ class CampaignLog:
     @staticmethod
     def GetIntInternal(key: str, by_effect: 'Effect') -> int:
         value = CampaignLog.GetStrInternal(key, by_effect)
-        if value:
-            return int(value)
-        return 0
+        try:
+            return int(value or 0)
+        except ValueError:
+            return 0
 
     @staticmethod
     def GetListInternal(key: str, by_effect: 'Effect') -> List[str]:
         value = CampaignLog.GetStrInternal(key, by_effect)
         if value:
-            return value.split(";")
+            return [part.strip() for part in value.split(";") if part.strip()]
         else:
             return []
 
@@ -162,3 +163,21 @@ class CampaignLog:
     @staticmethod
     def SetStr(key: str, value: str, world: 'World'):
         world.store.SetStr(key, value)
+        if key != "Age of Apocalypse Scenario":
+            world.campaign_updates[key] = value
+
+    @staticmethod
+    def RecordSpentUpgrade(effect: 'Effect') -> None:
+        from game.operate.worlds import Worlds
+
+        cid = effect.this.paper.card_id
+        if cid.startswith("32") and Worlds.IsCampaignSelected(effect, "mutant_genesis"):
+            key = "Role Upgrades removed from campaign"
+            removed = CampaignLog.GetList(key, effect)
+            if cid not in removed:
+                CampaignLog.SetStr(key, ";".join([*removed, cid]), effect.world)
+        elif cid.startswith("04") and Worlds.IsCampaignSelected(effect, "rise_of_red_skull"):
+            player_id = effect.GetInitiator().player_id
+            if CampaignLog.GetStrByPlayer("Tech Upgrade", player_id, effect) == cid:
+                CampaignLog.SetStr(f"Player {player_id + 1} tech upgrade removed from campaign",
+                                   "Yes", effect.world)

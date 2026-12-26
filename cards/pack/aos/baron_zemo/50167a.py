@@ -25,6 +25,8 @@ def GetAbilities() -> Sequence['Ability']:
         # If not playing campaign mode, place 2 secret counters on each [[Board Member]] environment.
 
         PreparingTheEvidence(effect)
+        members = Worlds.FindCardsOnField(effect, trait="BOARD MEMBER", card_type=Environment)
+        Faces.PlaceCountersOn(members, 2, "secret", effect)
 
     return [
         AbilityFactory.WhenCardSetup(

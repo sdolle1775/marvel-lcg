@@ -215,10 +215,11 @@ class World(WorldAction, WorldFind):
         self.controller_manager = controllers[0].manager
         self.cheat = CheatCommand(self)
 
-        from game.operate.campaign_logs import CampaignLog
-        for name in scene.campaign.campaign_log:
-            value = scene.campaign.campaign_log[name]
-            CampaignLog.SetStr(name, value, self)
+        # Keep the replay's initial log intact. Only the final, winning
+        # world's changes can carry into another scenario.
+        self.campaign_updates: Dict[str, str] = {}
+        for name, value in scene.campaign.campaign_log.items():
+            self.store.SetStr(name, value)
 
         self.insert: Insert
 
@@ -458,7 +459,7 @@ class World(WorldAction, WorldFind):
         # mulligans are disabled so campaign setup reaches the same printed
         # checkpoint.
         if self.rule.mode_campaign.val and \
-            self.scene.campaign.campaign_id == "fear_no_evil":
+            self.scene.campaign.campaign_id in ("fear_no_evil", "agents_of_shield"):
             Message.AfterPlayersResolveMulligans(self).Send()
 
         # [x] 16. Resolve Character Setup Abilities

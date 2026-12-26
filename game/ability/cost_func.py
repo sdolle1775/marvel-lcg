@@ -601,6 +601,8 @@ class CostFunc:
         def __init__(self, target: 'Literal["This"]',
                     ) -> None:
             def on_call(targets: Sequence['CardFace'], effect: 'Effect', player: 'Player|None') -> bool:
+                from game.operate.campaign_logs import CampaignLog
+                CampaignLog.RecordSpentUpgrade(effect)
                 return True
 
             selector = Select.From(

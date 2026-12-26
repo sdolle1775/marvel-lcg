@@ -49,7 +49,7 @@ class TestAgentsOfShieldCampaign(unittest.TestCase):
             ability.operation(effect, SimpleNamespace())
 
         evidence.Setup.assert_called_once_with(False)
-        self.assertIs(ability.when, Message.WhenCampaignSetup)
+        self.assertIs(ability.when, Message.AfterPlayersResolveMulligans)
 
     def test_evidence_reward_is_after_win_checks_and_before_game_over_render(self):
         ability = ResolveCampaignVictory(1)
@@ -71,9 +71,9 @@ class TestAgentsOfShieldCampaign(unittest.TestCase):
         envelope.deck.FindCards.return_value = [evidence]
         player = MagicMock()
         effect = SimpleNamespace(world=MagicMock())
-        ability = ResolveCampaignVictory(5)
+        ability = ResolveCampaignVictory(4)
 
-        with patch(
+        with patch("cards.pack.aos.campaign.RecordScenarioResult"), patch(
             "cards.pack.aos.campaign.Worlds.FindCardsOnField",
             return_value=[member],
         ), patch(

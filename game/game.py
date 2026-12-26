@@ -96,6 +96,11 @@ class Game:
     def SetGameOverInternal(self):
         assert self.world
         if not self.world.game_over.is_game_exit_or_undo:
+            from game.game_run.campaign_settings import CampaignSettings
+            try:
+                CampaignSettings.RecordVictory(self.world)
+            except OSError as exc:
+                Log.Warn(CATEGORY_NAME, f"Could not save campaign results: {exc}")
             self.world.OnGameOver(self.world.game_over)
 
         if not self.state.IsRunningNewGame():

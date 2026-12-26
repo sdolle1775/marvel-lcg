@@ -184,11 +184,11 @@ class TestFearNoEvilCampaignRegistration(unittest.TestCase):
                     Message.AfterPlayersResolveMulligans,
                 )
 
-    def test_post_mulligan_message_is_scoped_to_fear_no_evil_campaign_games(self):
+    def test_post_mulligan_message_is_scoped_to_campaigns_using_that_window(self):
         source = (ROOT / "game" / "world" / "world.py").read_text(
             encoding="utf-8"
         )
-        self.assertIn('self.scene.campaign.campaign_id == "fear_no_evil"', source)
+        self.assertIn('self.scene.campaign.campaign_id in ("fear_no_evil", "agents_of_shield")', source)
         self.assertEqual(source.count("Message.AfterPlayersResolveMulligans(self).Send()"), 1)
 
 

@@ -10,6 +10,7 @@ def GetAbilities() -> Sequence['Ability']:
         if enemy:
             Faces.GiveStatus([enemy], "Stunned", effect)
         Faces.RemoveAllFromGame([effect.this], effect)
+        CampaignLog.RecordSpentUpgrade(effect)
 
     return [
         AbilityFactory.CanGenerateResources(

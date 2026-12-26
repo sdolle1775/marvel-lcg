@@ -4,18 +4,17 @@ from . import *
 # Brazen Defense
 
 def GetAbilities() -> Sequence['Ability']:
-    def brazen_defense(effect: 'Effect', message: 'Message.WhenUnitWouldTakeDamage') -> None:
+    def brazen_defense(effect: 'Effect', message: 'Message.WhenUnitWouldAttack') -> None:
         message.PreventDamage(3, effect)
-        effect.this.DealDamage([message.source], 3, effect)
+        effect.this.DealDamage([message.attacker], 3, effect)
 
     return [
-        AbilityFactory.WhenUnitWouldTakeDamage(
+        AbilityFactory.WhenUnitWouldAttack(
             AbilityType.HeroInterrupt,
-            Friend,
+            Enemy,
             brazen_defense,
-            is_from_attack=True,
-            who_deal_damage=Enemy,
-        ).SetCost(Cost("1"))
+        ).SetLabel("attack", "defense").SetCost(Cost("1"))
+        .SetTarget("Trigger")
         .SetCostFunc(CostFunc.RemoveFromGame("This"))
         .SetCostFunc(CostFunc.RemoveFromCampaignLog("This")),
     ]

@@ -17,7 +17,7 @@ class TestCampaignRemainingHealth(unittest.TestCase):
         ability = AbilityFactoryCampaign.CampaignSetPlayersHPToTheirRemainingHP(
             campaign_id="agents_of_shield",
         )
-        identity = MagicMock()
+        identity = MagicMock(max_health=10)
         player = SimpleNamespace(
             player_id=0,
             GetIdentity=MagicMock(return_value=identity),
