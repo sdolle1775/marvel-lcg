@@ -17,9 +17,12 @@ def RepeatedHits(count):
         player = effect.GetInitiator()
         effect.this.DealDamage(effect.targets, 1, effect)
         for _ in range(count - 1):
+            # Recheck Guard and other attack restrictions after each hit.
+            eligible = CardFinder(card_type=Enemy, check_face_fn=lambda face:
+                                  not face.IsDefeated() and face.CanBeAttackBy(effect))
             player.ChooseAbilities(effect, AbilityFactory.ForChoiceAbility(
                 "Deal 1 damage", lambda targets: effect.this.DealDamage(targets, 1, effect)
-            ).SetTarget(Enemy))
+            ).SetTarget(eligible))
     return AbilityFactory.WhenInYourPlayTurn(AbilityType.HeroAction, attack).SetPlay().SetLabel("attack").SetTarget(Enemy)
 
 

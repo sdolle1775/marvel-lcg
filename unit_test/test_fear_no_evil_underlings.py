@@ -8,6 +8,7 @@ from unittest.mock import MagicMock, patch
 from engine import Engine  # noqa: F401 - establishes the project's import order
 from cards.database import CardsDB
 from engine.lib.version import Ver
+from game.ability import AbilityType
 from game.card.face.attribute import HasThwart
 from game.card.factory import CardFactory
 
@@ -27,6 +28,28 @@ class TestFearNoEvilUnderlingRegistration(unittest.TestCase):
     def setUpClass(cls):
         Ver.Initialize()
         CardsDB.Initialize()
+
+    def test_ability_stars_are_not_player_multipliers_or_consequential_damage(self):
+        # Read the engine values, since a literal "*" on a numeric field
+        # changes the value or adds consequential damage for an ally.
+        scheme = {"60076": 1, "60077": 1, "60078": 2, "60091": 1, "60093": 1,
+                  "60097": 1, "60098": 2, "60099": 3, "60159b": 2, "60160b": 3, "60172": 1}
+        boosts = {"57025": 1, "58029": 0, "60165": 1, "60166": 1, "60168": 1,
+                  "60170": 2, "60175": 0, "60176": 1}
+        for count in range(1, 5):
+            world = SimpleNamespace(GetPlayerNumIcon=lambda: count)
+            for cid, expected in scheme.items():
+                with self.subTest(card=cid, players=count):
+                    face = CardFactory.CreateFace(CardsDB.FindCardPaper(cid), world)
+                    self.assertEqual(face.printed_scheme, expected)
+                    self.assertEqual(face.printed_attack_consequential_damage, 0)
+                    if cid == "60076":
+                        self.assertEqual(face.printed_health, 15 * count)
+            for cid, expected in boosts.items():
+                with self.subTest(card=cid, players=count):
+                    face = CardFactory.CreateFace(CardsDB.FindCardPaper(cid), world)
+                    self.assertEqual(face.printed_boost, expected)
+                    self.assertEqual(len(face.ability.Find(type=AbilityType.Boost)), 1)
 
     def test_all_four_sets_initialize_through_card_factory(self):
         world = MagicMock()
@@ -99,9 +122,9 @@ class TestFearNoEvilUnderlingRegistration(unittest.TestCase):
             )["fne"]
         }
 
-        self.assertEqual(papers["60076"]["desc"]["SCH"], "1*")
-        self.assertEqual(papers["60077"]["desc"]["SCH"], "1*")
-        self.assertEqual(papers["60078"]["desc"]["SCH"], "2*")
+        self.assertEqual(papers["60076"]["desc"]["SCH"], "1")
+        self.assertEqual(papers["60077"]["desc"]["SCH"], "1")
+        self.assertEqual(papers["60078"]["desc"]["SCH"], "2")
         self.assertEqual(
             papers["60078"]["text"],
             "<b>When Revealed</b>: Place 3 charge counters per player on Electric "
@@ -109,9 +132,9 @@ class TestFearNoEvilUnderlingRegistration(unittest.TestCase):
             "2 charge counters on Electric Charge.",
         )
         self.assertEqual(papers["60080"]["desc"]["Uses"], "3,drain")
-        self.assertEqual(papers["60086"]["desc"]["ATK"], "1*")
-        self.assertEqual(papers["60087"]["desc"]["ATK"], "2*")
-        self.assertEqual(papers["60088"]["desc"]["ATK"], "3*")
+        self.assertEqual(papers["60086"]["desc"]["ATK"], "1")
+        self.assertEqual(papers["60087"]["desc"]["ATK"], "2")
+        self.assertEqual(papers["60088"]["desc"]["ATK"], "3")
         self.assertEqual(papers["60090"]["desc"]["SCH+"], "1")
         self.assertEqual(papers["60090"]["desc"]["Boost"], "1")
         self.assertEqual(papers["60100"]["desc"]["Boost"], "3")

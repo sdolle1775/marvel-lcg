@@ -271,6 +271,49 @@ class TestNewPacks(Gameplay, unittest.TestCase):
                 s = self.play([HERO,*self.hand(cid, "01088"),self.use(cid, "Play","01094")])
                 self.assertEqual(s[-2]["villain_health"] - s[-1]["villain_health"],count)
 
+    def test_guard_blocks_follow_up_attack_choices(self):
+        for card, damage in (("63017", 3), ("64004", 3), ("64023", 2)):
+            with self.subTest(card=card):
+                self.pack = "elektra" if card == "63017" else "iron_fist"
+                s = self.play([HERO, 'puzzle.PutIntoPlay("01101")', *self.hand(card, "01088"),
+                               self.use(card, "Play", "01101")])
+                self.assertEqual(s[-2]["villain_health"], s[-1]["villain_health"])
+                self.assertEqual(sum(f["hp"] for f in s[-1]["field"] if f["cid"] == "01101"), 3 - damage)
+
+    def test_tough_blocks_combo_move_together_but_only_one_fists_of_fury_hit(self):
+        for pack, card, damage in (("elektra", "63017", 0), ("iron_fist", "64004", 2)):
+            with self.subTest(card=card):
+                self.pack = pack
+                s = self.play([HERO, 'puzzle.Tough("01094")', *self.hand(card, "01088"),
+                               self.use(card, "Play", "01094")])
+                self.assertEqual(s[-2]["villain_health"] - s[-1]["villain_health"], damage)
+
+    def test_defeating_guard_opens_later_hits(self):
+        self.pack = "iron_fist"
+        s = self.play([HERO, 'puzzle.PutIntoPlay("01101")', 'puzzle.Damage("01101",2)',
+                       *self.hand("64004", "01088"), self.use("64004", "Play", "01101")])
+        self.assertEqual(s[-2]["villain_health"] - s[-1]["villain_health"], 2)
+
+    def test_chain_reaction_cannot_skip_a_remaining_guard(self):
+        self.pack = "elektra"
+        s = self.play([HERO, 'puzzle.PutIntoPlay("01101")', 'puzzle.PutIntoPlay("63032")',
+                       'puzzle.Damage("63032",1)', *self.hand("63018","01088"),
+                       self.use("63018","Play","63032")])
+        self.assertEqual(s[-2]["villain_health"], s[-1]["villain_health"])
+        self.assertEqual(self.face(s[-1],"01101")["hp"], 1)
+
+    def test_raising_hell_respects_guard_before_play_and_during_damage(self):
+        self.pack = "iron_fist"
+        s = self.play([HERO, *self.hand("60011", "01088"),
+                       'puzzle.FindOrCreateFace("60005").AttachTo2(puzzle.FindOrCreateFace("01094"),DebugRule(hero))',
+                       'puzzle.PutIntoPlay("01101")',
+                       'puzzle.FindOrCreateFace("60031").AttachTo2(puzzle.FindOrCreateFace("01101"),DebugRule(hero))',
+                       self.use("60011","Play")])
+        self.assertIn(("60011","Play"), s[-4]["actions"])
+        self.assertNotIn(("60011","Play"), s[-3]["actions"])
+        self.assertEqual(s[-2]["villain_health"], s[-1]["villain_health"])
+        self.assertEqual(self.face(s[-1],"01101")["hp"], 1)
+
     def test_sai(self):
         self.pack = "elektra"
         s = self.play([HERO,'puzzle.PutIntoPlay("63012")',*self.hand("63009","63006","01088"),
@@ -365,6 +408,17 @@ class TestNewPacks(Gameplay, unittest.TestCase):
         s = self.play([HERO, 'puzzle.PutIntoPlay("63032")', *self.hand("63007","01088"),
                        self.use("63007","Play","63032")])
         self.assertEqual(s[-1]["ninja"],5)
+
+    def test_sidewinder_escaping_does_not_count_as_a_defeat(self):
+        self.pack = "elektra"
+        for cid in ("63007", "63018"):
+            with self.subTest(card=cid):
+                s = self.play([HERO, 'puzzle.PutIntoPlay("62033")',
+                               'puzzle.CreateEncounterDeck("62030","62030")',
+                               *self.hand(cid, "01088"), self.use(cid,"Play","62033")])
+                self.assertIn("62033", s[-1]["encounters"])
+                self.assertEqual(s[-1]["ninja"], s[-2]["ninja"])
+                self.assertEqual(s[-1]["villain_health"], s[-2]["villain_health"])
 
     def test_linked_treacheries(self):
         self.pack = "elektra"
@@ -544,6 +598,34 @@ class TestNewPacks(Gameplay, unittest.TestCase):
                        'puzzle.Damage(hero,1)',*self.hand("64031"),self.use("64031","Play","64021")])
         self.assertEqual(self.face(s[-1],"64021")["hp"],3)
         self.assertEqual(s[-1]["health"],10)
+
+    def test_zen_like_calm_requires_an_injured_martial_artist(self):
+        self.pack = "iron_fist"
+        s = self.play([HERO, *self.hand("64031"), 'puzzle.Damage(hero,1)'])
+        self.assertNotIn(("64031","Play"), s[-2]["actions"])
+        self.assertIn(("64031","Play"), s[-1]["actions"])
+
+    def test_patrol_restricts_second_thwart_and_prevents_wasting_chi(self):
+        self.pack = "iron_fist"
+        for side, spent in (("01126", 2), ("01107", 0)):
+            with self.subTest(side=side):
+                s = self.play([HERO, 'puzzle.SetThreat("01097b",5)', 'puzzle.PutIntoPlay("65033")',
+                               f'puzzle.PutIntoPlay("{side}")', 'puzzle.Counter(hero,"chi",2)',
+                               *self.hand("64005","01088"), self.use("64005","Play",side)],
+                              choose_other=self.choices(names=("Spend 2 chi",)))
+                self.assertEqual(s[-1]["main_threat"], 5)
+                self.assertEqual(s[-1]["chi"], 2 - spent)
+                self.assertNotIn(side, s[-1]["side_schemes"])
+
+    def test_removing_crisis_opens_main_scheme_for_second_thwart(self):
+        self.pack = "iron_fist"
+        s = self.play([HERO, 'puzzle.SetThreat("01097b",5)', 'puzzle.PutIntoPlay("60094")',
+                       'puzzle.SetThreat("60094",2)', 'puzzle.Counter(hero,"chi",2)',
+                       *self.hand("64005","01088"), self.use("64005","Play","60094")],
+                      choose_other=self.choices(names=("Spend 2 chi",)))
+        self.assertNotIn("60094", s[-1]["side_schemes"])
+        self.assertEqual(s[-1]["main_threat"], 3)
+        self.assertEqual(s[-1]["chi"], 0)
 
     def test_enemy_only_boost_on_hero(self):
         self.pack = "elektra"

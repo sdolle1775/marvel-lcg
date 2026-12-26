@@ -60441,7 +60441,7 @@
             "name": "Mimicked Move",
             "subtitle": "",
             "desc": {
-                "Boost": "1*"
+                "Boost": "1"
             },
             "traits": [],
             "set_name": "Taskmaster",
@@ -60832,7 +60832,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "3",
-                "ATK": "2*",
+                "ATK": "2",
                 "SCH": "2",
                 "Boost": "1"
             },
@@ -61563,7 +61563,7 @@
             "name": "Death Cannot Die",
             "subtitle": "",
             "desc": {
-                "Boost": "0*"
+                "Boost": "0"
             },
             "traits": [],
             "set_name": "Wonder Man Nemesis",
@@ -62155,7 +62155,7 @@
             "desc": {
                 "HP": "5",
                 "ATK": "3",
-                "SCH": "0*",
+                "SCH": "0",
                 "Boost": "2",
                 "Retaliate": "1",
                 "Nemesis": "Hercules"
@@ -63285,7 +63285,7 @@
             "subtitle": "Wilson Fisk",
             "desc": {
                 "HP": "6",
-                "ATK": "2*",
+                "ATK": "2",
                 "SCH": "3",
                 "Boost": "3",
                 "Nemesis": "Echo"
@@ -63470,7 +63470,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "6",
-                "ATK": "1*",
+                "ATK": "1",
                 "SCH": "2",
                 "Boost": "3",
                 "Villainous": "1"
@@ -63529,7 +63529,7 @@
             "desc": {
                 "HP": "15*",
                 "ATK": "1",
-                "SCH": "1*",
+                "SCH": "1",
                 "Stage": "I"
             },
             "traits": [
@@ -63547,7 +63547,7 @@
             "desc": {
                 "HP": "17*",
                 "ATK": "2",
-                "SCH": "1*",
+                "SCH": "1",
                 "Stage": "II"
             },
             "traits": [
@@ -63565,7 +63565,7 @@
             "desc": {
                 "HP": "20*",
                 "ATK": "2",
-                "SCH": "2*",
+                "SCH": "2",
                 "Stage": "III"
             },
             "traits": [
@@ -63678,7 +63678,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "14*",
-                "ATK": "1*",
+                "ATK": "1",
                 "SCH": "2",
                 "Stage": "I"
             },
@@ -63697,7 +63697,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "15*",
-                "ATK": "2*",
+                "ATK": "2",
                 "SCH": "2",
                 "Stage": "II",
                 "Toughness": "1",
@@ -63718,7 +63718,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "16*",
-                "ATK": "3*",
+                "ATK": "3",
                 "SCH": "3",
                 "Stage": "III",
                 "Toughness": "1",
@@ -63770,7 +63770,7 @@
             "desc": {
                 "HP": "5",
                 "ATK": "1",
-                "SCH": "1*",
+                "SCH": "1",
                 "Boost": "3"
             },
             "traits": [
@@ -63788,7 +63788,7 @@
             "desc": {
                 "HP": "3",
                 "ATK": "2",
-                "SCH": "0*",
+                "SCH": "0",
                 "Guard": "1"
             },
             "traits": [
@@ -63805,8 +63805,8 @@
             "subtitle": "",
             "desc": {
                 "HP": "4",
-                "ATK": "1*",
-                "SCH": "1*",
+                "ATK": "1",
+                "SCH": "1",
                 "Boost": "1",
                 "Villainous": "1"
             },
@@ -63864,8 +63864,8 @@
             "subtitle": "",
             "desc": {
                 "HP": "13*",
-                "ATK": "0*",
-                "SCH": "1*",
+                "ATK": "0",
+                "SCH": "1",
                 "Stage": "I"
             },
             "traits": [
@@ -63882,8 +63882,8 @@
             "subtitle": "",
             "desc": {
                 "HP": "15*",
-                "ATK": "1*",
-                "SCH": "2*",
+                "ATK": "1",
+                "SCH": "2",
                 "Stage": "II"
             },
             "traits": [
@@ -63900,8 +63900,8 @@
             "subtitle": "",
             "desc": {
                 "HP": "17*",
-                "ATK": "1*",
-                "SCH": "3*",
+                "ATK": "1",
+                "SCH": "3",
                 "Stage": "III"
             },
             "traits": [
@@ -63932,7 +63932,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "3",
-                "ATK": "1*",
+                "ATK": "1",
                 "SCH": "1",
                 "Boost": "0",
                 "Vulnerable": "1"
@@ -65007,7 +65007,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "25*",
-                "ATK": "0*",
+                "ATK": "0",
                 "SCH": "2",
                 "Stage": "A1",
                 "Stalwart": "1"
@@ -65025,8 +65025,8 @@
             "subtitle": "",
             "desc": {
                 "HP": "25*",
-                "ATK": "2*",
-                "SCH": "2*",
+                "ATK": "2",
+                "SCH": "2",
                 "Stage": "A2",
                 "Steady": "1"
             },
@@ -65044,7 +65044,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "28*",
-                "ATK": "0*",
+                "ATK": "0",
                 "SCH": "3",
                 "Stage": "B1",
                 "Stalwart": "1"
@@ -65062,8 +65062,8 @@
             "subtitle": "",
             "desc": {
                 "HP": "28*",
-                "ATK": "3*",
-                "SCH": "3*",
+                "ATK": "3",
+                "SCH": "3",
                 "Stage": "B2",
                 "Steady": "1"
             },
@@ -65170,7 +65170,7 @@
             "subtitle": "",
             "desc": {
                 "SCH+": "1",
-                "Boost": "1*"
+                "Boost": "1"
             },
             "traits": [
                 "PERSONA"
@@ -65185,7 +65185,7 @@
             "subtitle": "",
             "desc": {
                 "ATK+": "1",
-                "Boost": "1*"
+                "Boost": "1"
             },
             "traits": [
                 "WEAPON"
@@ -65214,7 +65214,7 @@
             "subtitle": "",
             "desc": {
                 "SCH+": "1",
-                "Boost": "1*"
+                "Boost": "1"
             },
             "traits": [
                 "PERSONA"
@@ -65268,9 +65268,9 @@
             "subtitle": "",
             "desc": {
                 "HP": "6",
-                "ATK": "1*",
+                "ATK": "1",
                 "SCH": "1",
-                "Boost": "2*",
+                "Boost": "2",
                 "Villainous": "1"
             },
             "traits": [
@@ -65305,8 +65305,8 @@
             "subtitle": "",
             "desc": {
                 "HP": "4",
-                "ATK": "1*",
-                "SCH": "1*",
+                "ATK": "1",
+                "SCH": "1",
                 "Boost": "3"
             },
             "traits": [
@@ -65349,7 +65349,7 @@
             "name": "Bag of Tricks",
             "subtitle": "",
             "desc": {
-                "Boost": "0*"
+                "Boost": "0"
             },
             "traits": [],
             "set_name": "Kingpin",
@@ -65361,7 +65361,7 @@
             "name": "Unrelenting Hate",
             "subtitle": "",
             "desc": {
-                "Boost": "1*"
+                "Boost": "1"
             },
             "traits": [],
             "set_name": "Kingpin",
@@ -65451,7 +65451,7 @@
             "desc": {
                 "HP": "3",
                 "ATK": "2",
-                "SCH": "0*",
+                "SCH": "0",
                 "Boost": "0",
                 "Quickstrike": "1",
                 "Vulnerable": "1"
@@ -65604,7 +65604,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "4",
-                "ATK": "2*",
+                "ATK": "2",
                 "SCH": "1",
                 "Boost": "2"
             },
@@ -65622,7 +65622,7 @@
             "subtitle": "",
             "desc": {
                 "HP": "5",
-                "ATK": "2*",
+                "ATK": "2",
                 "SCH": "3",
                 "Boost": "0",
                 "Quickstrike": "1"
@@ -65730,7 +65730,7 @@
             "desc": {
                 "HP": "5",
                 "ATK": "2",
-                "SCH": "0*",
+                "SCH": "0",
                 "Boost": "2",
                 "Teamwork": "TRACKSUIT"
             },
@@ -65749,7 +65749,7 @@
             "desc": {
                 "HP": "6",
                 "ATK": "1",
-                "SCH": "0*",
+                "SCH": "0",
                 "Boost": "2",
                 "Villainous": "1",
                 "Teamwork": "TRACKSUIT"
@@ -70090,5 +70090,5 @@
             "text": "Place 1 corruption. If Overpowering, add 1 main threat, otherwise take 1 damage. Boost: place 1 corruption or take 4 indirect damage."
         }
     ],
-    "checksum": "18755127d6dbd37194a5e84e004f212d1426218b99c4f16029f44baa623560f6"
+    "checksum": "158b9ce6189d621f1439d5b331f267201ddd9dd259ba6a5037650701f513e336"
 }

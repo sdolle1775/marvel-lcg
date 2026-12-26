@@ -7,8 +7,8 @@ def GetAbilities():
         def strike(targets):
             target = targets[0]
             hit.append(target)
-            effect.this.DealDamage(targets, 3 if len(hit) == 3 else 2, effect)
-            if len(hit) < 3 and (target.IsDefeated() or not target.IsInPlay()):
+            defeated = AttackDefeatedTarget(effect, targets, 3 if len(hit) == 3 else 2)
+            if len(hit) < 3 and defeated:
                 ChooseEnemy(effect, strike, hit)
         strike(effect.targets)
     return [AttackEvent(chain)]

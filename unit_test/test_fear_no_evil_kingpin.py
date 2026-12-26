@@ -80,13 +80,13 @@ class TestKingpinRegistration(unittest.TestCase):
         self.assertEqual(papers["60161b"]["name"], "The King's Gambit")
         self.assertEqual(papers["60161b"]["desc"]["TargetThreat"], "11*")
         self.assertEqual(papers["60162b"]["desc"]["TargetThreat"], "7*")
-        self.assertEqual(papers["60165"]["desc"]["Boost"], "1*")
-        self.assertEqual(papers["60168"]["desc"]["Boost"], "1*")
+        self.assertEqual(papers["60165"]["desc"]["Boost"], "1")
+        self.assertEqual(papers["60168"]["desc"]["Boost"], "1")
         self.assertEqual(papers["60171"]["desc"]["Boost"], "3")
         self.assertEqual(papers["60172"]["desc"]["Boost"], "3")
         self.assertEqual(papers["60174"]["desc"]["Boost"], "3")
-        self.assertEqual(papers["60175"]["desc"]["Boost"], "0*")
-        self.assertEqual(papers["60176"]["desc"]["Boost"], "1*")
+        self.assertEqual(papers["60175"]["desc"]["Boost"], "0")
+        self.assertEqual(papers["60176"]["desc"]["Boost"], "1")
 
     def test_menu_marks_kingpin_fixed_and_disables_both_choice_families(self):
         sets_info = json.loads(
