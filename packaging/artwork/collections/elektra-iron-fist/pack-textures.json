@@ -1,0 +1,26 @@
+{
+  "Elektra": {
+    "url": "https://steamusercontent-a.akamaihd.net/ugc/15921511319290127819/124AFF38FE5648C680EF00890DBC1BC38AACA8AF/",
+    "original_sha256": "4ec4b18e05a4eb6f183ef8cfe0252d5b2e0a01c98be7b67c730d4153ea764b47",
+    "texture": "assets/textures/sets/63. Elektra.webp",
+    "sha256": "dc3c7c6da9a85ea0f7c24e088fef3a8002d9fc409450d9b26f9fe38df2905823",
+    "tile_xyxy": [
+      85,
+      76,
+      349,
+      340
+    ]
+  },
+  "Iron Fist": {
+    "url": "https://steamusercontent-a.akamaihd.net/ugc/16180302030410200880/8D650043FC98D8A017B0BBA0B259B04A15BA5E16/",
+    "original_sha256": "357cc9469f8d5e60290a1500cd7888aba8c747134df2991aca20b629f7925703",
+    "texture": "assets/textures/sets/64. Iron Fist.webp",
+    "sha256": "f2385f1ccd44ce73b968aabef9c574ef08eaf6d47f216f6d301966bd93582ea9",
+    "tile_xyxy": [
+      85,
+      76,
+      349,
+      340
+    ]
+  }
+}

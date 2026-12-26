@@ -298,11 +298,6 @@ class CanAttack(CardFace):
             defense_messages = being_atk_message.defense_messages
             basic_defense_messages += [x for x in defense_messages if x.use_basic_power_message]
 
-            defense = 0
-            if defense_messages and defender:
-                for defense_message in defense_messages:
-                    defense += defense_message.property.GetDefense(defender)
-
             attacked_you = None
             def update_atk_target(target: 'Unit2'):
                 nonlocal attacked_you
@@ -365,11 +360,11 @@ class CanAttack(CardFace):
                 this = this.card.CastTo(Unit2)
                 assert CanAttack.IsType(this), f"{this=}"
 
-                if being_atk_message.defender:
-                    atk_target = update_atk_target(being_atk_message.defender)
+                if being_atk_message.defender and being_atk_message.defender != defender:
+                    defender = being_atk_message.defender
+                    atk_target = update_atk_target(defender)
 
                 if defender and defender.IsDefeated():
-                    defense = 0
                     atk_target = update_atk_target(target)
 
             has_keyword_message = Message.CheckIfAttackMessageHasKeyword(would_attack_unit_message, by_effect)
@@ -379,6 +374,9 @@ class CanAttack(CardFace):
             if would_attack_unit_message.HasKeywords():
                 keywords_attack_message = Message.WhenUnitMakeKeyWordAttack(this, would_attack_unit_message)
                 keywords_attack_message.Send()
+
+            if Enemy.IsType(this):
+                Message.WhenCalculatingAttackDamage(this, atk_target, would_atk_message).Send()
 
             if is_base_attack:
                 this = this.card.CastTo(Unit2)
@@ -401,6 +399,12 @@ class CanAttack(CardFace):
                 recalculate.Send()
                 calculated_damage = recalculate.will_take_damage
 
+            # DEF can change while resolving boost cards or attack interrupts.
+            defense = 0
+            if defender and defender.IsInPlay() and atk_target == defender:
+                defense = sum(item.property.GetDefense(defender) for item in defense_messages)
+            would_atk_message.defense_used = defense
+            would_atk_message.exact_defense = defense > 0 and calculated_damage == defense
             calculated_damage = max(0, calculated_damage - defense)
 
             # unit_health = target.health

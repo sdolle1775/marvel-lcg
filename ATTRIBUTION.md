@@ -16,4 +16,8 @@ The Jessica Jones and Luke Cage artwork collection uses 75 October 2026 original
 
 Their bundled pack-selection thumbnails use the unchanged transparent product images from Fantasy Flight Games' [Jessica Jones](https://www.fantasyflightgames.com/product/jessica-jones/) and [Luke Cage](https://www.fantasyflightgames.com/product/luke-cage/) listings. Exact URLs and hashes are recorded in `packaging/artwork/collections/jessica-jones-luke-cage/pack-textures.json`.
 
+The Elektra and Iron Fist collection uses 61 [Hall of Heroes](https://hallofheroeslcg.com/) previews and screenshots, ten obligation and nemesis faces referenced by [Marvel Champions – Vax’s Table](https://steamcommunity.com/sharedfiles/filedetails/?id=3857827780), and three existing resource scans. The pack menu uses portrait tiles from the same Workshop mod. The [collection notes](packaging/artwork/collections/elektra-iron-fist/README.md) explain the pinned sources, file formats and rotations. The card data comes from the locally supplied [MarvelCDB](https://marvelcdb.com/) pack exports.
+
+The Shadowland collection uses 93 card faces from the installed [Marvel Champions – Vax’s Table](https://steamcommunity.com/sharedfiles/filedetails/?id=3857827780) mod. The set thumbnail comes from page 16 of its Shadowland scenario insert. [Collection notes](packaging/artwork/collections/shadowland/README.md) cover the scan mapping and campaign controls.
+
 `assets/textures/sparkles.gif` is an original community-build replacement animation for the ultra-rare card effect. The upstream source references this filename, but the upstream v0.5.9.200 download does not contain it.

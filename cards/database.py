@@ -230,6 +230,10 @@ class CardsDB:
                 paper = CardsDB.FindCardPaper(origin_card_id)
                 if "TeamUp" in paper.desc:
                     for ability in CardsDB.ability_cache[origin_card_id]:
+                        # Team-Up is a play requirement. An attached upgrade
+                        # may also have actions with their own selectors.
+                        if not ability.is_play:
+                            continue
                         selectors = ability.selectors
                         assert selectors and selectors[0] and selectors[0].target_text == "TeamUp", f"{origin_card_id=}"
         else:

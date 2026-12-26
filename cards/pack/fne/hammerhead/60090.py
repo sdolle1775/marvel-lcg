@@ -11,5 +11,5 @@ def GetAbilities() -> Sequence['Ability']:
         AbilityFactory.PlayerActionToDiscardThis(
             AbilityType.HeroAction,
         ).SetCost(Cost("YBR")).AnyPlayerCanDoThis(),
-        AbilityFactory.WhenCardBecomeBoost("This", boost),
+        AbilityFactory.WhenCardBecomeBoost("This", boost, activating_enemy=Enemy),
     ]

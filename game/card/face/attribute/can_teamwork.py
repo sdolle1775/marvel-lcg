@@ -88,7 +88,7 @@ class CanTeamwork(HasTeamwork):
         has_teamwork = False
         minions = Worlds.GetOnFieldMinions(self.card.game_area)
         for minion in minions:
-            if minion != self and minion.HasTrait(*self.teamwork):
+            if minion != self and not minion.IsDefeated() and minion.HasTrait(*self.teamwork):
                 has_teamwork = True
                 break
 

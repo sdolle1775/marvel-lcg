@@ -3,10 +3,11 @@ import contextlib
 import io
 from pathlib import Path
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from engine import Engine
 from cards.database import CardsDB
+from engine.lib import Ver
 from engine.log import Log, Notify
 from game.test.headless import HeadlessDeviceManager
 from game.test.v18_timing_harness import initialize_database, run_scene_with_devices, validate_file
@@ -55,7 +56,9 @@ class TestHarlemsHeroTargets(Gameplay, unittest.TestCase):
               patch.object(Log, 'Warn') as warnings, patch.object(Notify, 'Game') as notices):
             game = run_scene_with_devices(scene, devices, load_type='InTesting')
         errors.assert_not_called()
-        warnings.assert_not_called()
+        expected = [call('VERSION', f'Version {scene.version} is lower than last version {Ver.version}')] \
+            if Ver(scene.version) < Ver.version else []
+        self.assertEqual(warnings.call_args_list, expected)
         notices.assert_not_called()
         history = game.controller_manager.replay.history_inputs
         self.assertEqual([entry.crc for entry in history[:16]], [entry.crc for entry in scene.inputs])

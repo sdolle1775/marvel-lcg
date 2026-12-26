@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_id": "artwork-2026-10-18-1",
+  "catalog_id": "artwork-2026-12-26-shadowland1",
   "release_ready": true,
   "cards": {
     "16127": {
@@ -33130,6 +33130,1318 @@
       "height": 1030,
       "format": "jpg",
       "pack_id": "mut_gen-a3a8b0b9130eb61cb428"
+    },
+    "63001a": {
+      "sha256": "1a9d8efa8482879ade9d0675c9c9cbf57be0d79df321fe76aacf09b99d9d712d",
+      "bytes": 252957,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63001a"
+    },
+    "63001b": {
+      "sha256": "b1338eaf33814a485b1429ede57d13a1d0eee0a8c78b23715741f1006bbb696a",
+      "bytes": 231453,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63001b"
+    },
+    "63002": {
+      "sha256": "0231c6b79520885935bfbc9534548baaa66cc9966d346426dc7bc3595af6e473",
+      "bytes": 250891,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63002"
+    },
+    "63003": {
+      "sha256": "c3a3c5619d59229d59b00a3a88b2c440b8991edda7c474d05af0c84899b29676",
+      "bytes": 212328,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63003"
+    },
+    "63004": {
+      "sha256": "ddebb0170432c4a511654f52eaaf1f1b4f843140472664f55ec61740c9c29e0c",
+      "bytes": 245251,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63004"
+    },
+    "63005": {
+      "sha256": "574812d3d92757f75c67cb7b9f0c33161d4857b333494b8fc0b8a2cbb8928fc3",
+      "bytes": 213148,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63005"
+    },
+    "63006": {
+      "sha256": "cc9d4925b175f2d1996b6c7a8631d5714b2ea0c5d96c08f69c03702b38e36f1f",
+      "bytes": 235676,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63006"
+    },
+    "63007": {
+      "sha256": "e592273adf46d21946cbb4b20ee078f4639b6ca3028dad09bfe17e9644f16130",
+      "bytes": 246409,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63007"
+    },
+    "63008": {
+      "sha256": "907e3ab0131ed95b2ae0a2b24c9795ff8d9d639d60f4ada576b25306ae6385b3",
+      "bytes": 230855,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63008"
+    },
+    "63009": {
+      "sha256": "6933f6b5033af90ba4aecc839da59d307789a3a555ee8c444fc616da878444f4",
+      "bytes": 239261,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63009"
+    },
+    "63010": {
+      "sha256": "597d1e079bb41be19afc7c5886217e215b95509e67ef39f804cbaff810b1bbe5",
+      "bytes": 1936056,
+      "width": 1397,
+      "height": 1976,
+      "format": "png",
+      "pack_id": "face-63010"
+    },
+    "63011": {
+      "sha256": "a659fd62c7fc63c07a292bb7c86071891ae4371e79e701930136dcfeb09988bb",
+      "bytes": 2798766,
+      "width": 1388,
+      "height": 1982,
+      "format": "png",
+      "pack_id": "face-63011"
+    },
+    "63012": {
+      "sha256": "46a2683b76785757841d16f04c37a711e5df4c0e5656d9aab33ea4bec9712db6",
+      "bytes": 246490,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63012"
+    },
+    "63013": {
+      "sha256": "4ea18c8b224b072b2f04378cb8d731f261911d5e8d65f58c49cdf50f7436da5c",
+      "bytes": 273163,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63013"
+    },
+    "63014": {
+      "sha256": "b8b7554ab2b6cecbfed68e8aa4667819534f0164022360feca9913fe33463578",
+      "bytes": 2225160,
+      "width": 1439,
+      "height": 2010,
+      "format": "png",
+      "pack_id": "face-63014"
+    },
+    "63015": {
+      "sha256": "e2d4531169affb6dff6b2942b720abd7a412cc2ab1a74af42dec59af4fb2ce21",
+      "bytes": 245847,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63015"
+    },
+    "63016": {
+      "sha256": "97d3de26fc2549f7805938e21b1730047db423503729545c9da7528a71078c14",
+      "bytes": 243659,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63016"
+    },
+    "63017": {
+      "sha256": "e88bded2facb12ab8def1029cef54bdaf4152de40d43b07dc1eb7dd291ad8ddc",
+      "bytes": 249125,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63017"
+    },
+    "63018": {
+      "sha256": "57db063b8d0c5249dd45777bbb21da43345f5bf79198925ce3a5c377bcffd203",
+      "bytes": 250346,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63018"
+    },
+    "63019": {
+      "sha256": "6417436277fd70cab2a6669f913030000f1f8a0c5bae513ec04f545a6d87a043",
+      "bytes": 201215,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63019"
+    },
+    "63020": {
+      "sha256": "40bec3323de6aa5db95af1431c724cc1b19c3ffff051f96fc639b79f2b094c59",
+      "bytes": 255549,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63020"
+    },
+    "63021": {
+      "sha256": "2cd18c3dfdcf14529d4beeb48bbd26be962c66a7a2972355091f9748c5707a87",
+      "bytes": 2984652,
+      "width": 1374,
+      "height": 1991,
+      "format": "png",
+      "pack_id": "face-63021"
+    },
+    "63022": {
+      "sha256": "e7cc222569a0089f2f5831a4d36b88d8cfbced8b3dd97266b26af35be7d4dfac",
+      "bytes": 2327038,
+      "width": 1457,
+      "height": 1997,
+      "format": "png",
+      "pack_id": "face-63022"
+    },
+    "63023": {
+      "sha256": "a34f512b4ddaa169956908b6f3653cf40a389ecb4a47d5b5ef6a41acffab77b5",
+      "bytes": 241714,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63023"
+    },
+    "63027": {
+      "sha256": "da7cc0e4c5d8196f9c1753c32ef8ea45d00d028079a415a728686720398165eb",
+      "bytes": 220152,
+      "width": 300,
+      "height": 419,
+      "format": "png",
+      "pack_id": "face-63027"
+    },
+    "63028": {
+      "sha256": "e5d01da06ee2463b981da0e6f7289b2bb599980565fe7d6e595d32774c2374dc",
+      "bytes": 57072,
+      "width": 628,
+      "height": 900,
+      "format": "webp",
+      "pack_id": "face-63028"
+    },
+    "63029": {
+      "sha256": "b0f7d02938859b0374e30045f8e208f4b361a929113a4602f3a930b9912084d4",
+      "bytes": 59366,
+      "width": 628,
+      "height": 900,
+      "format": "webp",
+      "pack_id": "face-63029"
+    },
+    "63030": {
+      "sha256": "3dfb3ad73974627651948e827a5f549812d8db2cf51dcf444107d427d8018f5c",
+      "bytes": 1697118,
+      "width": 628,
+      "height": 900,
+      "format": "png",
+      "pack_id": "face-63030"
+    },
+    "63031": {
+      "sha256": "7418a69f90dd0186683fe42a9a33fb2ebca94cb08799415f3d86138459da472e",
+      "bytes": 48284,
+      "width": 628,
+      "height": 900,
+      "format": "webp",
+      "pack_id": "face-63031"
+    },
+    "63032": {
+      "sha256": "d689f3e621870b1aa8d9a50f603dca47b97e8b008628541f014049f2690dc2db",
+      "bytes": 68400,
+      "width": 628,
+      "height": 900,
+      "format": "webp",
+      "pack_id": "face-63032"
+    },
+    "63033": {
+      "sha256": "ab11adcefa6dbf4cdef56075451d7b6ad7f17ed9a1a04374c29e221d653d2920",
+      "bytes": 63048,
+      "width": 628,
+      "height": 900,
+      "format": "webp",
+      "pack_id": "face-63033"
+    },
+    "63034": {
+      "sha256": "bfe92d0467fd5c31b05b059d4d0d1f2565090c50cf7f10172fec745df9305cf1",
+      "bytes": 11304408,
+      "width": 1418,
+      "height": 1992,
+      "format": "png",
+      "pack_id": "face-63034"
+    },
+    "63035": {
+      "sha256": "1cb080cf99992d81d07edad65e19888627675aec8e17eddcea9f27c5f26bfd55",
+      "bytes": 2471426,
+      "width": 1427,
+      "height": 1993,
+      "format": "png",
+      "pack_id": "face-63035"
+    },
+    "63036": {
+      "sha256": "fab410dba10c8d937bf58681db7eb48565e08f12291dc8983a82a6cf22eaaf67",
+      "bytes": 2676900,
+      "width": 1506,
+      "height": 2000,
+      "format": "png",
+      "pack_id": "face-63036"
+    },
+    "63037": {
+      "sha256": "fc051d9990cfdc671102f6cb2c7825b3025ab7ea0f3a17bce071f50186341929",
+      "bytes": 2481415,
+      "width": 1462,
+      "height": 2010,
+      "format": "png",
+      "pack_id": "face-63037"
+    },
+    "63038": {
+      "sha256": "038f2b8e932791b3880cb8a0d71282123911eee74ddf93a340779bcf2406ca28",
+      "bytes": 2757880,
+      "width": 1488,
+      "height": 2053,
+      "format": "png",
+      "pack_id": "face-63038"
+    },
+    "63039": {
+      "sha256": "0d8789ea5a121d4f11bd59c2cbeceaffd273ef1b3a7f7933234167d201738a02",
+      "bytes": 2711988,
+      "width": 1456,
+      "height": 2014,
+      "format": "png",
+      "pack_id": "face-63039"
+    },
+    "64001a": {
+      "sha256": "211e3d69688707adfcad783540fd33cbdca96b04157f9ff0455066bdf407203e",
+      "bytes": 262249,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64001a"
+    },
+    "64001b": {
+      "sha256": "45ee6025961b7b814e12a2e1987fd9e35ddf54bfecd36101d79b7a1ec3521d8f",
+      "bytes": 229624,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64001b"
+    },
+    "64002": {
+      "sha256": "ba4e065a4dceeefd852fb3b391ec7c68ab660d506603c48b6ff72bf2563de57e",
+      "bytes": 215041,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64002"
+    },
+    "64003": {
+      "sha256": "99e0990eb55440c5805fc900af72d8a93bf9413b6789cdf8eb9a216d0b5e8316",
+      "bytes": 241665,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64003"
+    },
+    "64004": {
+      "sha256": "a4e930de73e141896249d9da93c94c27fb95c074fbd40c50ef3df973e0c710d8",
+      "bytes": 225198,
+      "width": 301,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64004"
+    },
+    "64005": {
+      "sha256": "7518be9a94a53979638384e79f0a766833b70a49e1ac6e1c111a16d4a2970d8f",
+      "bytes": 239286,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64005"
+    },
+    "64006": {
+      "sha256": "ca8ba31f79c9ca0c96e8c1b59bf9b3a3690be4abf6ec515426332851fb47d944",
+      "bytes": 234738,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64006"
+    },
+    "64007": {
+      "sha256": "4ad742ddabf9c6b8432b279493d0dd1dbeee17ef0c3cd042a3cfaa7ce86a5355",
+      "bytes": 223967,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64007"
+    },
+    "64008": {
+      "sha256": "23fb32be1a8ad167d02f4b26b9d37a8cc221748e0607817239ca62556fe11287",
+      "bytes": 230838,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64008"
+    },
+    "64009": {
+      "sha256": "d2514c6f7bea6bd2a58fcc686d4e0cb8428d04d7150eca6cdaee438a1a095dbf",
+      "bytes": 2664336,
+      "width": 1437,
+      "height": 1999,
+      "format": "png",
+      "pack_id": "face-64009"
+    },
+    "64010": {
+      "sha256": "bf3ea773f7fcc402dda580ba6f6bb84e6b4ad8316ae5c2e5ff283d456d185f56",
+      "bytes": 248834,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64010"
+    },
+    "64011": {
+      "sha256": "0c01229e3bcf53e92c4d847a86ee568405c535b5ac9abd83c6dab3398c606484",
+      "bytes": 2948644,
+      "width": 1463,
+      "height": 2043,
+      "format": "png",
+      "pack_id": "face-64011"
+    },
+    "64012": {
+      "sha256": "e3a5e3000486d5a6881d77af2c9f441cb4e807126b7089d4fa581cdad36030d0",
+      "bytes": 258899,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64012"
+    },
+    "64013": {
+      "sha256": "8caacf0c63433c21e069b7c9197d9589bd59587caf48a1f73098ddb715d8cd75",
+      "bytes": 240709,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64013"
+    },
+    "64014": {
+      "sha256": "1ca546936074ec99034117967942ad210f2eac09c0937a4da4f9fba9e2f0d57e",
+      "bytes": 3165340,
+      "width": 1411,
+      "height": 1995,
+      "format": "png",
+      "pack_id": "face-64014"
+    },
+    "64015": {
+      "sha256": "b2fc9f4784a6fe9aea3501bcb2ad34cd5fd7c52dd7f3a1eb846228acc8fa2ae1",
+      "bytes": 2354231,
+      "width": 1490,
+      "height": 2070,
+      "format": "png",
+      "pack_id": "face-64015"
+    },
+    "64016": {
+      "sha256": "428e1fa3c293c5d50a1ec3080e3c4d31b78bbe36840710b62dfc0b797e343a9d",
+      "bytes": 231392,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64016"
+    },
+    "64017": {
+      "sha256": "7f9cc14ade89b82a39677778c2d695596e1aa4ab7b02b02420624d48a31cdc2d",
+      "bytes": 2525495,
+      "width": 1413,
+      "height": 1997,
+      "format": "png",
+      "pack_id": "face-64017"
+    },
+    "64018": {
+      "sha256": "5d9f1b75bbf1d8b61639749e9f87776cfe7894732a59b2c16b2a3d00af06fedb",
+      "bytes": 257432,
+      "width": 301,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64018"
+    },
+    "64019": {
+      "sha256": "6fe3b4f6cf74144fe584366383673fd972c65ad39f939f456b035bd2ec325793",
+      "bytes": 247986,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64019"
+    },
+    "64020": {
+      "sha256": "4736876fba125200daa9744212426ac701718c05d2d4c83352c6e56dfbd591af",
+      "bytes": 230208,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64020"
+    },
+    "64021": {
+      "sha256": "d11ff396f1af11eeff11fb7c01d3da5e1048c5d8d10c963aab85665047ee8e9d",
+      "bytes": 2342931,
+      "width": 1409,
+      "height": 1994,
+      "format": "png",
+      "pack_id": "face-64021"
+    },
+    "64022": {
+      "sha256": "406ae816d0302b567688a6570c01eb0ed2c40ed56cf750c0be4125875ceb6ef6",
+      "bytes": 214423,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64022"
+    },
+    "64023": {
+      "sha256": "e9debcb5b5d58681014486d7c42221fc9c33debdbcdb6b7380af9430536033ff",
+      "bytes": 2162229,
+      "width": 1489,
+      "height": 2037,
+      "format": "png",
+      "pack_id": "face-64023"
+    },
+    "64024": {
+      "sha256": "650da86c7ea563b8f47005948133658ec8d74cc7bb0ba3ea36de088261730bf6",
+      "bytes": 186423,
+      "width": 300,
+      "height": 426,
+      "format": "png",
+      "pack_id": "face-64024"
+    },
+    "64025": {
+      "sha256": "d7a7d3e608b380912ac169da127c4be78ad624291945753247dd173d0ec0e3c9",
+      "bytes": 2661458,
+      "width": 1480,
+      "height": 2034,
+      "format": "png",
+      "pack_id": "face-64025"
+    },
+    "64026": {
+      "sha256": "31b91ef8bb74961999a6eb6e9c172f0eb78186d626061ed4d85ea7be61cc7834",
+      "bytes": 77798,
+      "width": 628,
+      "height": 900,
+      "format": "webp",
+      "pack_id": "face-64026"
+    },
+    "64027": {
+      "sha256": "0a0c92cb7b668b6fca7511cd00c3d52bcab188b154310a142aca1e4ac53e8295",
+      "bytes": 71668,
+      "width": 628,
+      "height": 900,
+      "format": "webp",
+      "pack_id": "face-64027"
+    },
+    "64028": {
+      "sha256": "63a59dfacd02a7f89aaa74d7d30557b6b5a6aa2b05eefdab04f784db3e2de330",
+      "bytes": 71676,
+      "width": 628,
+      "height": 900,
+      "format": "webp",
+      "pack_id": "face-64028"
+    },
+    "64029": {
+      "sha256": "69810a007edad3848757bfe185a726cc56f53fd6669425a866db7b422a11224f",
+      "bytes": 1697118,
+      "width": 628,
+      "height": 900,
+      "format": "png",
+      "pack_id": "face-64029"
+    },
+    "64030": {
+      "sha256": "3c809f64c25ac4c54a5b7aded9f30b93decc58809d07eaf9579be1855b21bf4b",
+      "bytes": 2405865,
+      "width": 1469,
+      "height": 1992,
+      "format": "png",
+      "pack_id": "face-64030"
+    },
+    "64031": {
+      "sha256": "4cd5b5fdf1d4d7db27f850c3f3791aebb1111d7aa365cc0d4e1f40152bda724d",
+      "bytes": 2795897,
+      "width": 1539,
+      "height": 2102,
+      "format": "png",
+      "pack_id": "face-64031"
+    },
+    "64032": {
+      "sha256": "420d55ac56e29c3c4ef4367041d2d907e5b532d32a84b2fac1fa4bee92feb8cc",
+      "bytes": 2796641,
+      "width": 1476,
+      "height": 2020,
+      "format": "png",
+      "pack_id": "face-64032"
+    },
+    "64033": {
+      "sha256": "c49e6188a2007114fc636680ce1a122d420a2058b47cc234b4b9720b18392f17",
+      "bytes": 2737593,
+      "width": 1453,
+      "height": 1970,
+      "format": "png",
+      "pack_id": "face-64033"
+    },
+    "65001a": {
+      "sha256": "cb03e0698cece17d100cb8e04c8593a329678c58582a9fb91dc8b51364aebd99",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65001a"
+    },
+    "65001b": {
+      "sha256": "eeb0ee0b94ad4f4b05b3c251917f6aa7e22563f90c97c91179c2046e81e90b32",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65001b"
+    },
+    "65002a": {
+      "sha256": "3a22981dfa3fe15b29b8d538691086ff33a1ba7b74cbae37f3736676869f71e8",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65002a"
+    },
+    "65002b": {
+      "sha256": "55ac6a13df5433700e32154fd24ef999bd276f95e3409a14690f320e10ba8585",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65002b"
+    },
+    "65003a": {
+      "sha256": "d89b677700e65eb3cb93ed945961c7a3f058f0cc29154d8796b6bad18e241249",
+      "bytes": 272366,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65003a"
+    },
+    "65003b": {
+      "sha256": "ee5bdf0612b30eb8fd573d84c71156087ea9a1bd51307b11a10bccfaedb72a3c",
+      "bytes": 270176,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65003b"
+    },
+    "65004a": {
+      "sha256": "a2602ff3f7deddd8487efa3a398911a6b3b8d97047266d9a9939b5e60fee2f8c",
+      "bytes": 270854,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65004a"
+    },
+    "65004b": {
+      "sha256": "b441dfcf6b97f79e3a7025c26c68155640f94da0d67b106dc98ed219e3bfcc31",
+      "bytes": 261426,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65004b"
+    },
+    "65005": {
+      "sha256": "b1f5a76c631f5a3222fa735ea8a91a0dc5c0e2ba05d652f27d6ae3dd8f9bdfd1",
+      "bytes": 232086,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65005"
+    },
+    "65006": {
+      "sha256": "b517eff20238d7dde4b1d59023e760daba9173e49cf229737a9250b6a14c8d6b",
+      "bytes": 251434,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65006"
+    },
+    "65007": {
+      "sha256": "fa3dbefedbfa3e721c394870623dfc5df2ee0287557db6a01e572d58a444eefa",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65007"
+    },
+    "65008": {
+      "sha256": "5a0157e81fc0a43a168e5016daa04d403ca3d858fc88b81aab292c4ba5ca2321",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65008"
+    },
+    "65009": {
+      "sha256": "ec5835d5f5c192cffc731cb16166f8f6b40665a11a60e932f033ddc6440540f9",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65009"
+    },
+    "65010": {
+      "sha256": "e59a3cf56c6ed8301aef89e1688f5ecc8471966290a12427592d63df62879eee",
+      "bytes": 262168,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65010"
+    },
+    "65011": {
+      "sha256": "c077b04a1cfec76c73afd37025b6d3f7ed540bfde74290ad5863d8f902ea6660",
+      "bytes": 243418,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65011"
+    },
+    "65012a": {
+      "sha256": "52c17440407842399846589f0195f612717709eb9bb23314f58204ad0f6cb7d0",
+      "bytes": 237172,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65012a"
+    },
+    "65012b": {
+      "sha256": "a97a5fa394596a92a7063e3a8b4ea3678dc0445006341f9796e6dbc7f7d226cb",
+      "bytes": 255200,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65012b"
+    },
+    "65013a": {
+      "sha256": "7d665eceee65364eefed50168d3b2485d485cf597a73ce3cd09bc3611da73ed1",
+      "bytes": 227688,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65013a"
+    },
+    "65013b": {
+      "sha256": "7241062f5aaeb5ad661be42aa41964aef7331c371bb7027f903ab7ae2142a746",
+      "bytes": 237590,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65013b"
+    },
+    "65014a": {
+      "sha256": "ea5e46416d346bcab8361f01a1ec25b603baeb167936e1bd91d409e0a5bdace2",
+      "bytes": 227294,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65014a"
+    },
+    "65014b": {
+      "sha256": "fca3c164f27344761abe7c01df214557357d055a9ab8af4df171c8479fdb5031",
+      "bytes": 248474,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65014b"
+    },
+    "65015a": {
+      "sha256": "ff1e4337989aa5ae63090f2f0d2a2647d6e12a5dcfbfdfa6a0686b9e8ca1b86b",
+      "bytes": 224860,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65015a"
+    },
+    "65015b": {
+      "sha256": "33c74f91c821a44ec8b59d02dfcb7e4462fcff22b8aa3a366d82b1f276117d09",
+      "bytes": 234988,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65015b"
+    },
+    "65016a": {
+      "sha256": "569e8602800bd8a77ff47f109ce1b7e1936e0e4719bc6342afac6f2ed94b7770",
+      "bytes": 226956,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65016a"
+    },
+    "65016b": {
+      "sha256": "64ed01a44c59212936330489b937fd7c6574c595342585eb8a3087f83e2c1eee",
+      "bytes": 244378,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65016b"
+    },
+    "65017a": {
+      "sha256": "fa6f14c1172c614c984e4cf32d7cc8aecac1080f26a2a9591c5a6b08ce7035fd",
+      "bytes": 226426,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65017a"
+    },
+    "65017b": {
+      "sha256": "dd3e46b5716529c7437e63d76570c9f356a4b5c9013cb704856ba3a12fd5cab8",
+      "bytes": 228230,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65017b"
+    },
+    "65018": {
+      "sha256": "e44185fb94cfe95f0f292728b55152d67f706720c12601ddfc0e394bfc4af167",
+      "bytes": 257090,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65018"
+    },
+    "65019": {
+      "sha256": "02400040258852682ffc914e61fb7c5399c8abf531a317804d5423d571a2c680",
+      "bytes": 228744,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65019"
+    },
+    "65020": {
+      "sha256": "8d1c29a00b130a638b84960b30c155adf6d5820861719a20fcb0cb7a531bee5c",
+      "bytes": 220540,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65020"
+    },
+    "65021": {
+      "sha256": "10df9ae91b9728463756581adee6ee5e525cdc7934e23643bb182d664df2e219",
+      "bytes": 239110,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65021"
+    },
+    "65022": {
+      "sha256": "153b1ebb7602edd73182709b3b0a5fae9d8899fb200258a1b75e62a88fea5f29",
+      "bytes": 210736,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65022"
+    },
+    "65023": {
+      "sha256": "99fb654886601794a8588a92bce55dc0efcc570f9572848412980483e962288b",
+      "bytes": 226312,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65023"
+    },
+    "65024": {
+      "sha256": "9d780db6cfdcae68b2598a418e794dbaec4e83b7eac5a31a241209fa1b9c9989",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65024"
+    },
+    "65025": {
+      "sha256": "1c774212ff8c3815b4f5a5cd95f8c5112a0e6b557fe6f90f6f76a2e4fe717aa5",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65025"
+    },
+    "65026": {
+      "sha256": "fdda0368a6d1817b173c3c25e9fde967451a9c2236e42b94c149f034a40bf86a",
+      "bytes": 194570,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65026"
+    },
+    "65027": {
+      "sha256": "b76ba23b99ab6301bad19b9d9276352b8990ba8624f5d01175e1b5bc6fcca8ac",
+      "bytes": 203962,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65027"
+    },
+    "65028": {
+      "sha256": "b66e335543ff6af37b19aabb67ec6dc118e0f1261eeeb83f314407fccf6b3696",
+      "bytes": 222308,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65028"
+    },
+    "65029": {
+      "sha256": "4794b2f796941a6ff16ccbe48bd522c214f0742fdaf1eef23ef308bddff9c5a4",
+      "bytes": 231914,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65029"
+    },
+    "65030": {
+      "sha256": "7ef80e529d27514898779d490d9e8987a313ef137fd112caf671a67bc8f15f8f",
+      "bytes": 241070,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65030"
+    },
+    "65031": {
+      "sha256": "9ab093a4e70ef5a0bf1d2a2d90dfe8c94a74923db91db4841579587118a4a9f3",
+      "bytes": 228470,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65031"
+    },
+    "65032": {
+      "sha256": "d6f9de6ce0b92e5752988715b89c1a1f280a88cdc08ba8a5779095ffaeaf3b5b",
+      "bytes": 213206,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65032"
+    },
+    "65033": {
+      "sha256": "fb49f5016b414d5da4edbd0998543800e1d97af84d3900c387c8d5b1175e966f",
+      "bytes": 233744,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65033"
+    },
+    "65034": {
+      "sha256": "c2d820859ae780388e59508f64e0db827fd6f7650d014add16023753fd2df246",
+      "bytes": 248160,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65034"
+    },
+    "65035": {
+      "sha256": "11b965a96a9cde99f4c27250b5f87bbb5c1dd8b796985cf5c1d1f9c71535de7b",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65035"
+    },
+    "65036": {
+      "sha256": "1504a73cd3f26b488dd654abaaba4caee6cdf574575344a5d613a3863249fe89",
+      "bytes": 241586,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65036"
+    },
+    "65037": {
+      "sha256": "4a00c147f7a379f7e462cfd9241aeee6f3931e3c92bd8ee8346d122c3243efbc",
+      "bytes": 223304,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65037"
+    },
+    "65038a": {
+      "sha256": "e77b33cc5af5a532b8a9197a7529a6f3930dfe85a49678e4af14f583b4bb77b0",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65038a"
+    },
+    "65038b": {
+      "sha256": "5e50185d76e0f2eb7e7a4df7dd8d995b49ee92d907e88c53e4b1dc60528118d4",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65038b"
+    },
+    "65039a": {
+      "sha256": "e274358fffaddce7552a5ce0b2427c0a891bfabea536dc96139a47f8925e12d9",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65039a"
+    },
+    "65039b": {
+      "sha256": "66a28ff49dc281df7b7bb1a261094a400b34fb062ac5977ed5b56ffebc79a249",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65039b"
+    },
+    "65040": {
+      "sha256": "6ed5eed164ae80339160994c20497cbcf898975dd59e26f5f2ad1a9fba128ec1",
+      "bytes": 257514,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65040"
+    },
+    "65041": {
+      "sha256": "845e30d5df212ba5376fbaf63c9a541a0dd4f88a37310b79d3466d23a32f686d",
+      "bytes": 205320,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65041"
+    },
+    "65042": {
+      "sha256": "b415b94f8df78544444b5eba035eb16a074fc3cec2f5dced776e92748ad992ad",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65042"
+    },
+    "65043": {
+      "sha256": "361cc4d8fa032fd08f8da31e6230181a4c4212581297d1a3450ed0ca429196f3",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65043"
+    },
+    "65044": {
+      "sha256": "e4d07fdeb155a7e635c95b3284f22a44cde775ad3ca3ed170bac09711f6901c1",
+      "bytes": 217934,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65044"
+    },
+    "65045": {
+      "sha256": "15cfea0737a07cdc20576cafbb50ee8dd852f811e61a254cf05dd4cb943f0b50",
+      "bytes": 211346,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65045"
+    },
+    "65046": {
+      "sha256": "0ad6dea477617e1ca8be2efe962706b0199232f6426a4d78d9ef49e51976dbac",
+      "bytes": 261372,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65046"
+    },
+    "65047": {
+      "sha256": "183b3c54a18f3338a44d589aebfead21db28fe79a53d253c344951cf8dcb5fee",
+      "bytes": 202610,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65047"
+    },
+    "65048": {
+      "sha256": "80cc3f6f3fdfc13a449978c3db311685cb8a83e16da18d5fb44893563dc58bcc",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65048"
+    },
+    "65049": {
+      "sha256": "6da3fe207b18f8e7e8b1ce2e55fe9f95925f6dda33e4dbcf695fcbc052081d3a",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65049"
+    },
+    "65050": {
+      "sha256": "601985ac38dee340f06bb85700da7c174d5bae4fb5d715df3a2ec26423ce928b",
+      "bytes": 216656,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65050"
+    },
+    "65051": {
+      "sha256": "6036ee25ce45839ca6d18452fddab1c0e9e78481b2b655621c705b1a2bfe3b6c",
+      "bytes": 215308,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65051"
+    },
+    "65052": {
+      "sha256": "74754bf7d4bb28d9097d8632cde46ccf8e9d2bc9552eb84544087a5a0c964069",
+      "bytes": 205582,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65052"
+    },
+    "65053": {
+      "sha256": "82fa5e54f5b78ad0bf53cfb84f6b41bd9bd66e23a3c3a347c9f03719197c5991",
+      "bytes": 239548,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65053"
+    },
+    "65054": {
+      "sha256": "d8c744b6165c94d99515e645559d01e259916148809c07237f562d1543172c94",
+      "bytes": 213558,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65054"
+    },
+    "65055": {
+      "sha256": "4a3b67db937b5277f0701b2c3f68508566209b038831726209115a7ee58de2ee",
+      "bytes": 218834,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65055"
+    },
+    "65056": {
+      "sha256": "242ee536c3944a6c9366b62c8a728be2d13fe4fb1a6170379d5528add0e4d0b7",
+      "bytes": 196978,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65056"
+    },
+    "65057": {
+      "sha256": "61883440f5606c384bfd250972e148fda9568c5c0bea59d7432ed5b6b1435da1",
+      "bytes": 207178,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65057"
+    },
+    "65058": {
+      "sha256": "fc772061763cc5bab84d7ad88ab31323bee2e1c12993d0415206bd08ffddc381",
+      "bytes": 221892,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65058"
+    },
+    "65059": {
+      "sha256": "12a81e3ec3f9f4ad07ef9d6e35f1bc184a4756393c89b4c5453aa56a3e95613e",
+      "bytes": 217188,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65059"
+    },
+    "65060a": {
+      "sha256": "0931cf2b58a64053a63c6697e3e641aec8bcd0508436a98e42d990af474e4f3f",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65060a"
+    },
+    "65060b": {
+      "sha256": "b37d2117501e222fc3ad2a4afbf6f7a960b7637dd942c09bf5b7de20b8c404ab",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65060b"
+    },
+    "65061a": {
+      "sha256": "99bae13717183866c3cec9da946c64a8f21fa70da2351a63fbc1513c95410a07",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65061a"
+    },
+    "65061b": {
+      "sha256": "d40d734292c086bbd50d81ec16a87000f5955de100067536670eb12f022d6781",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65061b"
+    },
+    "65062": {
+      "sha256": "916228626f10535c09847b7363047ae5e479621619b98ffa213fa950ae50375d",
+      "bytes": 228378,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65062"
+    },
+    "65063": {
+      "sha256": "077ebe1e123465b8f3e78c60cdab013e88be579ae04fc6e620b039d4fecea86b",
+      "bytes": 250446,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65063"
+    },
+    "65064": {
+      "sha256": "db9cc49725c2355fb80c4e0588f040eb5e2bb00c5bfc565010dd6315e32bdc07",
+      "bytes": 247620,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65064"
+    },
+    "65065": {
+      "sha256": "3d132f0aaeae837cb83f1abb6c889a05a71f13092fe27bb691da4c87c26fa4d2",
+      "bytes": 259086,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65065"
+    },
+    "65066": {
+      "sha256": "54816aa606928980f439d031b4c045b8fd47edd070695abfdd3dcc24b97976c9",
+      "bytes": 259854,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65066"
+    },
+    "65067": {
+      "sha256": "397456d0f7f17c3431c835db84abd4b60b04d977a2ae7ff9dfd012e8405d6245",
+      "bytes": 246668,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65067"
+    },
+    "65068": {
+      "sha256": "501274d36e50588e7ac39ef089c669b07f8aa224b84e1b7e05cc0f223e5a5014",
+      "bytes": 238724,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65068"
+    },
+    "65069": {
+      "sha256": "e0b541365c8d27579f3c06aa4cb071e5cc5d436fc59f1f24cb58f76c4cd30317",
+      "bytes": 241272,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65069"
+    },
+    "65070": {
+      "sha256": "c09027b3824697c8c3ff145b5fa79fa79c0be487e1047d09876614b50b072e63",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65070"
+    },
+    "65071": {
+      "sha256": "4ca5719b03b13b701aeaea8924e04f4d590a9427ac4668709939b68d560a73b8",
+      "bytes": 229966,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65071"
+    },
+    "65072a": {
+      "sha256": "e7514f407be0db27fd345a4982b7091827b08ce190bffec7633d9241bbc0ec84",
+      "bytes": 217590,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65072a"
+    },
+    "65072b": {
+      "sha256": "35ea710276ab4585a425bdc57cfc12f9c2e8787cc87d6cd83a4fc71301486cac",
+      "bytes": 268896,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65072b"
+    },
+    "65073": {
+      "sha256": "9aac84cce79fce5e86a0c3a86dfb070daaa6963aa85be772fac96ce5a81963d7",
+      "bytes": 192756,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65073"
+    },
+    "65074": {
+      "sha256": "04fad631fa4b861a81ae8ec2948bfa9662aaaa907774a4c40ddd977bfb043090",
+      "bytes": 219362,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65074"
+    },
+    "65075": {
+      "sha256": "5ea8b7f01fa971c482528b78a703fd4b9cff26df6e9f0af8ccbc16c427836c3b",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65075"
+    },
+    "65076": {
+      "sha256": "395c53a820ebe9e9fa1ea90b9918f38f8a6b635a42e020307d3389139151df2d",
+      "bytes": 2207151,
+      "width": 715,
+      "height": 1028,
+      "format": "png",
+      "pack_id": "face-65076"
+    },
+    "65077": {
+      "sha256": "e79b30a4f57e9b636d5bec9d90c22df12d27fe5d0272011fd88deb96eeb525b7",
+      "bytes": 205450,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65077"
+    },
+    "65078": {
+      "sha256": "538bc7dabb99de47ce513f83aef23f4a6b6c4d3fb0ad9ec00011988d4702e96e",
+      "bytes": 239260,
+      "width": 715,
+      "height": 1028,
+      "format": "webp",
+      "pack_id": "face-65078"
     }
   },
   "aliases": {
@@ -33517,7 +34829,10 @@
     "59032": "58034",
     "59033": "01092",
     "59034": "08023",
-    "60025": "26034"
+    "60025": "26034",
+    "63024": "01088",
+    "63025": "01089",
+    "63026": "01090"
   },
   "packs": {
     "angel-d5b2a90ad0e9d911738c": {
@@ -67310,6 +68625,1510 @@
           "format": "png"
         }
       }
+    },
+    "face-63001a": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e2-1.png",
+      "sha256": "1a9d8efa8482879ade9d0675c9c9cbf57be0d79df321fe76aacf09b99d9d712d",
+      "bytes": 252957,
+      "files": [
+        "63001a"
+      ],
+      "encoding": "image"
+    },
+    "face-63001b": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e1-1.png",
+      "sha256": "b1338eaf33814a485b1429ede57d13a1d0eee0a8c78b23715741f1006bbb696a",
+      "bytes": 231453,
+      "files": [
+        "63001b"
+      ],
+      "encoding": "image"
+    },
+    "face-63002": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e3-1.png",
+      "sha256": "0231c6b79520885935bfbc9534548baaa66cc9966d346426dc7bc3595af6e473",
+      "bytes": 250891,
+      "files": [
+        "63002"
+      ],
+      "encoding": "image"
+    },
+    "face-63003": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e4.png",
+      "sha256": "c3a3c5619d59229d59b00a3a88b2c440b8991edda7c474d05af0c84899b29676",
+      "bytes": 212328,
+      "files": [
+        "63003"
+      ],
+      "encoding": "image"
+    },
+    "face-63004": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e5.png",
+      "sha256": "ddebb0170432c4a511654f52eaaf1f1b4f843140472664f55ec61740c9c29e0c",
+      "bytes": 245251,
+      "files": [
+        "63004"
+      ],
+      "encoding": "image"
+    },
+    "face-63005": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e10.png",
+      "sha256": "574812d3d92757f75c67cb7b9f0c33161d4857b333494b8fc0b8a2cbb8928fc3",
+      "bytes": 213148,
+      "files": [
+        "63005"
+      ],
+      "encoding": "image"
+    },
+    "face-63006": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e11.png",
+      "sha256": "cc9d4925b175f2d1996b6c7a8631d5714b2ea0c5d96c08f69c03702b38e36f1f",
+      "bytes": 235676,
+      "files": [
+        "63006"
+      ],
+      "encoding": "image"
+    },
+    "face-63007": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e8.png",
+      "sha256": "e592273adf46d21946cbb4b20ee078f4639b6ca3028dad09bfe17e9644f16130",
+      "bytes": 246409,
+      "files": [
+        "63007"
+      ],
+      "encoding": "image"
+    },
+    "face-63008": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e9.png",
+      "sha256": "907e3ab0131ed95b2ae0a2b24c9795ff8d9d639d60f4ada576b25306ae6385b3",
+      "bytes": 230855,
+      "files": [
+        "63008"
+      ],
+      "encoding": "image"
+    },
+    "face-63009": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e6.png",
+      "sha256": "6933f6b5033af90ba4aecc839da59d307789a3a555ee8c444fc616da878444f4",
+      "bytes": 239261,
+      "files": [
+        "63009"
+      ],
+      "encoding": "image"
+    },
+    "face-63010": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-14-44-screenshot.png",
+      "sha256": "597d1e079bb41be19afc7c5886217e215b95509e67ef39f804cbaff810b1bbe5",
+      "bytes": 1936056,
+      "files": [
+        "63010"
+      ],
+      "encoding": "image"
+    },
+    "face-63011": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-15-12-screenshot.png",
+      "sha256": "a659fd62c7fc63c07a292bb7c86071891ae4371e79e701930136dcfeb09988bb",
+      "bytes": 2798766,
+      "files": [
+        "63011"
+      ],
+      "encoding": "image"
+    },
+    "face-63012": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e7.png",
+      "sha256": "46a2683b76785757841d16f04c37a711e5df4c0e5656d9aab33ea4bec9712db6",
+      "bytes": 246490,
+      "files": [
+        "63012"
+      ],
+      "encoding": "image"
+    },
+    "face-63013": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e13.png",
+      "sha256": "4ea18c8b224b072b2f04378cb8d731f261911d5e8d65f58c49cdf50f7436da5c",
+      "bytes": 273163,
+      "files": [
+        "63013"
+      ],
+      "encoding": "image"
+    },
+    "face-63014": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-15-22-screenshot.png",
+      "sha256": "b8b7554ab2b6cecbfed68e8aa4667819534f0164022360feca9913fe33463578",
+      "bytes": 2225160,
+      "files": [
+        "63014"
+      ],
+      "encoding": "image"
+    },
+    "face-63015": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e15.png",
+      "sha256": "e2d4531169affb6dff6b2942b720abd7a412cc2ab1a74af42dec59af4fb2ce21",
+      "bytes": 245847,
+      "files": [
+        "63015"
+      ],
+      "encoding": "image"
+    },
+    "face-63016": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e14.png",
+      "sha256": "97d3de26fc2549f7805938e21b1730047db423503729545c9da7528a71078c14",
+      "bytes": 243659,
+      "files": [
+        "63016"
+      ],
+      "encoding": "image"
+    },
+    "face-63017": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e18.png",
+      "sha256": "e88bded2facb12ab8def1029cef54bdaf4152de40d43b07dc1eb7dd291ad8ddc",
+      "bytes": 249125,
+      "files": [
+        "63017"
+      ],
+      "encoding": "image"
+    },
+    "face-63018": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e16.png",
+      "sha256": "57db063b8d0c5249dd45777bbb21da43345f5bf79198925ce3a5c377bcffd203",
+      "bytes": 250346,
+      "files": [
+        "63018"
+      ],
+      "encoding": "image"
+    },
+    "face-63019": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e20.png",
+      "sha256": "6417436277fd70cab2a6669f913030000f1f8a0c5bae513ec04f545a6d87a043",
+      "bytes": 201215,
+      "files": [
+        "63019"
+      ],
+      "encoding": "image"
+    },
+    "face-63020": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e19.png",
+      "sha256": "40bec3323de6aa5db95af1431c724cc1b19c3ffff051f96fc639b79f2b094c59",
+      "bytes": 255549,
+      "files": [
+        "63020"
+      ],
+      "encoding": "image"
+    },
+    "face-63021": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-15-59-screenshot.png",
+      "sha256": "2cd18c3dfdcf14529d4beeb48bbd26be962c66a7a2972355091f9748c5707a87",
+      "bytes": 2984652,
+      "files": [
+        "63021"
+      ],
+      "encoding": "image"
+    },
+    "face-63022": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-16-32-screenshot.png",
+      "sha256": "e7cc222569a0089f2f5831a4d36b88d8cfbced8b3dd97266b26af35be7d4dfac",
+      "bytes": 2327038,
+      "files": [
+        "63022"
+      ],
+      "encoding": "image"
+    },
+    "face-63023": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e21.png",
+      "sha256": "a34f512b4ddaa169956908b6f3653cf40a389ecb4a47d5b5ef6a41acffab77b5",
+      "bytes": 241714,
+      "files": [
+        "63023"
+      ],
+      "encoding": "image"
+    },
+    "face-63027": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/e12-1.png",
+      "sha256": "da7cc0e4c5d8196f9c1753c32ef8ea45d00d028079a415a728686720398165eb",
+      "bytes": 220152,
+      "files": [
+        "63027"
+      ],
+      "encoding": "image"
+    },
+    "face-63028": {
+      "url": "https://marvel.champions-digital-game.com/card-art/bundles/cards/63028.png",
+      "sha256": "e5d01da06ee2463b981da0e6f7289b2bb599980565fe7d6e595d32774c2374dc",
+      "bytes": 57072,
+      "files": [
+        "63028"
+      ],
+      "encoding": "image"
+    },
+    "face-63029": {
+      "url": "https://marvel.champions-digital-game.com/card-art/bundles/cards/63029.png",
+      "sha256": "b0f7d02938859b0374e30045f8e208f4b361a929113a4602f3a930b9912084d4",
+      "bytes": 59366,
+      "files": [
+        "63029"
+      ],
+      "encoding": "image"
+    },
+    "face-63030": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12053284088661545987/822A23E2DB6DFD7785DA7ABBB148A6BACFA3660C/",
+      "sha256": "a784896170472c34dd4169c5c97b05bfbee8ff1eb845b6f7a30997499ae0cc62",
+      "bytes": 587905,
+      "files": [
+        "63030"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-63031": {
+      "url": "https://marvel.champions-digital-game.com/card-art/bundles/cards/63031.png",
+      "sha256": "7418a69f90dd0186683fe42a9a33fb2ebca94cb08799415f3d86138459da472e",
+      "bytes": 48284,
+      "files": [
+        "63031"
+      ],
+      "encoding": "image"
+    },
+    "face-63032": {
+      "url": "https://marvel.champions-digital-game.com/card-art/bundles/cards/63032.png",
+      "sha256": "d689f3e621870b1aa8d9a50f603dca47b97e8b008628541f014049f2690dc2db",
+      "bytes": 68400,
+      "files": [
+        "63032"
+      ],
+      "encoding": "image"
+    },
+    "face-63033": {
+      "url": "https://marvel.champions-digital-game.com/card-art/bundles/cards/63033.png",
+      "sha256": "ab11adcefa6dbf4cdef56075451d7b6ad7f17ed9a1a04374c29e221d653d2920",
+      "bytes": 63048,
+      "files": [
+        "63033"
+      ],
+      "encoding": "image"
+    },
+    "face-63034": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-17-27-screenshot.png",
+      "sha256": "476a0516194ebbaa11b5185990887038d0c7f6d467f5cfd9f538a86fd4cf794c",
+      "bytes": 2265319,
+      "files": [
+        "63034"
+      ],
+      "encoding": "image",
+      "rotate": 90
+    },
+    "face-63035": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-18-10-screenshot.png",
+      "sha256": "1cb080cf99992d81d07edad65e19888627675aec8e17eddcea9f27c5f26bfd55",
+      "bytes": 2471426,
+      "files": [
+        "63035"
+      ],
+      "encoding": "image"
+    },
+    "face-63036": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-18-32-screenshot.png",
+      "sha256": "fab410dba10c8d937bf58681db7eb48565e08f12291dc8983a82a6cf22eaaf67",
+      "bytes": 2676900,
+      "files": [
+        "63036"
+      ],
+      "encoding": "image"
+    },
+    "face-63037": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-18-59-screenshot.png",
+      "sha256": "fc051d9990cfdc671102f6cb2c7825b3025ab7ea0f3a17bce071f50186341929",
+      "bytes": 2481415,
+      "files": [
+        "63037"
+      ],
+      "encoding": "image"
+    },
+    "face-63038": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-19-15-screenshot.png",
+      "sha256": "038f2b8e932791b3880cb8a0d71282123911eee74ddf93a340779bcf2406ca28",
+      "bytes": 2757880,
+      "files": [
+        "63038"
+      ],
+      "encoding": "image"
+    },
+    "face-63039": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-20-13-screenshot.png",
+      "sha256": "0d8789ea5a121d4f11bd59c2cbeceaffd273ef1b3a7f7933234167d201738a02",
+      "bytes": 2711988,
+      "files": [
+        "63039"
+      ],
+      "encoding": "image"
+    },
+    "face-64001a": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/2.png",
+      "sha256": "211e3d69688707adfcad783540fd33cbdca96b04157f9ff0455066bdf407203e",
+      "bytes": 262249,
+      "files": [
+        "64001a"
+      ],
+      "encoding": "image"
+    },
+    "face-64001b": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/1.png",
+      "sha256": "45ee6025961b7b814e12a2e1987fd9e35ddf54bfecd36101d79b7a1ec3521d8f",
+      "bytes": 229624,
+      "files": [
+        "64001b"
+      ],
+      "encoding": "image"
+    },
+    "face-64002": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/7.png",
+      "sha256": "ba4e065a4dceeefd852fb3b391ec7c68ab660d506603c48b6ff72bf2563de57e",
+      "bytes": 215041,
+      "files": [
+        "64002"
+      ],
+      "encoding": "image"
+    },
+    "face-64003": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/11-1.png",
+      "sha256": "99e0990eb55440c5805fc900af72d8a93bf9413b6789cdf8eb9a216d0b5e8316",
+      "bytes": 241665,
+      "files": [
+        "64003"
+      ],
+      "encoding": "image"
+    },
+    "face-64004": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/8.png",
+      "sha256": "a4e930de73e141896249d9da93c94c27fb95c074fbd40c50ef3df973e0c710d8",
+      "bytes": 225198,
+      "files": [
+        "64004"
+      ],
+      "encoding": "image"
+    },
+    "face-64005": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/10.png",
+      "sha256": "7518be9a94a53979638384e79f0a766833b70a49e1ac6e1c111a16d4a2970d8f",
+      "bytes": 239286,
+      "files": [
+        "64005"
+      ],
+      "encoding": "image"
+    },
+    "face-64006": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/9.png",
+      "sha256": "ca8ba31f79c9ca0c96e8c1b59bf9b3a3690be4abf6ec515426332851fb47d944",
+      "bytes": 234738,
+      "files": [
+        "64006"
+      ],
+      "encoding": "image"
+    },
+    "face-64007": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/6.png",
+      "sha256": "4ad742ddabf9c6b8432b279493d0dd1dbeee17ef0c3cd042a3cfaa7ce86a5355",
+      "bytes": 223967,
+      "files": [
+        "64007"
+      ],
+      "encoding": "image"
+    },
+    "face-64008": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/3.png",
+      "sha256": "23fb32be1a8ad167d02f4b26b9d37a8cc221748e0607817239ca62556fe11287",
+      "bytes": 230838,
+      "files": [
+        "64008"
+      ],
+      "encoding": "image"
+    },
+    "face-64009": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-9-46-screenshot.png",
+      "sha256": "d2514c6f7bea6bd2a58fcc686d4e0cb8428d04d7150eca6cdaee438a1a095dbf",
+      "bytes": 2664336,
+      "files": [
+        "64009"
+      ],
+      "encoding": "image"
+    },
+    "face-64010": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/4.png",
+      "sha256": "bf3ea773f7fcc402dda580ba6f6bb84e6b4ad8316ae5c2e5ff283d456d185f56",
+      "bytes": 248834,
+      "files": [
+        "64010"
+      ],
+      "encoding": "image"
+    },
+    "face-64011": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-9-54-screenshot.png",
+      "sha256": "0c01229e3bcf53e92c4d847a86ee568405c535b5ac9abd83c6dab3398c606484",
+      "bytes": 2948644,
+      "files": [
+        "64011"
+      ],
+      "encoding": "image"
+    },
+    "face-64012": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/5.png",
+      "sha256": "e3a5e3000486d5a6881d77af2c9f441cb4e807126b7089d4fa581cdad36030d0",
+      "bytes": 258899,
+      "files": [
+        "64012"
+      ],
+      "encoding": "image"
+    },
+    "face-64013": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/12.png",
+      "sha256": "8caacf0c63433c21e069b7c9197d9589bd59587caf48a1f73098ddb715d8cd75",
+      "bytes": 240709,
+      "files": [
+        "64013"
+      ],
+      "encoding": "image"
+    },
+    "face-64014": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-10-16-screenshot.png",
+      "sha256": "1ca546936074ec99034117967942ad210f2eac09c0937a4da4f9fba9e2f0d57e",
+      "bytes": 3165340,
+      "files": [
+        "64014"
+      ],
+      "encoding": "image"
+    },
+    "face-64015": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-11-8-screenshot.png",
+      "sha256": "b2fc9f4784a6fe9aea3501bcb2ad34cd5fd7c52dd7f3a1eb846228acc8fa2ae1",
+      "bytes": 2354231,
+      "files": [
+        "64015"
+      ],
+      "encoding": "image"
+    },
+    "face-64016": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/14.png",
+      "sha256": "428e1fa3c293c5d50a1ec3080e3c4d31b78bbe36840710b62dfc0b797e343a9d",
+      "bytes": 231392,
+      "files": [
+        "64016"
+      ],
+      "encoding": "image"
+    },
+    "face-64017": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-11-21-screenshot.png",
+      "sha256": "7f9cc14ade89b82a39677778c2d695596e1aa4ab7b02b02420624d48a31cdc2d",
+      "bytes": 2525495,
+      "files": [
+        "64017"
+      ],
+      "encoding": "image"
+    },
+    "face-64018": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/15.png",
+      "sha256": "5d9f1b75bbf1d8b61639749e9f87776cfe7894732a59b2c16b2a3d00af06fedb",
+      "bytes": 257432,
+      "files": [
+        "64018"
+      ],
+      "encoding": "image"
+    },
+    "face-64019": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/13.png",
+      "sha256": "6fe3b4f6cf74144fe584366383673fd972c65ad39f939f456b035bd2ec325793",
+      "bytes": 247986,
+      "files": [
+        "64019"
+      ],
+      "encoding": "image"
+    },
+    "face-64020": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/16.png",
+      "sha256": "4736876fba125200daa9744212426ac701718c05d2d4c83352c6e56dfbd591af",
+      "bytes": 230208,
+      "files": [
+        "64020"
+      ],
+      "encoding": "image"
+    },
+    "face-64021": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-11-38-screenshot.png",
+      "sha256": "d11ff396f1af11eeff11fb7c01d3da5e1048c5d8d10c963aab85665047ee8e9d",
+      "bytes": 2342931,
+      "files": [
+        "64021"
+      ],
+      "encoding": "image"
+    },
+    "face-64022": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/17.png",
+      "sha256": "406ae816d0302b567688a6570c01eb0ed2c40ed56cf750c0be4125875ceb6ef6",
+      "bytes": 214423,
+      "files": [
+        "64022"
+      ],
+      "encoding": "image"
+    },
+    "face-64023": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-12-15-screenshot.png",
+      "sha256": "e9debcb5b5d58681014486d7c42221fc9c33debdbcdb6b7380af9430536033ff",
+      "bytes": 2162229,
+      "files": [
+        "64023"
+      ],
+      "encoding": "image"
+    },
+    "face-64024": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/08/18.png",
+      "sha256": "650da86c7ea563b8f47005948133658ec8d74cc7bb0ba3ea36de088261730bf6",
+      "bytes": 186423,
+      "files": [
+        "64024"
+      ],
+      "encoding": "image"
+    },
+    "face-64025": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-12-32-screenshot.png",
+      "sha256": "d7a7d3e608b380912ac169da127c4be78ad624291945753247dd173d0ec0e3c9",
+      "bytes": 2661458,
+      "files": [
+        "64025"
+      ],
+      "encoding": "image"
+    },
+    "face-64026": {
+      "url": "https://marvel.champions-digital-game.com/card-art/bundles/cards/64026.png",
+      "sha256": "31b91ef8bb74961999a6eb6e9c172f0eb78186d626061ed4d85ea7be61cc7834",
+      "bytes": 77798,
+      "files": [
+        "64026"
+      ],
+      "encoding": "image"
+    },
+    "face-64027": {
+      "url": "https://marvel.champions-digital-game.com/card-art/bundles/cards/64027.png",
+      "sha256": "0a0c92cb7b668b6fca7511cd00c3d52bcab188b154310a142aca1e4ac53e8295",
+      "bytes": 71668,
+      "files": [
+        "64027"
+      ],
+      "encoding": "image"
+    },
+    "face-64028": {
+      "url": "https://marvel.champions-digital-game.com/card-art/bundles/cards/64028.png",
+      "sha256": "63a59dfacd02a7f89aaa74d7d30557b6b5a6aa2b05eefdab04f784db3e2de330",
+      "bytes": 71676,
+      "files": [
+        "64028"
+      ],
+      "encoding": "image"
+    },
+    "face-64029": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13507954876997179593/9F8BE52EA27A7EDA48D125957EFE4EFE908D65FC/",
+      "sha256": "b199c168475d2b0efc3d48538d083b9500ade35770a239d6d3105e3321efd2f2",
+      "bytes": 625478,
+      "files": [
+        "64029"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-64030": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-12-55-screenshot.png",
+      "sha256": "3c809f64c25ac4c54a5b7aded9f30b93decc58809d07eaf9579be1855b21bf4b",
+      "bytes": 2405865,
+      "files": [
+        "64030"
+      ],
+      "encoding": "image"
+    },
+    "face-64031": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-13-27-screenshot.png",
+      "sha256": "4cd5b5fdf1d4d7db27f850c3f3791aebb1111d7aa365cc0d4e1f40152bda724d",
+      "bytes": 2795897,
+      "files": [
+        "64031"
+      ],
+      "encoding": "image"
+    },
+    "face-64032": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-13-51-screenshot.png",
+      "sha256": "420d55ac56e29c3c4ef4367041d2d907e5b532d32a84b2fac1fa4bee92feb8cc",
+      "bytes": 2796641,
+      "files": [
+        "64032"
+      ],
+      "encoding": "image"
+    },
+    "face-64033": {
+      "url": "https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-20-36-screenshot.png",
+      "sha256": "c49e6188a2007114fc636680ce1a122d420a2058b47cc234b4b9720b18392f17",
+      "bytes": 2737593,
+      "files": [
+        "64033"
+      ],
+      "encoding": "image"
+    },
+    "face-65001a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11534153478505840863/212B6F715E3F237913B0CA7810DC8E7827842A13/",
+      "sha256": "df3d13355b6df5c2918144dfcfa7cf1d8f7634b3a5e1945acabb955b9bac2530",
+      "bytes": 269652,
+      "files": [
+        "65001a"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65001b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12965836580840626137/81C94B96BC7C7E9377663008B66746C7AFF4E713/",
+      "sha256": "5e88bb978f22a8c0892982aa1fe5aa461a7e92366ca68bbe1d9483a6e00d42ee",
+      "bytes": 249092,
+      "files": [
+        "65001b"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65002a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/17859853176533585533/98B5683DECF60DFE9CCCC92A36222A48593A5A2B/",
+      "sha256": "f377167e1ee831649afbbc43c0ba0f69c269c662650dc1fe198a5bbf1e023a3e",
+      "bytes": 262364,
+      "files": [
+        "65002a"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65002b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/10010933552714800084/40D776C2A5930A58F94F02EFA800914C871036F7/",
+      "sha256": "99c385633d676dca3f691866292cd8f419cb57e2403e2e7f2a31195348440b21",
+      "bytes": 259286,
+      "files": [
+        "65002b"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65003a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12388658854028740168/4EB7D331AAB6D7A3038EA57E7123EA35608C2297/",
+      "sha256": "d89b677700e65eb3cb93ed945961c7a3f058f0cc29154d8796b6bad18e241249",
+      "bytes": 272366,
+      "files": [
+        "65003a"
+      ],
+      "encoding": "image"
+    },
+    "face-65003b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/17645235556541648655/89271A6FDB21A100E7BC232FBB5224A558B0F84E/",
+      "sha256": "ee5bdf0612b30eb8fd573d84c71156087ea9a1bd51307b11a10bccfaedb72a3c",
+      "bytes": 270176,
+      "files": [
+        "65003b"
+      ],
+      "encoding": "image"
+    },
+    "face-65004a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16434017117213608157/DEAF4FDC2857BE45CC6EDBF13A828F8E61BCCF16/",
+      "sha256": "a2602ff3f7deddd8487efa3a398911a6b3b8d97047266d9a9939b5e60fee2f8c",
+      "bytes": 270854,
+      "files": [
+        "65004a"
+      ],
+      "encoding": "image"
+    },
+    "face-65004b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/9980815441448434280/951F1E199D0AB76867C8E0D0489C92A62353F989/",
+      "sha256": "b441dfcf6b97f79e3a7025c26c68155640f94da0d67b106dc98ed219e3bfcc31",
+      "bytes": 261426,
+      "files": [
+        "65004b"
+      ],
+      "encoding": "image"
+    },
+    "face-65005": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13533280251602662264/C2663370413C3AE14EAEDE54116639FF8724B0A4/",
+      "sha256": "b1f5a76c631f5a3222fa735ea8a91a0dc5c0e2ba05d652f27d6ae3dd8f9bdfd1",
+      "bytes": 232086,
+      "files": [
+        "65005"
+      ],
+      "encoding": "image"
+    },
+    "face-65006": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16181557581592945475/6778E5104135721FDEF039F81E7DBFF3BF4A69FE/",
+      "sha256": "b517eff20238d7dde4b1d59023e760daba9173e49cf229737a9250b6a14c8d6b",
+      "bytes": 251434,
+      "files": [
+        "65006"
+      ],
+      "encoding": "image"
+    },
+    "face-65007": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12149029296762779057/5AFEFAC74F75299D17BCCF43CA6BD136347B9E6C/",
+      "sha256": "a2b272d11d1e9e5861c2be0e049ddce11f18820743165d72e98a9e919cb93636",
+      "bytes": 234098,
+      "files": [
+        "65007"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65008": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/17279787491231994057/383E7431C2F492388BA513A1AD8754922AC47551/",
+      "sha256": "f5a67e60e44403d6bd54287dcdafffc23c0416b49dfad28e4fed4c023b73c80d",
+      "bytes": 235224,
+      "files": [
+        "65008"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65009": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13839584260548253410/D2A8A6857BC5D6A1AD2363B18D032D307D492AAC/",
+      "sha256": "4523b79ecee422a26beb2c5d7ac32835e42951760e8692fa9792daca43350d69",
+      "bytes": 245648,
+      "files": [
+        "65009"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65010": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/15809897555038662139/0074A484FEA6E533B066EDD718C9ACBBFD44EB57/",
+      "sha256": "e59a3cf56c6ed8301aef89e1688f5ecc8471966290a12427592d63df62879eee",
+      "bytes": 262168,
+      "files": [
+        "65010"
+      ],
+      "encoding": "image"
+    },
+    "face-65011": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12916177134450926960/91E29AD1180FE9CB0A2695732EBE7EA8251D518A/",
+      "sha256": "c077b04a1cfec76c73afd37025b6d3f7ed540bfde74290ad5863d8f902ea6660",
+      "bytes": 243418,
+      "files": [
+        "65011"
+      ],
+      "encoding": "image"
+    },
+    "face-65012a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/18435439946305934583/CD7F83D5EBC17D91DCDCB63F525E3A73D8F3E397/",
+      "sha256": "52c17440407842399846589f0195f612717709eb9bb23314f58204ad0f6cb7d0",
+      "bytes": 237172,
+      "files": [
+        "65012a"
+      ],
+      "encoding": "image"
+    },
+    "face-65012b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/14569165561338253976/094936F0A496EB8DA23F65C4556E42BB8C3CF6AF/",
+      "sha256": "a97a5fa394596a92a7063e3a8b4ea3678dc0445006341f9796e6dbc7f7d226cb",
+      "bytes": 255200,
+      "files": [
+        "65012b"
+      ],
+      "encoding": "image"
+    },
+    "face-65013a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16433118141259570727/D7A7A681A2737B9B2CD02F0405FCD5221A6F46E0/",
+      "sha256": "7d665eceee65364eefed50168d3b2485d485cf597a73ce3cd09bc3611da73ed1",
+      "bytes": 227688,
+      "files": [
+        "65013a"
+      ],
+      "encoding": "image"
+    },
+    "face-65013b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/14674623519133528364/9DD4D75B6862436DDAE226E345F8459EEC450CF1/",
+      "sha256": "7241062f5aaeb5ad661be42aa41964aef7331c371bb7027f903ab7ae2142a746",
+      "bytes": 237590,
+      "files": [
+        "65013b"
+      ],
+      "encoding": "image"
+    },
+    "face-65014a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/15873030975497118874/7E4F55F76D2AF601EAD03A337D9D4E7D01E171E5/",
+      "sha256": "ea5e46416d346bcab8361f01a1ec25b603baeb167936e1bd91d409e0a5bdace2",
+      "bytes": 227294,
+      "files": [
+        "65014a"
+      ],
+      "encoding": "image"
+    },
+    "face-65014b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16550796854419663917/196E19647FDCFF9EE6F9A5A3C2164B7EC76AA233/",
+      "sha256": "fca3c164f27344761abe7c01df214557357d055a9ab8af4df171c8479fdb5031",
+      "bytes": 248474,
+      "files": [
+        "65014b"
+      ],
+      "encoding": "image"
+    },
+    "face-65015a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/9945044816396223507/E5E93A1987F54DA5DC9A50F79E508D1EC30F96F8/",
+      "sha256": "ff1e4337989aa5ae63090f2f0d2a2647d6e12a5dcfbfdfa6a0686b9e8ca1b86b",
+      "bytes": 224860,
+      "files": [
+        "65015a"
+      ],
+      "encoding": "image"
+    },
+    "face-65015b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/14593382674701963690/A88D35D7CD3FF5775E9F3A5A2BC9490AD9AA9AB8/",
+      "sha256": "33c74f91c821a44ec8b59d02dfcb7e4462fcff22b8aa3a366d82b1f276117d09",
+      "bytes": 234988,
+      "files": [
+        "65015b"
+      ],
+      "encoding": "image"
+    },
+    "face-65016a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13728987229606304770/658180D21BE2198EF4F5EF9D65D78D9365C3CBCB/",
+      "sha256": "569e8602800bd8a77ff47f109ce1b7e1936e0e4719bc6342afac6f2ed94b7770",
+      "bytes": 226956,
+      "files": [
+        "65016a"
+      ],
+      "encoding": "image"
+    },
+    "face-65016b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/15140865188718124184/5DCC40ADE38E1EFF02F66B7B13400CA5B3E4DECA/",
+      "sha256": "64ed01a44c59212936330489b937fd7c6574c595342585eb8a3087f83e2c1eee",
+      "bytes": 244378,
+      "files": [
+        "65016b"
+      ],
+      "encoding": "image"
+    },
+    "face-65017a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/15405944591522493157/1ED0F0F40CEA52BBAABBF0BE64F324683CF77944/",
+      "sha256": "fa6f14c1172c614c984e4cf32d7cc8aecac1080f26a2a9591c5a6b08ce7035fd",
+      "bytes": 226426,
+      "files": [
+        "65017a"
+      ],
+      "encoding": "image"
+    },
+    "face-65017b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16911099444330009261/C925DCB61E06D27E22284954F48AACD16E7F82A6/",
+      "sha256": "dd3e46b5716529c7437e63d76570c9f356a4b5c9013cb704856ba3a12fd5cab8",
+      "bytes": 228230,
+      "files": [
+        "65017b"
+      ],
+      "encoding": "image"
+    },
+    "face-65018": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/18320629125918610450/82BF0AF7102B04ED8CD6EF44F30A6989366D735D/",
+      "sha256": "e44185fb94cfe95f0f292728b55152d67f706720c12601ddfc0e394bfc4af167",
+      "bytes": 257090,
+      "files": [
+        "65018"
+      ],
+      "encoding": "image"
+    },
+    "face-65019": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/15456048164706161430/3746B04FCA143A1BDC30A6B5279BE16D351A8D13/",
+      "sha256": "02400040258852682ffc914e61fb7c5399c8abf531a317804d5423d571a2c680",
+      "bytes": 228744,
+      "files": [
+        "65019"
+      ],
+      "encoding": "image"
+    },
+    "face-65020": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12675118017774718085/AB18C9D1EA9201761AF4969AA882443A2DEC63E3/",
+      "sha256": "8d1c29a00b130a638b84960b30c155adf6d5820861719a20fcb0cb7a531bee5c",
+      "bytes": 220540,
+      "files": [
+        "65020"
+      ],
+      "encoding": "image"
+    },
+    "face-65021": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16811178475862323759/9335F72130A7D9AEFF187D01F4FAA2D83AF2A73F/",
+      "sha256": "10df9ae91b9728463756581adee6ee5e525cdc7934e23643bb182d664df2e219",
+      "bytes": 239110,
+      "files": [
+        "65021"
+      ],
+      "encoding": "image"
+    },
+    "face-65022": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12032007994490171609/B6C9C9469245CCFE209294CEE6C8A176C1EF0C8F/",
+      "sha256": "153b1ebb7602edd73182709b3b0a5fae9d8899fb200258a1b75e62a88fea5f29",
+      "bytes": 210736,
+      "files": [
+        "65022"
+      ],
+      "encoding": "image"
+    },
+    "face-65023": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16631581418441886492/A0AE1788D059D5CA41E42E8262B2661E4943ED01/",
+      "sha256": "99fb654886601794a8588a92bce55dc0efcc570f9572848412980483e962288b",
+      "bytes": 226312,
+      "files": [
+        "65023"
+      ],
+      "encoding": "image"
+    },
+    "face-65024": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16577287056497719604/B379D8AEB65FAC90C922C8C1E08DD6B1110F0F90/",
+      "sha256": "006e5292675bd14bb28ce8f798cc18fc5d4759857b7e66608ab6072511a447de",
+      "bytes": 232190,
+      "files": [
+        "65024"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65025": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/9471701460780244047/F8D97F4B03DCE726F4BA3EDCD3DFC614B5E04277/",
+      "sha256": "d52ea786e8a03fc20b633178d334a0e3a3f8cb1413a8e257fdf759fdcf198392",
+      "bytes": 225994,
+      "files": [
+        "65025"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65026": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/10246443211064402013/888DCF02A67609E5392C891D8B01320863AD2D71/",
+      "sha256": "fdda0368a6d1817b173c3c25e9fde967451a9c2236e42b94c149f034a40bf86a",
+      "bytes": 194570,
+      "files": [
+        "65026"
+      ],
+      "encoding": "image"
+    },
+    "face-65027": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12142685509285032583/FBBCB7AEB0A841A10267518F322D337FA634D7BF/",
+      "sha256": "b76ba23b99ab6301bad19b9d9276352b8990ba8624f5d01175e1b5bc6fcca8ac",
+      "bytes": 203962,
+      "files": [
+        "65027"
+      ],
+      "encoding": "image"
+    },
+    "face-65028": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/17320244812725008035/48F626756E1838C6F2C1A337CAF22D0F613145F7/",
+      "sha256": "b66e335543ff6af37b19aabb67ec6dc118e0f1261eeeb83f314407fccf6b3696",
+      "bytes": 222308,
+      "files": [
+        "65028"
+      ],
+      "encoding": "image"
+    },
+    "face-65029": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/10301909384026439708/1C18A034AB09599E2D8245CE591064235254FA52/",
+      "sha256": "4794b2f796941a6ff16ccbe48bd522c214f0742fdaf1eef23ef308bddff9c5a4",
+      "bytes": 231914,
+      "files": [
+        "65029"
+      ],
+      "encoding": "image"
+    },
+    "face-65030": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11773936400484972556/9FFF75E3BDFB297FAD5A0A373846F076B6FDEF0F/",
+      "sha256": "7ef80e529d27514898779d490d9e8987a313ef137fd112caf671a67bc8f15f8f",
+      "bytes": 241070,
+      "files": [
+        "65030"
+      ],
+      "encoding": "image"
+    },
+    "face-65031": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/14908200772445465158/2680F9DB341C29FF48232D7A7DDAF5433899801D/",
+      "sha256": "9ab093a4e70ef5a0bf1d2a2d90dfe8c94a74923db91db4841579587118a4a9f3",
+      "bytes": 228470,
+      "files": [
+        "65031"
+      ],
+      "encoding": "image"
+    },
+    "face-65032": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11205599214314956705/3556C518855D19D299ECCC8AA67447E9B873E351/",
+      "sha256": "d6f9de6ce0b92e5752988715b89c1a1f280a88cdc08ba8a5779095ffaeaf3b5b",
+      "bytes": 213206,
+      "files": [
+        "65032"
+      ],
+      "encoding": "image"
+    },
+    "face-65033": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12821916791660427247/2C58781C766C3987F443228BDEFFA5EBDF2E23CC/",
+      "sha256": "fb49f5016b414d5da4edbd0998543800e1d97af84d3900c387c8d5b1175e966f",
+      "bytes": 233744,
+      "files": [
+        "65033"
+      ],
+      "encoding": "image"
+    },
+    "face-65034": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/9606596147781254780/C5C4FDA36F495C150683ABB57A6E8F497FBDDF21/",
+      "sha256": "c2d820859ae780388e59508f64e0db827fd6f7650d014add16023753fd2df246",
+      "bytes": 248160,
+      "files": [
+        "65034"
+      ],
+      "encoding": "image"
+    },
+    "face-65035": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/9697815667109307481/3E7D8796EF8C50FB93F5929CEAE3AB6827266D3D/",
+      "sha256": "a687562bd526ad36024f1d447790cf972da5ea0350d79f8634a4cdbdbdaa5276",
+      "bytes": 214306,
+      "files": [
+        "65035"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65036": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/18310416292652166618/65962980B632281C7F11BA2E7799AFB77A55D12E/",
+      "sha256": "1504a73cd3f26b488dd654abaaba4caee6cdf574575344a5d613a3863249fe89",
+      "bytes": 241586,
+      "files": [
+        "65036"
+      ],
+      "encoding": "image"
+    },
+    "face-65037": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12941239633333920003/8F6690991E2CE20F208357883298A9CC8799013A/",
+      "sha256": "4a00c147f7a379f7e462cfd9241aeee6f3931e3c92bd8ee8346d122c3243efbc",
+      "bytes": 223304,
+      "files": [
+        "65037"
+      ],
+      "encoding": "image"
+    },
+    "face-65038a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13188769669854258832/4AAC2A87184DD74BE8BDC6F2A6C556C384B9DEF7/",
+      "sha256": "2414729fc2647576c1237dc2e8cc5153d4bb344362771c783b6a8f7cf53a7343",
+      "bytes": 241444,
+      "files": [
+        "65038a"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65038b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16671440568164201451/518F963502935734999ACEE62BBC2E40B1B5B1A9/",
+      "sha256": "d85f6b3d57d6c6dfe204cee94db7ced546ede3a4c8dd4328438979e47d318f2c",
+      "bytes": 261286,
+      "files": [
+        "65038b"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65039a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13468694688428185902/F97961DC8C9946F5729AB4F13F7EE7815A4469B4/",
+      "sha256": "e26049a1dee5e62b6c0957cc2cc440e5c2b2a79bc07a739b7675c0e9248fe156",
+      "bytes": 213928,
+      "files": [
+        "65039a"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65039b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13820325830802287555/67E49E4B9E7E93E695B78EFB3048AD51532C4BB1/",
+      "sha256": "0a43e648cc2563a8dcd130e12bbff3ae1c43f41a6d93590b94e40b637b565807",
+      "bytes": 251692,
+      "files": [
+        "65039b"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65040": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/14129611778420392276/A5DEF22ADB12FB193CECB186F1A31728ABB7A013/",
+      "sha256": "6ed5eed164ae80339160994c20497cbcf898975dd59e26f5f2ad1a9fba128ec1",
+      "bytes": 257514,
+      "files": [
+        "65040"
+      ],
+      "encoding": "image"
+    },
+    "face-65041": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/14000470584525157836/4F870A9CE537DD06F0E847898517F892AA299E73/",
+      "sha256": "845e30d5df212ba5376fbaf63c9a541a0dd4f88a37310b79d3466d23a32f686d",
+      "bytes": 205320,
+      "files": [
+        "65041"
+      ],
+      "encoding": "image"
+    },
+    "face-65042": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/18169895557420385859/7462C41E51DCC9014B0A6A65E0A3E66B2DEC9940/",
+      "sha256": "8cdec6f1dc026e206a8b280aa0a2282fc032f68549eea8b32fd06921a6e8dec2",
+      "bytes": 236004,
+      "files": [
+        "65042"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65043": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11092631924663009819/6497D0FD93C5282BFA8E65E6174121489C1CD28E/",
+      "sha256": "6cda24cdc91d0973fa4e91a536a0b6d2de44e84e8be6ae280f0463203b19ea39",
+      "bytes": 218056,
+      "files": [
+        "65043"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65044": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13062940562989401370/172C1A65259BF55CD94460961654A72E8CBBDA42/",
+      "sha256": "e4d07fdeb155a7e635c95b3284f22a44cde775ad3ca3ed170bac09711f6901c1",
+      "bytes": 217934,
+      "files": [
+        "65044"
+      ],
+      "encoding": "image"
+    },
+    "face-65045": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13005691821184622151/8F39376E30E6C8420ECEFCE5FED1C6CBB18B6C38/",
+      "sha256": "15cfea0737a07cdc20576cafbb50ee8dd852f811e61a254cf05dd4cb943f0b50",
+      "bytes": 211346,
+      "files": [
+        "65045"
+      ],
+      "encoding": "image"
+    },
+    "face-65046": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/18141469565610901016/22631686E189B45717D2A2390B19CD0A17C3FC41/",
+      "sha256": "0ad6dea477617e1ca8be2efe962706b0199232f6426a4d78d9ef49e51976dbac",
+      "bytes": 261372,
+      "files": [
+        "65046"
+      ],
+      "encoding": "image"
+    },
+    "face-65047": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/9560813691973082161/EC5B70B13F3E3120DED445981BCD3124FAB2988B/",
+      "sha256": "183b3c54a18f3338a44d589aebfead21db28fe79a53d253c344951cf8dcb5fee",
+      "bytes": 202610,
+      "files": [
+        "65047"
+      ],
+      "encoding": "image"
+    },
+    "face-65048": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11521318584306596265/7C75ACED5B1C9468CDA46D1DBB6574D8902E8A1A/",
+      "sha256": "6aac678429151dfd75be37bddaa146e59ff2532663e4321bc315af14622655da",
+      "bytes": 213812,
+      "files": [
+        "65048"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65049": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11730911387774844173/C52A645E56D822005331D71A712416E07EAE2811/",
+      "sha256": "a7791abde2bc909c167d81ca47ab2479db303199e7da7a07b53c18a31a172881",
+      "bytes": 215634,
+      "files": [
+        "65049"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65050": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/9595077522332410822/2CAE0A0F03DBE081B34442620EE8C96B7C41734D/",
+      "sha256": "601985ac38dee340f06bb85700da7c174d5bae4fb5d715df3a2ec26423ce928b",
+      "bytes": 216656,
+      "files": [
+        "65050"
+      ],
+      "encoding": "image"
+    },
+    "face-65051": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/18407798550633954447/D01697293DA15C0547258FB15F003F5450012CDE/",
+      "sha256": "6036ee25ce45839ca6d18452fddab1c0e9e78481b2b655621c705b1a2bfe3b6c",
+      "bytes": 215308,
+      "files": [
+        "65051"
+      ],
+      "encoding": "image"
+    },
+    "face-65052": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13513726376074420378/C8A1F086A6D702C818E87037F1F683B4613009EC/",
+      "sha256": "74754bf7d4bb28d9097d8632cde46ccf8e9d2bc9552eb84544087a5a0c964069",
+      "bytes": 205582,
+      "files": [
+        "65052"
+      ],
+      "encoding": "image"
+    },
+    "face-65053": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/14034052560063410097/49E46E41ED432759148777819FB65A65B52EB480/",
+      "sha256": "82fa5e54f5b78ad0bf53cfb84f6b41bd9bd66e23a3c3a347c9f03719197c5991",
+      "bytes": 239548,
+      "files": [
+        "65053"
+      ],
+      "encoding": "image"
+    },
+    "face-65054": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/17243368557446865756/4F0BA529A4F855DC8A4790F3220C98A492A78737/",
+      "sha256": "d8c744b6165c94d99515e645559d01e259916148809c07237f562d1543172c94",
+      "bytes": 213558,
+      "files": [
+        "65054"
+      ],
+      "encoding": "image"
+    },
+    "face-65055": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/18283132047144086888/50E424A491FDCA174B159ECBBC45EF0190EAC1EE/",
+      "sha256": "4a3b67db937b5277f0701b2c3f68508566209b038831726209115a7ee58de2ee",
+      "bytes": 218834,
+      "files": [
+        "65055"
+      ],
+      "encoding": "image"
+    },
+    "face-65056": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13647392353516314845/02BA7A86E012BEFA2D81C584B2BB9A8CC815879E/",
+      "sha256": "242ee536c3944a6c9366b62c8a728be2d13fe4fb1a6170379d5528add0e4d0b7",
+      "bytes": 196978,
+      "files": [
+        "65056"
+      ],
+      "encoding": "image"
+    },
+    "face-65057": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/15530832581818614881/1A4D3EBEEA80604A5F078A3A2F034CF66E139692/",
+      "sha256": "61883440f5606c384bfd250972e148fda9568c5c0bea59d7432ed5b6b1435da1",
+      "bytes": 207178,
+      "files": [
+        "65057"
+      ],
+      "encoding": "image"
+    },
+    "face-65058": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13444123819722401967/DD9D8CE927AEC63D62932C04D47C4B7476E8BF0D/",
+      "sha256": "fc772061763cc5bab84d7ad88ab31323bee2e1c12993d0415206bd08ffddc381",
+      "bytes": 221892,
+      "files": [
+        "65058"
+      ],
+      "encoding": "image"
+    },
+    "face-65059": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12162051443892316200/3F4FA1DBA421EDF9800594E31D5F77FE0236BCE5/",
+      "sha256": "12a81e3ec3f9f4ad07ef9d6e35f1bc184a4756393c89b4c5453aa56a3e95613e",
+      "bytes": 217188,
+      "files": [
+        "65059"
+      ],
+      "encoding": "image"
+    },
+    "face-65060a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/14523813350633998648/C1EDBA0E4B2C051721BE932F5E981A0E774BDA03/",
+      "sha256": "4e19600201ca85f306dcc3afc098f5992e66091a69b9d72850b9111af89efc36",
+      "bytes": 222812,
+      "files": [
+        "65060a"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65060b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/14256729838616971436/FF749ED40E6D3F74898B3935D79C327F1C8FAB66/",
+      "sha256": "98da77afdd7e4cfac8f273269c45270d23cdcdcd4692ccc409860e15c968b4c5",
+      "bytes": 252706,
+      "files": [
+        "65060b"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65061a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12228021648953724891/A1A5352C33DF0A1E768D86EE80A4A236C80DC259/",
+      "sha256": "4bf904764ec7f2cacc84711d0a2feb0a77cdc85d57cdfc3001dd39562e336f90",
+      "bytes": 212174,
+      "files": [
+        "65061a"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65061b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16263362965736691931/012734D5DA294689E2E396AE84FB642FF9D7E8F2/",
+      "sha256": "943f3d54542a551734a5ff06ea63c7fb8de0c0ce601813496d67b46e142a10be",
+      "bytes": 248196,
+      "files": [
+        "65061b"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65062": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/12856527413567539953/8AB77E8553096BEF502F1358EEE5C7FABC8CB89C/",
+      "sha256": "916228626f10535c09847b7363047ae5e479621619b98ffa213fa950ae50375d",
+      "bytes": 228378,
+      "files": [
+        "65062"
+      ],
+      "encoding": "image"
+    },
+    "face-65063": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/9366204344157726516/8D60CB6FFBA4A1F371B0B1DA0036C7C270DBA884/",
+      "sha256": "077ebe1e123465b8f3e78c60cdab013e88be579ae04fc6e620b039d4fecea86b",
+      "bytes": 250446,
+      "files": [
+        "65063"
+      ],
+      "encoding": "image"
+    },
+    "face-65064": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11708338512265719716/D092F916A7C380DAAEE0DC79531629AA15504606/",
+      "sha256": "db9cc49725c2355fb80c4e0588f040eb5e2bb00c5bfc565010dd6315e32bdc07",
+      "bytes": 247620,
+      "files": [
+        "65064"
+      ],
+      "encoding": "image"
+    },
+    "face-65065": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/17941452176724844870/FAE258AA977FC37CD173EC022708A2265A9160B5/",
+      "sha256": "3d132f0aaeae837cb83f1abb6c889a05a71f13092fe27bb691da4c87c26fa4d2",
+      "bytes": 259086,
+      "files": [
+        "65065"
+      ],
+      "encoding": "image"
+    },
+    "face-65066": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/15182221844332089426/6D097D7758EFB99230F0475C2E65E6931958298B/",
+      "sha256": "54816aa606928980f439d031b4c045b8fd47edd070695abfdd3dcc24b97976c9",
+      "bytes": 259854,
+      "files": [
+        "65066"
+      ],
+      "encoding": "image"
+    },
+    "face-65067": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/15178631864251721163/BCFC448B10E0D1D0A87B30DF2FE76CD379A91FE8/",
+      "sha256": "397456d0f7f17c3431c835db84abd4b60b04d977a2ae7ff9dfd012e8405d6245",
+      "bytes": 246668,
+      "files": [
+        "65067"
+      ],
+      "encoding": "image"
+    },
+    "face-65068": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/10406735468193419083/005276593EC76AB31A65EAE8B142BB0EF2DC1EC6/",
+      "sha256": "501274d36e50588e7ac39ef089c669b07f8aa224b84e1b7e05cc0f223e5a5014",
+      "bytes": 238724,
+      "files": [
+        "65068"
+      ],
+      "encoding": "image"
+    },
+    "face-65069": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/16482407962995332035/4B9300A0F014AFC6A0879E35871FD56663DC25FA/",
+      "sha256": "e0b541365c8d27579f3c06aa4cb071e5cc5d436fc59f1f24cb58f76c4cd30317",
+      "bytes": 241272,
+      "files": [
+        "65069"
+      ],
+      "encoding": "image"
+    },
+    "face-65070": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/9943297623738531763/C91CFB1A5995B93B43BD84DB741F4622D587D695/",
+      "sha256": "186fb9af739f444e56f61bdef4c78f6061e6eeaed969710bcd84850bcc08362b",
+      "bytes": 202932,
+      "files": [
+        "65070"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65071": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/18129350000115101913/48D4504A51403EEB508ADD8F02DCA6AF8F873D0F/",
+      "sha256": "4ca5719b03b13b701aeaea8924e04f4d590a9427ac4668709939b68d560a73b8",
+      "bytes": 229966,
+      "files": [
+        "65071"
+      ],
+      "encoding": "image"
+    },
+    "face-65072a": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/15298232333838838230/EBC54B6D55D0A99BD675737F7B155C3C80C2B523/",
+      "sha256": "e7514f407be0db27fd345a4982b7091827b08ce190bffec7633d9241bbc0ec84",
+      "bytes": 217590,
+      "files": [
+        "65072a"
+      ],
+      "encoding": "image"
+    },
+    "face-65072b": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13699118332276221415/BF7321AE9938064A98FB1A7E6BD20EE4C4B97CD4/",
+      "sha256": "35ea710276ab4585a425bdc57cfc12f9c2e8787cc87d6cd83a4fc71301486cac",
+      "bytes": 268896,
+      "files": [
+        "65072b"
+      ],
+      "encoding": "image"
+    },
+    "face-65073": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/10911532645258715555/4C3D1411AEEF8D6B31C24F8B08ED688773470684/",
+      "sha256": "9aac84cce79fce5e86a0c3a86dfb070daaa6963aa85be772fac96ce5a81963d7",
+      "bytes": 192756,
+      "files": [
+        "65073"
+      ],
+      "encoding": "image"
+    },
+    "face-65074": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/13666844115351351527/654F3096C187CBAF328DFC4D8DCDD37BED279D89/",
+      "sha256": "04fad631fa4b861a81ae8ec2948bfa9662aaaa907774a4c40ddd977bfb043090",
+      "bytes": 219362,
+      "files": [
+        "65074"
+      ],
+      "encoding": "image"
+    },
+    "face-65075": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11262652498382207662/258B5BE6081A5653236F1E393D13E256AC23B6D2/",
+      "sha256": "7362d5521c5c5c3e6a1909962b26bc553fdb0f74c4cb90cb194c45edbc0f44f4",
+      "bytes": 188438,
+      "files": [
+        "65075"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65076": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11888207626592005976/F4B8142567B4995636B73E5C79CB3F543F18F48A/",
+      "sha256": "250cfc8556cfcefbe793c8f5cba21605a40f7cb5ff6b42e01246badcc27964b8",
+      "bytes": 203434,
+      "files": [
+        "65076"
+      ],
+      "encoding": "image",
+      "rotate": 180
+    },
+    "face-65077": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11960186220449859276/6CE78B0EAE4A98E232302950E9BE7D103EEC50DA/",
+      "sha256": "e79b30a4f57e9b636d5bec9d90c22df12d27fe5d0272011fd88deb96eeb525b7",
+      "bytes": 205450,
+      "files": [
+        "65077"
+      ],
+      "encoding": "image"
+    },
+    "face-65078": {
+      "url": "https://steamusercontent-a.akamaihd.net/ugc/11379274603182556954/3D80458EF967977461483DC0BDF235E08239FF5E/",
+      "sha256": "538bc7dabb99de47ce513f83aef23f4a6b6c4d3fb0ad9ec00011988d4702e96e",
+      "bytes": 239260,
+      "files": [
+        "65078"
+      ],
+      "encoding": "image"
     }
   },
   "dependencies": {
@@ -84054,6 +86873,144 @@
       "29038",
       "29039",
       "29040"
+    ],
+    "Elektra Nemesis": [
+      "63029",
+      "63030",
+      "63031",
+      "63032",
+      "63033"
+    ],
+    "Iron Fist Nemesis": [
+      "64027",
+      "64028",
+      "64029"
+    ],
+    "63001a": [
+      "63002",
+      "63003",
+      "63004"
+    ],
+    "63001b": [
+      "63002",
+      "63003",
+      "63004"
+    ],
+    "63034": [
+      "63035",
+      "63036",
+      "63037"
+    ],
+    "Shadows in the Night": [
+      "65001a",
+      "65001b",
+      "65002a",
+      "65002b",
+      "65003a",
+      "65003b",
+      "65004a",
+      "65004b",
+      "65005",
+      "65006",
+      "65007",
+      "65008",
+      "65009",
+      "65010",
+      "65011"
+    ],
+    "Shadow Labyrinth": [
+      "65037",
+      "65038a",
+      "65038b",
+      "65039a",
+      "65039b",
+      "65040",
+      "65041",
+      "65042",
+      "65043",
+      "65044",
+      "65045"
+    ],
+    "Heart of Shadow": [
+      "65057",
+      "65058",
+      "65059",
+      "65060a",
+      "65060b",
+      "65061a",
+      "65061b",
+      "65062",
+      "65063",
+      "65064",
+      "65065",
+      "65066",
+      "65067",
+      "65068",
+      "65069",
+      "65070",
+      "65071"
+    ],
+    "Dark Protégé": [
+      "65012a",
+      "65012b",
+      "65013a",
+      "65013b",
+      "65014a",
+      "65014b",
+      "65015a",
+      "65015b",
+      "65016a",
+      "65016b",
+      "65017a",
+      "65017b",
+      "65018",
+      "65019",
+      "65020",
+      "65021",
+      "65022",
+      "65023",
+      "65024",
+      "65025",
+      "65026",
+      "65027"
+    ],
+    "Ninja Swarm": [
+      "65028",
+      "65029",
+      "65030",
+      "65031",
+      "65032",
+      "65033",
+      "65034",
+      "65035",
+      "65036"
+    ],
+    "Deadly Contraptions": [
+      "65046",
+      "65047",
+      "65048",
+      "65049",
+      "65050",
+      "65051",
+      "65052",
+      "65053",
+      "65054",
+      "65055",
+      "65056"
+    ],
+    "Black Flower": [
+      "65072a",
+      "65072b",
+      "65073",
+      "65074",
+      "65075",
+      "65076",
+      "65077",
+      "65078"
+    ],
+    "65073": [
+      "65072a",
+      "65072b"
     ]
   },
   "generated": {
@@ -84589,7 +87546,28 @@
       }
     },
     "mapping_sha256": "97f1044ad56ff003e18f43f7fc81b1ca0e12ba930a23076146c2f06498ae3e21",
-    "cards_sha256": "43d14c5ae04b03f45b52014f0d67a4b48ad926186dd7c1904a0e27bc94249524",
-    "encoder": "Original JPEG/PNG bytes or lossless PNG transforms where encoding=preserve; otherwise JPEG95 4:4:4 / PNG; native dimensions"
+    "cards_sha256": "2a94bffea5fd45755acaa93e4c27d93ad43fda54b0d7fd57cb0a5501ff87491c",
+    "encoder": "Original JPEG/PNG bytes or lossless PNG transforms where encoding=preserve; otherwise JPEG95 4:4:4 / PNG; native dimensions",
+    "elektra_iron_fist": {
+      "workshop_id": "3857827780",
+      "workshop_faces": [
+        "63028",
+        "63029",
+        "63030",
+        "63031",
+        "63032",
+        "63033",
+        "64026",
+        "64027",
+        "64028",
+        "64029"
+      ],
+      "other_faces": "Hall of Heroes previews from the local audit, except resource aliases"
+    },
+    "shadowland": {
+      "workshop_id": "3857827780",
+      "source": "Vax's Table",
+      "faces": 93
+    }
   }
 }

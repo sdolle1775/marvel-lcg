@@ -151,6 +151,9 @@ class ArtworkManifest:
                 raise ArtworkError(f"Invalid artwork pack file list: {pack_id}")
             if len(files) != len(set(files)) or set(files) != expected or not files:
                 raise ArtworkError(f"Artwork pack membership mismatch: {pack_id}")
+            if pack.get("encoding") == "image":
+                if len(files) != 1 or pack.get("rotate", 0) not in (0, 90, 180) or pack["bytes"] > MAX_IMAGE_BYTES:
+                    raise ArtworkError(f"Invalid single-image artwork pack: {pack_id}")
             members = self.members(pack_id)
             if not isinstance(members, dict) or not members or len(members) > 20000:
                 raise ArtworkError(f"Invalid artwork pack inventory: {pack_id}")
@@ -681,6 +684,26 @@ class ArtworkLibrary:
 
     def _extract(self, pack_id: str, path: Path) -> None:
         pack = self.manifest.packs[pack_id]
+        if pack.get("encoding") == "image":
+            # Pinned single-face sources use the same download and object checks as ZIPs.
+            key, = pack["files"]
+            card = self.manifest.cards[key]
+            data = path.read_bytes()
+            if len(data) != pack["bytes"] or sha256(data).hexdigest() != pack["sha256"]:
+                raise ArtworkError("Artwork source hash or size mismatch")
+            if rotation := pack.get("rotate"):
+                with Image.open(BytesIO(data)) as image:
+                    if image.format not in ("PNG", "WEBP") or max(image.size) > 4096:
+                        raise ArtworkError("Invalid landscape source")
+                    output = BytesIO()
+                    operation = Image.Transpose.ROTATE_90 if rotation == 90 else Image.Transpose.ROTATE_180
+                    image.transpose(operation).save(output, format="PNG", compress_level=0)
+                    data = output.getvalue()
+            _validate_image(data, card)
+            _atomic_write(self._object_path(card), data)
+            with self._condition:
+                self._available.add(key)
+            return
         entries = self.manifest.members(pack_id)
         current_members = {ArtworkManifest.member_name(self.manifest.cards[key]) for key in pack["files"]}
         with zipfile.ZipFile(path) as archive:

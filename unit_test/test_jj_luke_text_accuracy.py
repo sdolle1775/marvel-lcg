@@ -9,6 +9,79 @@ from game.message import Message
 class TestTextAccuracy(Gameplay, unittest.TestCase):
     pack = "jj"
 
+    def test_entrapment_checks_guard_before_paying_both_costs(self):
+        for stunned in (False, True):
+            with self.subTest(stunned=stunned):
+                commands = ['puzzle.PutIntoPlay("61024")', 'puzzle.PutIntoPlay("01101")',
+                            'puzzle.CreateEncounterDeck("01104")']
+                if stunned:
+                    commands.append('puzzle.Stun(hero)')
+                s = self.play([*commands, 'DoScheme("01094")'],
+                              choose_other=self.choices(responses=("61024",)))
+                self.assertEqual(s[-1]["villain_health"], s[-2]["villain_health"])
+                self.assertEqual(s[-1]["face"], "61001a" if stunned else "61001b")
+                self.assertEqual("61024" in s[-1]["controlled"], not stunned)
+                self.assertFalse(s[-1]["stunned"])
+
+    def test_entrapment_ignores_another_players_guard(self):
+        s = self.play(['puzzle.PutIntoPlay("61024")', 'puzzle.PutIntoPlayFor(1,"01101")',
+                       'puzzle.CreateEncounterDeck("01104")',
+                       'puzzle.FindOrCreateFace("01094").DoSchemes(world.const_players[1],DebugRule(hero))'],
+                      configure_scene=self.two_players, choose_other=self.choices(responses=("61024",)))
+        self.assertEqual(s[-1]["face"], "61001a")
+        self.assertEqual(s[-2]["villain_health"] - s[-1]["villain_health"], 1)
+
+    def test_entrapment_uses_threat_actually_placed_after_emergency(self):
+        for boost, expected in (("01104", 0), ("01101", 1), ("62031", 2)):
+            with self.subTest(boost=boost):
+                s = self.play(['puzzle.PutIntoPlay("61024")', *self.hand("01085"),
+                               f'puzzle.CreateEncounterDeck("{boost}")', 'DoScheme("01094")'],
+                              choose_other=self.choices(responses=("01085", "61024")))
+                self.assertIn("01085", s[-1]["discard"])
+                self.assertEqual(s[-1]["main_threat"] - s[-2]["main_threat"], expected)
+                self.assertEqual(s[-2]["villain_health"] - s[-1]["villain_health"], expected)
+
+    def test_entrapment_does_not_count_threat_replaced_by_damage(self):
+        s = self.play(['puzzle.PutIntoPlay("61024")', 'puzzle.ChangeFormFor(1,"Hero")',
+                       'puzzle.ClearHandFor(1)', 'puzzle.CreateHandCardsFor(1,"01061")',
+                       'puzzle.CreateEncounterDeck("62031")', 'DoScheme("01094")'],
+                      configure_scene=self.two_players, choose_other=self.choices(responses=("01061", "61024")))
+        self.assertEqual(s[-1]["players"][1]["hp"], 7)
+        self.assertEqual(s[-1]["main_threat"], 0)
+        self.assertEqual(s[-1]["villain_health"], s[-2]["villain_health"])
+
+    def test_entrapment_counts_placement_without_a_completion_threshold(self):
+        s = self.play(['puzzle.PutIntoPlay("61024")', 'puzzle.FindOrCreateFace("01097b").target_threat=None',
+                       'puzzle.CreateEncounterDeck("01101")', 'DoScheme("01094")'],
+                      choose_other=self.choices(responses=("61024",)))
+        self.assertEqual(s[-1]["main_threat"], 2)
+        self.assertEqual(s[-2]["villain_health"] - s[-1]["villain_health"], 2)
+
+    def test_work_life_balance_requires_a_payable_option(self):
+        s = self.play(['puzzle.PutIntoPlay("61030")', 'puzzle.Confuse(hero)',
+                       'puzzle.PutIntoPlayFor(1,"62012")', 'puzzle.PutIntoPlay("61015")',
+                       self.use("61030", "Alter-Ego_Action")], configure_scene=self.two_players)
+        action = ("61030", "Alter-Ego_Action")
+        self.assertIn(action, s[1]["actions"])
+        self.assertNotIn(action, s[2]["actions"])
+        self.assertNotIn(action, s[3]["actions"])
+        self.assertIn(action, s[4]["actions"])
+        self.assertNotIn("61015", s[-1]["allies"])
+        self.assertFalse(any(f["cid"] == "61030" for f in s[-1]["field"]))
+        self.assertEqual(self.face(s[-1], "62012")["hp"], 3)
+
+    def test_lethal_tough_loss_cannot_return_knuckle_sandwich(self):
+        self.pack = "luke_cage"
+        s = self.play(['puzzle.ChangeFormFor(0,"Hero")', 'puzzle.Damage(hero,9)',
+                       *self.tough(1), *self.hand("62004", "62025"),
+                       self.use("62004", "Play", "01094")], configure_scene=self.two_players,
+                      choose_other=self.choices(names=("Discard 1 tough",)))
+        luke = self.last_game.world.const_seat_order_players[0]
+        self.assertTrue(luke.is_eliminated)
+        self.assertEqual(luke.hand_cards.GetSize(), 0)
+        self.assertEqual(s[-1]["face"], "61001b")
+        self.assertEqual(s[-2]["villain_health"] - s[-1]["villain_health"], 3)
+
     def test_snooping_without_threat_still_places_evidence_and_reveals_minion(self):
         s = self.play(['puzzle.SetThreat("01097b",0)',
             'puzzle.CreateEncounterDeck("01102")', *self.hand("61006"),

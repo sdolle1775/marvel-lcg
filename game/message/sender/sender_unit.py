@@ -12,6 +12,12 @@ class SenderUnit:
             self.would_message: Final = would_message
             super().__init__(trigger=this, end_event=Message.AfterUnitUseBasicPower)
 
+        def IsAttack(self):
+            return self.power == "ATK"
+
+        def IsScheme(self):
+            return self.power == "SCH"
+
         def IsHeroPower(self) -> bool:
             return self.power in ["ATK", "THW", "DEF"]
 

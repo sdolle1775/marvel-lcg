@@ -2,7 +2,11 @@ from . import *
 from typing import Final
 
 
-def _get_activation_target_player(being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme') -> 'Player':
+def _get_activation_target_player(being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme|Message.WhenUnitUseBasicPower') -> 'Player':
+    from game.card.face.base import Friend
+    actor = getattr(being_message.would_message, "trigger", None)
+    if isinstance(actor, Friend):
+        return actor.GetControlByPlayer()
     defender = getattr(being_message, "defender", None)
     if defender:
         return defender.GetControlByPlayer()
@@ -669,7 +673,7 @@ class SenderCard:
             self.Present_ByEffect(text, "", self.trigger, by_effect.this)
 
     class WhenBoostCardWouldTurnedFaceUp(TriggerFaceMessage, TriggerNonePlayerMessage, AttackerNoneMessage, CanBeInstead):
-        def __init__(self, face: 'CardFace', being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme') -> None:
+        def __init__(self, face: 'CardFace', being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme|Message.WhenUnitUseBasicPower') -> None:
             from game.message import Message
             player = _get_activation_target_player(being_message)
             self.being_message: Final = being_message
@@ -685,7 +689,7 @@ class SenderCard:
             self.Present(text, "set", *faces)
 
     class WhenBoostCardTurnedFaceUp(TriggerFaceMessage, TriggerNonePlayerMessage):
-        def __init__(self, face: 'CardFace', being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme') -> None:
+        def __init__(self, face: 'CardFace', being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme|Message.WhenUnitUseBasicPower') -> None:
             from game.card.face.base import EncounterNonVillainCard
             from game.message import Message
             player = _get_activation_target_player(being_message)
@@ -732,7 +736,7 @@ class SenderCard:
             if isinstance(self.being_message, Message.WhenUnitBeingAttack):
                 self.would_atk_message: Final = self.being_message.would_atk_message
 
-            self.activating_enemy: Final = self.would_message.trigger.CastTo(Enemy)
+            self.activating_enemy: Final = self.would_message.trigger if isinstance(self.would_message.trigger, Enemy) else None
 
             # Any constant or boost abilities that refer to "you" refer to the defending player.
             super().__init__(player=player, trigger=face, end_event=Message.AfterCardBecomeBoost)
@@ -777,6 +781,8 @@ class SenderCard:
             from game.card.face.attribute.can_boost import CanBoost
             from game.card.face.base import Villain
             from game.card.face.card_face import CardFace
+            if not self.activating_enemy:
+                return
             trigger = self.being_message.by_face
             face = None
             if isinstance(card_type, CardFace):
@@ -790,7 +796,8 @@ class SenderCard:
 
         def AfterThisActivation(self, effect: 'Effect', action: Callable[[], Any]):
             from game.operate.run_at import RunAt
-            RunAt.AfterEnemyActivationEnd(effect, self.being_message, action)
+            if self.activating_enemy:
+                RunAt.AfterEnemyActivationEnd(effect, self.being_message, action)
 
         @override
         def GetToPlayer(self) -> 'Player':

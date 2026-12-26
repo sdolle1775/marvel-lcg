@@ -18,7 +18,9 @@ class Attachment(Asset2, HasModify, HasAmplify, HasHazard, CanCrisis, CanAttacke
         player = revealed_message.GetToPlayer()
         if self.PutIntoPlay(player, revealed_message.by_effect):
             super().OnWhenCardRevealed(revealed_message)
-        if not self.card.area.flags.is_in_play:
+        # A When Revealed instruction can move the attachment out of play
+        # itself (e.g. Whisper in the Dark sets itself aside).
+        if not self.card.area.flags.is_in_play and not self.card.area.flags.is_set_aside:
             Faces.DiscardAll([self], GameRule(self))
 
     @override

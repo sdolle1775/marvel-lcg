@@ -38,7 +38,8 @@ def GetAbilities() -> Sequence['Ability']:
         ),
         AbilityFactory.WhenCardBecomeBoost(
             "This",
-            growing_strong_boost
+            growing_strong_boost,
+            activating_enemy=Enemy
         ),
     ]
 

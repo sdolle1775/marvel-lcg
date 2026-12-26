@@ -387,6 +387,12 @@ class World(WorldAction, WorldFind):
         for scheme in Worlds.GetAllMainSchemes(self):
             scheme.Setup(True)
 
+        # Black Flower supplies one setup upgrade per player, including
+        # when the modular set is used outside Shadowland.
+        if "black_flower" in message.encounter_set_names:
+            from cards.pack.shadowland import create_corruption
+            create_corruption(game_start_effect)
+
         # [x] 11. Put Setup Cards Into Play
         # A card with the setup keyword begins the game in play.
         decks = [x.player_deck for x in self.const_players] + \

@@ -109,6 +109,12 @@ def required_images(payload, manifest, *, kind=None):
                 sets.add(value)
 
     visit(payload)
+    campaign = getattr(payload, "campaign", None)
+    if getattr(campaign, "campaign_id", "") == "shadowland":
+        if "65060a,65060b" in campaign.schemes:
+            images.update({"65020", "65021", "65022", "65023"})
+        else:
+            sets.add("black_flower")
     # Restrict named-set reads to the application's existing registered set
     # files. A launch parameter cannot introduce an arbitrary filename here.
     registered_sets = {

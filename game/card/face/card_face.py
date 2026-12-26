@@ -91,6 +91,7 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
         "ENCHANTMENT", "SHAPESHIFT", "ENTHRALLED", "DEFIANT", "UNREGISTERED", "ATLANTIS", 
         "DEFENDER", "MARTIAL ARTIST", "MIDNIGHT SUN", "ATTORNEY", "POLICE", "DANCE", "SENSE", "UNDERLING", "HAND", "ART", "MAGGIA",
         "DISASTER", "TRACKSUIT", "DAILY BUGLE", "PRISONER", "DECEIVED", "BADOON",
+        "DEMON", "HERO POSITION", "NINJA", "OVERPOWERING", "POSSESSED", "VILLAIN POSITION",
     ]
 
     TRAITS_LIST: List[TRAITS] = Types.LiteralToList(TRAITS)
@@ -102,7 +103,7 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
     ]
 
     COUNTER = Literal[
-        'counter',
+        'counter', 'passage', 'corruption',
 
         'attack', 'web', 'glory', 'damage', 'infamy', 'madness', 'arrow',
         'snoop', 'medical', 'pym', 'size', 'mystic', 'psionic', 'warrior',
@@ -117,7 +118,7 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
         "tic_tac_toe_1_2", "tic_tac_toe_2_2", "tic_tac_toe_3_2",
         "tic_tac_toe_1_3", "tic_tac_toe_2_3", "tic_tac_toe_3_3",
 
-        'shift', 'pursuit', 'chi', 'ratings', 'clue', 'stake',
+        'shift', 'pursuit', 'chi', 'shuriken', 'ring', 'ratings', 'clue', 'stake',
         'invocation', 'teleport', 'sword', 'mangetic',
         'power', 'backup', 'soul', 'fatigue', 'research', 'psi', 'leadership', 'boom',
         'freeze', 'operative', 'judo', 'magnet', 'knock', 'momentum',

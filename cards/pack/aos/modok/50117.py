@@ -37,7 +37,8 @@ def GetAbilities() -> Sequence['Ability']:
         ),
         AbilityFactory.WhenCardBecomeBoost(
             "This",
-            psionic_force_field_boost
+            psionic_force_field_boost,
+            activating_enemy=Enemy
         ),
     ]
 

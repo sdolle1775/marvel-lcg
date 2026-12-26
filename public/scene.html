@@ -1373,6 +1373,10 @@ p:has(#timeout_text) {
                         name: "Agents of S.H.I.E.L.D.",
                         package: "50. Agents of S.H.I.E.L.D.",
                     },
+                    shadowland: {
+                        name: "Shadowland",
+                        package: "65. Shadowland",
+                    },
                     fear_no_evil: {
                         name: "Fear No Evil",
                         package: "60. Fear No Evil",
@@ -1880,6 +1884,15 @@ p:has(#timeout_text) {
                             { description: "Player 2 Campaign Aspect Support", type: "card" },
                             { description: "Player 3 Campaign Aspect Support", type: "card" },
                             { description: "Player 4 Campaign Aspect Support", type: "card" },
+                        ],
+                        shadowland: [
+                            { description: "First villain", type: "select", options: ["Archpriestess", "Daredevil", "Elektra", "Gorgon", "Lady Bullseye", "White Tiger"] },
+                            ...[1, 2, 3, 4].flatMap(n => [
+                                { description: `Player ${n} Remaining hit points`, type: "number" },
+                                { description: `Player ${n} Overpowering victories`, type: "select", options: ["0", "1", "2"] },
+                                { description: `Player ${n} Reward 1`, type: "card" },
+                                { description: `Player ${n} Reward 2`, type: "card" },
+                            ]),
                         ],
                         fear_no_evil:
                         [

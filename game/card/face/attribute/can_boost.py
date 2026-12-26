@@ -6,9 +6,9 @@ class CanBoost(CardFace):
     def GetBoostCardNum(self, message: 'Message2') -> int:
         assert False, f"You have to over write this function, {self=}"
 
-    def GiveFacedownBoostCardsInternal(self, num: int, by_effect: 'Effect', would_atk_message: 'Message.WhenUnitWouldAttack|Message.WhenUnitWouldScheme|None'):
-        from game.card.face.card_type import Minion
-        from game.card.face.base import Villain
+    def GiveFacedownBoostCardsInternal(self, num: int, by_effect: 'Effect', would_atk_message: 'Message.WhenUnitWouldAttack|Message.WhenUnitWouldScheme|Message.WhenUnitWouldDefend|Message.WhenUnitWouldThwart|None'):
+        if num <= 0:
+            return
 
         def process(face: 'CardFace'):
             self.GiveBoostCard(face, by_effect, would_atk_message)
@@ -16,20 +16,22 @@ class CanBoost(CardFace):
         from game.operate.worlds import Worlds
         Worlds.PopEncounterCards(num, process, True, by_effect)
 
-        Message.AfterUnitGainFaceDownBoostCards_Text(self.card.CastTo(Minion|Villain), num, by_effect)
+        Message.AfterUnitGainFaceDownBoostCards_Text(self, num, by_effect)
 
-    def GiveBoostCard(self, face: 'CardFace', by_effect: 'Effect', would_atk_message: 'Message.WhenUnitWouldAttack|Message.WhenUnitWouldScheme|None'=None):
+    def GiveBoostCard(self, face: 'CardFace', by_effect: 'Effect', would_atk_message: 'Message.WhenUnitWouldAttack|Message.WhenUnitWouldScheme|Message.WhenUnitWouldDefend|Message.WhenUnitWouldThwart|None'=None):
         from game.card.face.card_type import Minion
         from game.card.face.base import Villain
 
         face.card.visible.Update()
         self.components.boostable.GiveBoostCard(face, by_effect)
-        message = Message.AfterEnemyGivenBoostCard(self.card.CastTo(Minion|Villain), face, by_effect, would_atk_message)
+        if not isinstance(self, (Minion, Villain)):
+            return
+        message = Message.AfterEnemyGivenBoostCard(self, face, by_effect, would_atk_message)
         message.Send()
 
-    def ResolveBoostCards(self, message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme', call_back: Callable[['CardFace', int], None]) -> None:
+    def ResolveBoostCards(self, message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme|Message.WhenUnitUseBasicPower', call_back: Callable[['CardFace', int], None]) -> None:
         from game.message import Message
-        from game.card.face.base import EncounterNonVillainCard
+        from game.card.face.base import EncounterNonVillainCard, Enemy
         from game.effect.rule import GameRule
         from game.operate.faces import Faces
         from game.operate.worlds import Worlds
@@ -55,7 +57,7 @@ class CanBoost(CardFace):
 
             if EncounterNonVillainCard.IsType(face) or face.effect.Find(type=AbilityType.WhenRevealed):
                 # When a boost card is turned faceup during an enemy activation, add one additional boost icon to that card for each amplify icon in play.
-                if EncounterNonVillainCard.IsType(face):
+                if EncounterNonVillainCard.IsType(face) and isinstance(message.would_message.trigger, Enemy):
                     for amplify_face in Worlds.GetAmplifyFaces(self.card.game_area):
                         amplify_face.ResolveAmplify(face)
 

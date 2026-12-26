@@ -1,4 +1,4 @@
-"""Regression fixtures for the normally registered Jessica Jones / Luke Cage packs."""
+"""Shared hero-pack gameplay fixtures and the Jessica Jones / Luke Cage reference."""
 
 import json
 from pathlib import Path
@@ -15,7 +15,7 @@ def load_pack_reference():
 
 
 def build_scene(pack, *, seed=610620):
-    hero = {"jj": "jessica_jones", "luke_cage": "luke_cage"}[pack]
+    hero = "jessica_jones" if pack == "jj" else pack
     scene = SceneLoader.NewScene("rhino", None, [hero], seed)
     scene.rules = ["v16_all", "v18_timing", "fix_attached_health_flip"]
     scene.campaign.expert = False

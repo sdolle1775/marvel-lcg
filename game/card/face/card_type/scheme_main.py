@@ -194,10 +194,8 @@ class MainScheme(Scheme2, HasStage, EncounterCard, FinalType):
         place_message = super().PlaceThreatInternal(value, by_effect, sch_message)
         if place_message and self.target_threat != None:
             self.CheckCompletion(sch_message)
-            event_manager.EndTimingOccurrence(timing_occurrence)
-            return place_message
         event_manager.EndTimingOccurrence(timing_occurrence)
-        return None
+        return place_message
 
     def CheckCompletion(self, sch_message: 'Message.WhenUnitWouldScheme|None'=None) -> None:
         from game.effect.rule import Advance

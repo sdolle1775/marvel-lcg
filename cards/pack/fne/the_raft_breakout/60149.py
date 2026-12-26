@@ -7,5 +7,5 @@ def GetAbilities() -> Sequence['Ability']:
 
     return [
         AbilityFactory.UnitAttackGainKeyword("This", overkill=True),
-        AbilityFactory.WhenCardBecomeBoost("This", boost),
+        AbilityFactory.WhenCardBecomeBoost("This", boost, activating_enemy=Enemy),
     ]

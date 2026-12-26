@@ -140,11 +140,13 @@ class CanScheme(CardFace):
 
         if would_sch_message.remove_threat_instead_of_placing:
             target_scheme.RemoveThreatInternal(this, value, would_sch_message.remove_threat_instead_of_placing)
-            value *= - 1
+            placed_threat = 0
         else:
-            target_scheme.PlaceThreatInternal(value, SchemeActive(this), would_sch_message)
-        # this.PlaceThreatOnSchemes([scheme], value, by_effect) # if we call this, the UI is strange with "01186"
-        end_message = Message.AfterUnitSchemeEnd(this, value, target_scheme, boost_cards, by_effect, [would_sch_message])
+            # Entrapment and other responses count placement after prevention,
+            # even if the main scheme immediately advances.
+            placement = target_scheme.PlaceThreatInternal(value, SchemeActive(this), would_sch_message)
+            placed_threat = placement.value if placement else 0
+        end_message = Message.AfterUnitSchemeEnd(this, placed_threat, target_scheme, boost_cards, by_effect, [would_sch_message])
         end_message.Send()
 
         if activate_message:

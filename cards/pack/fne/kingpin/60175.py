@@ -24,5 +24,5 @@ def GetAbilities() -> Sequence['Ability']:
 
     return [
         AbilityFactory.WhenThisRevealed(None, revealed),
-        AbilityFactory.WhenCardBecomeBoost("This", boost),
+        AbilityFactory.WhenCardBecomeBoost("This", boost, activating_enemy=Enemy),
     ]

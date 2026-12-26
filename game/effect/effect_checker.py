@@ -298,6 +298,11 @@ class EffectChecker:
         if self.ability.flags.is_when_reveal and \
             this.CanResolveWhenRevealed():
             return True
+        # A Ninja may become a facedown boost before its pending Surge.
+        # Finish only the keyword in the original reveal window.
+        if (self.ability.v18_timing_keyword and this.card.state.is_revealing
+                and this.card.area.flags.is_attach_boost_area):
+            return True
         if self.ability.flags.is_boost and \
             this.card.area.flags.is_boost_area and \
             this.IsFaceUp():

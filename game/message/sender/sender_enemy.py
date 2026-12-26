@@ -80,7 +80,7 @@ class SenderEnemy:
             return self.trigger_attacker
 
     class AfterUnitGainFaceDownBoostCards_Text(TextMessage):
-        def __init__(self, unit: 'Minion|Villain', size: int, by_effect: 'Effect') -> None:
+        def __init__(self, unit: 'Unit2', size: int, by_effect: 'Effect') -> None:
             super().__init__(world=by_effect.world)
             # if size:
             #     text = TransText("{unit} gains {size} boost card(s) ({by_effect})", unit=unit, size=size, by_effect=by_effect.this)

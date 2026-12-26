@@ -2,6 +2,10 @@ from . import *
 
 # Work-Life Balance
 def GetAbilities():
+    def can_pay(effect, message):
+        player = effect.GetInitiator()
+        return player.GetIdentity().CanbeConfused() or bool(player.GetControlAllies())
+
     def balance(effect,message):
         player=effect.GetInitiator()
         player.ChooseAbilities(effect,
@@ -15,5 +19,5 @@ def GetAbilities():
             Faces.DiscardAll([effect.this],effect)
     return [
         AbilityFactory.AdditionalCostToChangeForm("You",CostFunc.Discard("YourHandCards")),
-        AbilityFactory.WhenInYourPlayTurn(AbilityType.AlterEgoAction,balance),
+        AbilityFactory.WhenInYourPlayTurn(AbilityType.AlterEgoAction, balance, conditions=[can_pay]),
     ]

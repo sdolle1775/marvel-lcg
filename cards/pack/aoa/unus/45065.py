@@ -36,7 +36,7 @@ def GetAbilities() -> Sequence['Ability']:
                 "Activating enemy gets +2 SCH and +2 ATK for this activation",
                 lambda faces:
                     gain_sch_and_atk()
-            ).SetTarget([enemy]),
+            ).SetTarget([enemy] if enemy else []),
         )
 
 

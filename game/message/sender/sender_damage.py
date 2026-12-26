@@ -55,6 +55,8 @@ class SenderDamage:
             if property.piercing:
                 property_text.append(TransText("piercing").text_symbol)
 
+            self.exact_defense = False
+            self.defense_used = 0
             self.has_defeated_target = False
 
             super().__init__(trigger=attacker, attacker=attacker, attacked=targets, player=self.against_player, would_atk_message=self, end_event=Message.AfterUnitAttackEnd)
@@ -479,6 +481,15 @@ class SenderDamage:
         def SetDefender(self, unit: 'Unit2|None', defense_message: 'Message.AfterUnitDefenseInternal', by_effect: 'Effect', on_event: 'Message2'):
             self.bing_atk_message.SetDefender(unit, defense_message, by_effect, on_event)
             return super().SetDefender(unit, defense_message, by_effect, on_event)
+
+    class WhenCalculatingAttackDamage(TriggerUnitMessage, AttackerMessage):
+        """Interrupt window after boosts, before comparing ATK and DEF."""
+
+        def __init__(self, attacker, target, would_atk_message):
+            self.target = target
+            self.would_atk_message = would_atk_message
+            super().__init__(trigger=attacker, attacker=attacker, attacked=[target],
+                             would_atk_message=would_atk_message)
 
     class WhenRecalculateAttackDamage(CalculateMessage, TriggerUnitMessage, AttackerMessage, DefenderNoneMessage, DamageMessage):
         def __init__(self, attacker: 'Unit2', target: 'Unit2', attack: int, would_atk_message: 'Message.WhenUnitWouldAttack') -> None:
