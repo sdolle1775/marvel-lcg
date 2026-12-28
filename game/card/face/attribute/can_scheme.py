@@ -92,7 +92,10 @@ class CanScheme(CardFace):
             boost_size = this.GetBoostCardNum(would_sch_message) + property.give_additional_boost
             this.GiveFacedownBoostCardsInternal(boost_size, GameRule(this), would_sch_message)
 
-        main_scheme = Worlds.FindMainScheme(self)
+        main_scheme = Worlds.FindMainScheme(
+            self,
+            against_player=property.against_player,
+        )
         if not main_scheme:
             return None
 
@@ -121,7 +124,10 @@ class CanScheme(CardFace):
         value = property.GetScheme(this)
 
         if not target_scheme:
-            target_scheme = Worlds.FindMainScheme(self)
+            target_scheme = Worlds.FindMainScheme(
+                self,
+                against_player=property.against_player,
+            )
         if not target_scheme:
             return None
 
@@ -129,13 +135,18 @@ class CanScheme(CardFace):
         recalculate.Send()
         value = recalculate.value
 
+        event_manager = this.card.world.event_manager
+        timing_occurrence = event_manager.BeginTimingOccurrence()
+
         if would_sch_message.remove_threat_instead_of_placing:
             target_scheme.RemoveThreatInternal(this, value, would_sch_message.remove_threat_instead_of_placing)
-            value *= - 1
+            placed_threat = 0
         else:
-            target_scheme.PlaceThreatInternal(value, SchemeActive(this), would_sch_message)
-        # this.PlaceThreatOnSchemes([scheme], value, by_effect) # if we call this, the UI is strange with "01186"
-        end_message = Message.AfterUnitSchemeEnd(this, value, target_scheme, boost_cards, by_effect, [would_sch_message])
+            # Entrapment and other responses count placement after prevention,
+            # even if the main scheme immediately advances.
+            placement = target_scheme.PlaceThreatInternal(value, SchemeActive(this), would_sch_message)
+            placed_threat = placement.value if placement else 0
+        end_message = Message.AfterUnitSchemeEnd(this, placed_threat, target_scheme, boost_cards, by_effect, [would_sch_message])
         end_message.Send()
 
         if activate_message:
@@ -147,6 +158,7 @@ class CanScheme(CardFace):
             unit = this.card.CastTo(Unit2)
             after_use_basic_power_message = Message.AfterUnitUseBasicPower(unit, "SCH", end_message, use_basic_power_message)
             after_use_basic_power_message.Send()
+        event_manager.EndTimingOccurrence(timing_occurrence)
         return end_message
 
     def BasicSchemes(self, by_effect: 'Effect', *, property: 'SchemeProperty|None' = None) -> 'Message.AfterUnitSchemeEnd|None':

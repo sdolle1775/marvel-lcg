@@ -89,7 +89,9 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
         "THUNDERBOLT", "BOARD MEMBER", "UNMASKED", "INHERITOR", "BIRD", "SERPENT SOCIETY", 
         "ENHANCED", 
         "ENCHANTMENT", "SHAPESHIFT", "ENTHRALLED", "DEFIANT", "UNREGISTERED", "ATLANTIS", 
-        "DEFENDER", "MARTIAL ARTIST", "MIDNIGHT SUN", "ATTORNEY", "POLICE", "DANCE",
+        "DEFENDER", "MARTIAL ARTIST", "MIDNIGHT SUN", "ATTORNEY", "POLICE", "DANCE", "SENSE", "UNDERLING", "HAND", "ART", "MAGGIA",
+        "DISASTER", "TRACKSUIT", "DAILY BUGLE", "PRISONER", "DECEIVED", "BADOON",
+        "DEMON", "HERO POSITION", "NINJA", "OVERPOWERING", "POSSESSED", "VILLAIN POSITION",
     ]
 
     TRAITS_LIST: List[TRAITS] = Types.LiteralToList(TRAITS)
@@ -101,13 +103,13 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
     ]
 
     COUNTER = Literal[
-        'counter',
+        'counter', 'passage', 'corruption',
 
         'attack', 'web', 'glory', 'damage', 'infamy', 'madness', 'arrow',
         'snoop', 'medical', 'pym', 'size', 'mystic', 'psionic', 'warrior',
         'time', 'test', 'active', 'energy', 'glider', 'bomb', 'mental',
         'vengeance', 'physical', 'ammo', 'charge', 'toon', 'training', 'chime',
-        'rage', 'delay',
+        'rage', 'delay', 'drain',
         'steel', 'reflection', 'command', 'growth', 'poison', 'barrage', 'evasion',
         'fury', 'sand',
 
@@ -116,7 +118,7 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
         "tic_tac_toe_1_2", "tic_tac_toe_2_2", "tic_tac_toe_3_2",
         "tic_tac_toe_1_3", "tic_tac_toe_2_3", "tic_tac_toe_3_3",
 
-        'shift', 'pursuit', 'chi', 'ratings', 'clue', 'stake',
+        'shift', 'pursuit', 'chi', 'shuriken', 'ring', 'ratings', 'clue', 'stake',
         'invocation', 'teleport', 'sword', 'mangetic',
         'power', 'backup', 'soul', 'fatigue', 'research', 'psi', 'leadership', 'boom',
         'freeze', 'operative', 'judo', 'magnet', 'knock', 'momentum',
@@ -128,7 +130,9 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
         'charm', 'crash',
         'fuel', 'stronghold', 'skill',
 
-        'rebirth', 'labor',
+        'rebirth', 'labor', 'civilian', 'stamina',
+        'support', 'grip', 'spot', 'stilt', 'threat',
+        'evidence', 'pheromone', 'limb', 'squirrel', 'block',
     ]
 
     COUNTER_LIST: List[COUNTER] = Types.LiteralToList(COUNTER)
@@ -149,7 +153,8 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
         "", "Absorbing Man", "Ant-Man Nemesis", "Ant-Man", "Armies of Titan", "Band Of Badoon", "Beasty Boys", "Black Order", "Black Panther Nemesis", "Black Panther", "Black Widow", "Bomb Scare", "Brotherhood Of Badoon", "Brothers Grimm", "Bulldozer", "Captain America Nemesis", "Captain America", "Captain Marvel Nemesis", "Captain Marvel", "Children of Thanos", "City in Chaos", "Collector 1", "Collector 2", "Colossus Nemesis", "Colossus", "Crime", "Crossbones", "Crossfire's Crew", "Deadpool Nemesis", "Deadpool", "Doctor Strange Nemesis", "Doctor Strange", "Down to Earth", "Drax Nemesis", "Drax", "Dystopian Nightmare", "Ebony Maw", "Enchantress", "Experimental Weapons", "Expert II", "Expert Kang", "Expert", "Fantasy", "Frost Giants", "Galactic Artifacts", "Ghost-Spider", "Goblin Gear", "Goblin Gimmicks", "Guerrilla Tactics", "Hawkeye Nemesis", "Hawkeye", "Hela", "Horror", "Hulk Nemesis", "Hulk", "Hydra Assault", "Hydra Patrol", "Infinites", "Infinity Gauntlet", "Invocation", "Iron Man Nemesis", "Iron Man", "Kang", "Klaw", "Kree Militants", "Legions of Hel", "Legions of Hydra", "Loki", "Magog", "Masters of Evil", "Menagerie Medley", "Mister Hyde", "Mojo", "Ms. Marvel", "Mutagen Formula", "Mysterio", "Nebula", "Personal Nightmare", "Piledriver", "Power Stone", "Quicksilver Nemesis", "Quicksilver", "Ransacked Armory", "Red Skull", "Rhino", "Risky Business", "Rocket Raccoon Nemesis", "Rocket Raccoon", "Ronan", "Sandman", "Scarlet Witch Nemesis", "Scarlet Witch", "Sci-Fi", "Ship Command", "Sinister Six", "Sinister Syndicate", "Sitcom", "Space Pirates", "Spectrum Nemesis", "Spectrum", "Spider-Ham Nemesis", "Spider-Ham", "Spider-Man Nemesis", "Spider-Man", "Spider-Woman Nemesis", "Spiral", "Standard II", "Standard III", "Standard", "Star-Lord Nemesis", "Star-Lord", "State of Emergency", "Storm Nemesis", "Storm", "Streets of Mayhem", "Symbiotic Strength", "Taskmaster", "Temporal", "Thanos", "The Hood", "The Tower Defense", "Thor", "Thunderball", "Ultron", "Under Attack", "Unus", "Valkyrie Nemesis", "Valkyrie", "Venom Goblin", "Venom Nemesis", "Venom", "Weapon Master", "Weather", "Western", "Whispers of Paranoia", "Wolverine Nemesis", "Wolverine", "Wrecker", "Wrecking Crew", "Zola",
         "Cyclops", "Flight", "Super Strength", "Telepathy", "Four Horsemen", 
         "Blue Moon", "Genosha", "Savage Land", "Magneto", "Shadow King", "Dreadpool", "Kree Fanatic", 
-        "Thunderbolts", "Executive Board Evidence", "Frostbite", "Iceman", "Spider-Man - Miles Morales", 
+        "Thunderbolts", "Executive Board Evidence", "Frostbite", "Iceman", "Spider-Man - Miles Morales",
+        "Daredevil", "Sense Deck", "Daredevil Nemesis", "Echo", "Echo Nemesis", "Bullseye", "Art Museum Heist", "The Getaway", "Protection Racket", "The Raft Breakout", "Stop the Presses!", "Kingpin", "Disasters", "Cops", "Drive", "The Owl", "Tombstone", "Tracksuit Mafia", "Fear No Evil Campaign",
     ]
 
     BASIC_POWER = Literal["ATK", "THW", "REC", "SCH", "DEF"]
@@ -254,6 +259,7 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
         if diff == 0:
             return
 
+        previous_value = self.GetKeyword(keyword)
         face = by_effect.this
         if keyword in self.ignore_keywords:
             if face in self.ignore_keywords[keyword]:
@@ -269,7 +275,9 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
             if self.ignore_keywords[keyword] == {}:
                 del self.ignore_keywords[keyword]
 
-        # Send.WhenCardKeywordUpdated(self, diff, keyword, by_effect)
+        value_change = self.GetKeyword(keyword) - previous_value
+        if value_change:
+            Message.WhenCardKeywordUpdated(self, value_change, keyword, by_effect).Send()
 
     @final
     def GetKeyword(self, keyword: "CardFace.KEY") -> int:
@@ -499,12 +507,19 @@ class CardFace(ModelName, ModelTrait, ModelAction, ModelOnEvent, ModelGain, Mode
                 unregister_after_exec=False,
             )
         if if_this_attack_deal_excess_damage:
-            ability = AbilityFactory.AfterUnitDealExcessDamage(
+            # Register through the damage event so the resulting defeat
+            # listener survives until the grouped v1.8 response window.
+            ability = AbilityFactory.AfterUnitDefeatedUnit(
                 AbilityType.Temp0,
                 None,
+                units,
                 lambda effect, message:
                     if_this_attack_deal_excess_damage(message.excess_damage),
-                by_effect=by_effect
+                has_excess_damage=True,
+                conditions=[
+                    lambda effect, message:
+                        message.by_effect == by_effect,
+                ],
             )
 
             temp_effects += self.effect.RegisterTemp(

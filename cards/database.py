@@ -115,6 +115,7 @@ class CardsDB:
         import importlib
         import importlib.util
         import ast
+        import tokenize
 
         if origin_card_id in CardsDB.ability_cache:
             return CardsDB.ability_cache[origin_card_id]
@@ -122,14 +123,18 @@ class CardsDB:
         card_id = origin_card_id
 
         load_from_ability_link = False
-        if card_id in CardsDB.ability_link_cards:
-            paper = CardsDB.FindCardPaper(CardsDB.ability_link_cards[card_id])
-            card_id = paper.card_id
-            load_from_ability_link = True
-            pack = paper.pack
-            set_name = paper.set_name
-        elif card_id in CardsDB.full_link_cards:
-            paper = CardsDB.FindCardPaper(CardsDB.full_link_cards[card_id])
+        visited: Set[str] = set()
+        # A copied face can itself delegate its abilities (for example the
+        # Civil War Resistance setup faces). Follow the entire chain.
+        while card_id in CardsDB.ability_link_cards or card_id in CardsDB.full_link_cards:
+            assert card_id not in visited, f"Circular card ability link from {origin_card_id}: {card_id}"
+            visited.add(card_id)
+            if card_id in CardsDB.ability_link_cards:
+                target_id = CardsDB.ability_link_cards[card_id]
+                load_from_ability_link = True
+            else:
+                target_id = CardsDB.full_link_cards[card_id]
+            paper = CardsDB.FindCardPaper(target_id)
             card_id = paper.card_id
             pack = paper.pack
             set_name = paper.set_name
@@ -148,21 +153,22 @@ class CardsDB:
                     return path
             return None
 
-        unbuild_py = has_unbuild_py()
+        unbuild_py = has_unbuild_py() if CardsDB.cards_custom_files else None
 
-        if CardsDB.cards_custom_files and unbuild_py:
+        if unbuild_py:
 
             def try_load_module_user_defined(card_id: str):
                 try:
                     # Construct the full path to the module
                     full_path = unbuild_py
                     
-                    # Read the file content
-                    with open(full_path, 'r') as file:
+                    # Follow Python's source encoding rules, including UTF-8
+                    # BOMs and coding declarations, on every Windows locale.
+                    with tokenize.open(full_path) as file:
                         file_content = file.read()
                     
                     # Parse the file content into an AST
-                    tree = ast.parse(file_content)
+                    tree = ast.parse(file_content, filename=full_path)
                     
                     # `from . import *` -> `from cards.pack import *`
                     class ImportTransformer(ast.NodeTransformer):
@@ -184,8 +190,7 @@ class CardsDB:
                     
                     return ability_module
                 except Exception as e:
-                    Log.Print(f"Error loading module {card_id}: {e}")
-                    return None
+                    raise RuntimeError(f"Error loading custom card {card_id} from {unbuild_py}: {e}") from e
 
             ability_module = try_load_module_user_defined(card_id)
 
@@ -214,11 +219,21 @@ class CardsDB:
                     break
 
         if ability_module:
-            CardsDB.ability_cache[origin_card_id] = ability_module.GetAbilities()
+            try:
+                abilities = ability_module.GetAbilities()
+            except Exception as e:
+                if unbuild_py:
+                    raise RuntimeError(f"Error creating abilities for custom card {origin_card_id} from {unbuild_py}: {e}") from e
+                raise
+            CardsDB.ability_cache[origin_card_id] = abilities
             if not Build.release:
                 paper = CardsDB.FindCardPaper(origin_card_id)
-                if paper.type == "Event" and "TeamUp" in paper.desc:
+                if "TeamUp" in paper.desc:
                     for ability in CardsDB.ability_cache[origin_card_id]:
+                        # Team-Up is a play requirement. An attached upgrade
+                        # may also have actions with their own selectors.
+                        if not ability.is_play:
+                            continue
                         selectors = ability.selectors
                         assert selectors and selectors[0] and selectors[0].target_text == "TeamUp", f"{origin_card_id=}"
         else:

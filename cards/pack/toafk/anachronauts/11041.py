@@ -15,7 +15,8 @@ def GetAbilities() -> Sequence['Ability']:
     return [
         AbilityFactory.WhenCardBecomeBoost(
             "This",
-            deathunt_9000_boost
+            deathunt_9000_boost,
+            activating_enemy=Enemy
         ),
     ]
 

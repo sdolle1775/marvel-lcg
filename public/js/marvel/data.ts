@@ -2,6 +2,7 @@ import { Lib } from "./lib.js";
 
 export class EffectDescriptor {
     id: number;
+    choice_id: string;
     name: string;
     name_with_space: string;
     bind_id: number;
@@ -17,6 +18,9 @@ export class EffectDescriptor {
     selected_targets: number[];
     is_search: boolean;
     display_in_target_order: boolean;
+    full_search_display_targets: number[];
+    automatic_targets: number[];
+    automatic_submit: boolean;
     start_x: boolean; // can select one target more than once
 
     /**
@@ -24,6 +28,7 @@ export class EffectDescriptor {
      */
     constructor(obj: Record<string, any>) {
         this.id = obj?.['id'] ?? -1;
+        this.choice_id = obj?.['choice_id'] ?? "";
         this.name = obj?.['name'] ?? "";
         if( this.name.startsWith("p_") ) {
             let src = this.name.replace(/^p_/, '');
@@ -33,7 +38,7 @@ export class EffectDescriptor {
         }
         this.bind_id = obj?.['bind_id'] ?? "";
         this.bind_player_id = obj?.['bind_player_id'] ?? 0;
-        this.all_legal_targets = structuredClone(obj?.['all_legal_targets']);
+        this.all_legal_targets = structuredClone(obj?.['all_legal_targets'] ?? []);
         this.target_num_range = structuredClone(obj?.['target_num_range']);
         if( this.target_num_range && this.target_num_range[1] == 0 ) {
             this.all_legal_targets = []
@@ -50,6 +55,10 @@ export class EffectDescriptor {
         this.selected_targets = [];
         this.is_search = obj?.['is_search'];
         this.display_in_target_order = obj?.['display_in_target_order'] ?? false;
+        this.full_search_display_targets = structuredClone(obj?.['full_search_display_targets'] ?? []);
+        this.automatic_targets = structuredClone(obj?.['automatic_targets'] ?? []);
+        this.automatic_submit = obj?.['automatic_submit'] ?? true;
+        this.selected_targets = structuredClone(this.automatic_targets);
 
         let start_x = false;
         if( this.all_legal_targets ) {
@@ -61,6 +70,16 @@ export class EffectDescriptor {
             }
         }
         this.start_x = start_x;
+
+        // The server lists eligible resource generators, even when there are
+        // none. A required cost with no generators is not a free ability;
+        // "*" explicitly means the resource cost is ignored (e.g. Claws).
+        const payments = Object.values(this.target_payment);
+        if (!this.failure_reason && payments.length > 0 && !payments.some(payment =>
+            payment.payment.length > 0 || payment.rule?.includes('UpTo') ||
+            payment.cost.split('|').some(cost => cost === '*' || Number(cost) <= 0))) {
+            this.failure_reason = 'No available resources for this cost';
+        }
     }
 
     /**
@@ -68,6 +87,7 @@ export class EffectDescriptor {
      */
     clear() {
         this.id = -1;
+        this.choice_id = '';
         this.name = '';
         this.name_with_space = '';
         this.bind_id = -1;
@@ -82,6 +102,9 @@ export class EffectDescriptor {
         this.selected_targets = [];
         this.is_search = false;
         this.display_in_target_order = false;
+        this.full_search_display_targets = [];
+        this.automatic_targets = [];
+        this.automatic_submit = true;
         this.start_x = false;
     }
 
@@ -240,6 +263,7 @@ export class AskOptionPayload {
     prompt_text: string;
     show_cancel: boolean;
     replay_input: string;
+    replay_finished: boolean;
     ability_type: string;
 
     constructor(obj: {
@@ -249,6 +273,7 @@ export class AskOptionPayload {
         prompt_text: string;
         show_cancel: boolean;
         replay_input: string;
+        replay_finished?: boolean;
     }) {
         this.options = []
         for( let x of JSON.parse(obj.options_json) as EffectDescriptor[] ) {
@@ -258,6 +283,7 @@ export class AskOptionPayload {
         this.prompt_text = obj.prompt_text;
         this.show_cancel = obj.show_cancel;
         this.replay_input = obj.replay_input;
+        this.replay_finished = obj.replay_finished === true;
         this.ability_type = obj.ability_type;
 
         // type(message) is Message.WhenPlayerChooseAbility or effect_list[0].is_forced,

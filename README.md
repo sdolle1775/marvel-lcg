@@ -1,59 +1,46 @@
 # Marvel LCG Digital — Community Build
 
-This community-maintained build is based on [Marvel LCG Digital](https://irefrixs.itch.io/marvel-lcg), originally developed by the Irefrixs Team. It adds campaign support, community content, gameplay corrections, and interface improvements while keeping the game free to play.
-
-The upstream developers have given permission for modified builds to be published while they finalize a permissive software license. See [ATTRIBUTION.md](ATTRIBUTION.md) for project and intellectual-property notices.
-
-## Latest testing release: v1.1.1
-
-[Download Community Build v1.1.1 for Windows](https://github.com/sdolle1775/marvel-lcg/releases/tag/v1.1.1)
-
-This prerelease includes the complete Trickster Takeover and Civil War content from v1.1.0 together with the latest gameplay, importing, and interface corrections:
-
-- Loki Avatar swaps preserve remaining hit points and apply attached Focus bonuses once; Synergy environments now modify the resolving event, and the affected side-scheme icons are corrected.
-- Enchantress I now places her charm counter after attacking.
-- MarvelCDB imports distinguish heroes who share a name, including T'Challa and Shuri as Black Panther and Peter Parker and Miles Morales as Spider-Man.
-- Blindfold and other ordered encounter-card selections preserve the displayed order when cards are returned.
-- Player-assigned forced obligations resolve through the correct player, fixing the Protect Humanity ally-redirection freeze, and attack-animation cleanup no longer reapplies a completed transform.
-- The card-data checksum and identity lookup path are synchronized with the final content, eliminating the reported checksum mismatch and false identity warning.
-
-It also includes all campaigns, heroes, scenarios, modular sets, interface improvements, and accumulated corrections from the v1.0 and v1.1.0 community releases.
-
-Campaign setup choices are saved in `campaign_settings.json`. When installing a new release, extract it into a new folder and copy this file from the previous installation to preserve those choices. Also copy any saves, replays, or custom decks you want to retain. Keep `marvel-lcg.exe` beside its `_internal` folder, and do not copy the old executable or old `public`, `data`, or cache folders into the new installation.
-
-See the [complete patch notes](PATCH_NOTES.md) and [installation guide](docs/install_guide.md) for details.
-
-## Antivirus scan and Windows packaging
-
-v1.1.1 uses a Python 3.12 PyInstaller one-folder package with UPX disabled and a locally compiled PyInstaller bootloader. This avoids the previous one-file executable's self-extraction into a temporary directory and reduces generic heuristic antivirus detections.
-
-The [VirusTotal report for the exact v1.1.1 executable](https://www.virustotal.com/gui/file/a650db6b493869fc993206b66e2161f38ea2d19210fe40324c07e16688b29c96?nocache=1) reports **1/70**, with only SecureAge's generic detection; Microsoft is undetected. A local Microsoft Defender custom scan also completed with no detections. The build remains unsigned, so Microsoft SmartScreen or individual antivirus products may still display a warning.
-
-- v1.1.1 executable SHA-256: `a650db6b493869fc993206b66e2161f38ea2d19210fe40324c07e16688b29c96`
-- v1.1.1 release ZIP SHA-256: `672985f0c691f51eb719bef58d1c3b75f652730a9d0f63803630957dd1f979dd`
-
 ## Community build highlights
 
-- Complete standard and expert **Loki: God of Lies** content from Trickster Takeover, including the Avatar stages, Synergy environments, Shatter the Illusion, and Trickster Magic.
-- Complete expert variants for the **Iron Man**, **Captain Marvel**, **Captain America**, and **Spider-Woman** Civil War scenarios.
-- Complete campaign flows for **Mutant Genesis**, **NeXt Evolution**, **Age of Apocalypse**, **Agents of S.H.I.E.L.D.**, **Galaxy's Most Wanted**, and **The Mad Titan's Shadow**.
-- New **Synthezoid Smackdown** cooperative scenarios and encounter sets.
-- New playable **Wonder Man** and **Hercules** hero expansions with starter decks.
-- Campaign setup choices persist locally across launches for every campaign.
-- Agents of S.H.I.E.L.D. evidence rewards, Setup abilities, Evidence Seed handling, and persistent Executive Board attachments follow the campaign rules.
-- Wonder Man and Hercules include their complete registered nemesis content, with corrected obligation, attack, activation, and fallback-search behavior.
-- The latest Trickster Takeover corrections cover Enchantress charms, Loki Avatar health swaps, attached Focus bonuses, Synergy event modifiers, side-scheme icons, and Shatter-counter resolution.
-- MarvelCDB imports distinguish same-name identities such as the two Black Panthers and Spider-Men, and identity-code imports no longer produce a false missing-file warning.
-- Ordered encounter-card selections preserve their displayed order, and forced player obligations resolve through the player who holds them.
-- An adjustable card-interaction speed setting changes presentation timing without affecting gameplay resolution.
-- Improved hotseat prompt ownership, card-image loading, browser cache handling, attack-animation cleanup, and card interaction reliability.
-- Rules corrections cover fixed-total threat and damage distribution, attached-identity restrictions, obligation targeting, and cards present in the original release.
+- **Full campaigns:** Fear No Evil, Mutant Genesis, NeXt Evolution, Age of Apocalypse, Agents of S.H.I.E.L.D., Galaxy's Most Wanted, and The Mad Titan's Shadow, with setup, progression, campaign logs, rewards, persistent cards and health, and campaign-specific rules.
+- **New heroes:** Wonder Man, Hercules, Daredevil, Echo, Jessica Jones, and Luke Cage, including starter decks, signature cards, obligations, nemesis sets, and their accompanying aspect and basic cards.
+- **Rules Reference v1.8:** Default-on simultaneous timing with player-chosen interrupt and response order, updated keywords, and corrected attack, damage, defeat, and completion timing. Legacy timing remains selectable.
+- **Fear No Evil:** The complete box, with five interchangeable Underlings and five scenarios, standalone Kingpin, six modular sets, and dedicated campaign tracking.
+- **Synthezoid Smackdown:** Standard and expert cooperative She-Hulk and Vision scenarios, plus all eight modular encounter sets.
+- **Trickster Takeover:** Standard and expert Loki: God of Lies scenarios, Loki Avatars, Synergy environments, Shatter the Illusion, and Trickster Magic.
+- **Civil War modularity:** Separate leader and scheme selection for Civil War and Synthezoid Smackdown, shared Registration/Resistance pools covering all 20 main schemes, preconstructed defaults, and faction-based random modular selection.
+- **Reliable artwork:** Automatically downloaded, verified card images supported through Luke Cage. The persistent library survives updates, works offline once prepared, and supplies images to LAN and Cloudflare players.
+- **Replay and setup tools:** A local replay library, playback controls and recovery, saved campaign setup, optional unrestricted Standard/Expert sets, and full-deck search previews.
+- **Gameplay improvements:** Expanded multiplayer targeting, Starting and Team-Up abilities, alternate costs, and card-text, timing, payment, and interaction fixes across heroes and scenarios.
+
+## Latest release: v1.3.4
+
+[Download Community Build v1.3.4 for Windows](https://github.com/sdolle1775/marvel-lcg/releases/tag/v1.3.4).
+
+This release adds Jessica Jones and Luke Cage, reworks Civil War and Synthezoid Smackdown setup, and fixes card and scheme interactions. The main menu and Credits display **Community Build v1.3.4r**. See the [v1.3.4 changes](docs/releases/v1.3.4.md) or [complete patch notes](PATCH_NOTES.md).
+
+## Installing and updating
+
+- Extract the ZIP into a **new folder** and keep `marvel-lcg.exe` beside its `_internal` folder.
+- Copy `campaign_settings.json` from the previous installation to preserve campaign setup choices. Also copy personal saves, replays, custom decks, and artwork overrides you want to keep. Keep the new executable, `public`, and `data` folders.
+- Open **Card artwork** from the main menu for preparation progress, Pause, Resume, Retry, and library maintenance. The approximately **1.7 GiB** collection downloads separately before first play; updates reuse verified artwork and download only missing or changed packs.
+- Keep the persistent artwork library in place, or retain the same custom `artwork_folder` setting. See the [installation and artwork guide](docs/install_guide.md#6-card-images).
+
+## Windows packaging
+
+Uses the established Python 3.12.13 release environment, pinned dependencies, verified custom bootloader, and PyInstaller one-folder layout with UPX disabled. Verify the ZIP against its accompanying `.sha256` file. The published executable matches the [v1.3.4 VirusTotal report](https://www.virustotal.com/gui/file/20d9c8682195c20f52cbd4674d6d118362b178f0973b3552a0f8ceffab871413?nocache=1).
+
+## About this build
+
+This free community-maintained build is based on [Marvel LCG Digital](https://irefrixs.itch.io/marvel-lcg), originally developed by the **Irefrixs Team**. Community build maintenance: **Sam (sdolle1775)**.
+
+The upstream developers have given permission for modified builds to be published while they finalize a permissive software license. See [ATTRIBUTION.md](ATTRIBUTION.md) for project, artwork, and intellectual-property notices.
 
 ## Release and distribution
 
 - [GitHub releases](https://github.com/sdolle1775/marvel-lcg/releases)
 - [Release build and publishing guide](docs/release_guide.md)
-- Standard card artwork is downloaded from the image servers configured in `launch.json` and cached locally. Downloaded card images are not included in the main release archive.
+- v1.3.3.1 prepares reviewed artwork packs in a persistent user library, separate from the application archive. See the [artwork installation and maintenance instructions](docs/install_guide.md#6-card-images). The published v1.3.3 executable retains its original artwork downloader.
 - The release build includes the small sounds, card backs, status cards, placeholders, and set textures required by the interface.
 
 ## Documentation
@@ -76,5 +63,12 @@ This game runs Python card scripts. Do not install or run third-party card scrip
 
 ## Screenshots
 
-![](/docs/assets/image-1.jpg)
-![](/docs/assets/image-2.jpg)
+**Main menu — Community Build v1.3.3.1r**
+
+![Current main menu with game setup, replay library, deck editor, card browser, and artwork controls](/docs/assets/image-1.jpg)
+
+**Two-player hotseat — round six**
+
+Daredevil and Echo face Typhoid Mary in The Raft Breakout, with both players' upgrades and supports in play.
+
+![Two-player hotseat game showing Daredevil and Echo's developed board against Typhoid Mary](/docs/assets/image-2.jpg)

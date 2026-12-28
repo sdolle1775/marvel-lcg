@@ -12,12 +12,18 @@ from game.game_run.campaign_settings import CampaignSettings
 class GameServerNewGame(GameServerBase):
 
     async def new_debug(self, request: web.Request) -> web.Response:
+        blocked = self.ArtworkSelectionResponse('scene', self.game.scene)
+        if blocked is not None:
+            return blocked
         self.game.Restart()
         return web.json_response({'result': "New game created"})
 
     async def new_game(self, request: web.Request) -> web.Response:
         data = request.rel_url.query.get('data', "")
         new_game = Json.LoadsAs(data, NewGameDescriptor)
+        blocked = self.ArtworkSelectionResponse('new_game', new_game)
+        if blocked is not None:
+            return blocked
         try:
             CampaignSettings.UpdateForLaunch(new_game)
         except Exception as exc:
@@ -54,9 +60,65 @@ class GameServerNewGame(GameServerBase):
             'settings': settings,
         })
 
+    async def clear_campaign_settings(self, request: web.Request) -> web.Response:
+        try:
+            data = await request.json()
+        except Exception:
+            return web.json_response({'error': "Invalid JSON data"}, status=400)
+
+        campaign_id = data.get('campaign_id', "") if isinstance(data, dict) else ""
+        if not isinstance(campaign_id, str) or not campaign_id:
+            return web.json_response({'error': "No campaign selected"}, status=400)
+
+        try:
+            settings = CampaignSettings.Clear(campaign_id)
+        except Exception as exc:
+            Log.Warn("CAMPAIGN_SETTINGS", f"Could not clear campaign settings: {exc}")
+            return web.json_response(
+                {'error': "Could not clear campaign settings"},
+                status=500,
+            )
+
+        return web.json_response({
+            'result': "Campaign settings cleared",
+            'settings': settings,
+        })
+
     async def load_replay(self, request: web.Request) -> web.Response:
+        from game.scene.loader import SceneLoader
+        blocked = self.ArtworkSelectionResponse('scene', SceneLoader.Load(request.rel_url.query_string))
+        if blocked is not None:
+            return blocked
         self.game.LoadReplay(request.rel_url.query_string)
         return web.json_response({'result': "New game created"})
+
+    async def resume_replay(self, request: web.Request) -> web.Response:
+        from game.scene.loader import SceneLoader
+        blocked = self.ArtworkSelectionResponse('scene', SceneLoader.Load(request.rel_url.query_string))
+        if blocked is not None:
+            return blocked
+        self.game.session.Load(request.rel_url.query_string, -1, "Load")
+        self.controller_manager.OnNewGame()
+        return web.json_response({'result': "Saved game loaded"})
+
+    async def continue_replay(self, request: web.Request) -> web.Response:
+        if not self.controller_manager.replay.IsReplayFinished():
+            return web.json_response({'error': "The recording has not ended"}, status=409)
+        if not self.game.world or self.game.world.is_game_over:
+            return web.json_response({'error': "This game has already ended"}, status=409)
+        self.controller_manager.replay.SetIsReplay(False)
+        self.game.world.render.PresentForceNoWait()
+        # Keep the waiting player so DoGetInput returns None and re-prompts.
+        # Clearing asking_players here would consume an empty gameplay choice.
+        self.device_manager.notify.ExitWait()
+        return web.json_response({'result': "Continue playing"})
+
+    async def save_local(self, request: web.Request) -> web.Response:
+        try:
+            path = self.game.session.SaveReplay()
+        except Exception as exc:
+            return web.json_response({'error': f"Could not save replay: {exc}"}, status=500)
+        return web.json_response({'path': path, 'result': "Replay saved"})
 
     async def load_replay_data(self, request: web.Request) -> web.Response:
         from game.scene.scene import Scene
@@ -76,6 +138,9 @@ class GameServerNewGame(GameServerBase):
         # Log.Print("Received replay data:", replay_data)
 
         scene = Json.LoadsAs(replay_data, Scene)
+        blocked = self.ArtworkSelectionResponse('scene', scene)
+        if blocked is not None:
+            return blocked
         if step == 0:
             state = 'Replay'
         else:
@@ -85,7 +150,7 @@ class GameServerNewGame(GameServerBase):
         return web.json_response({'result': "New game created"})
 
     async def save_replay_data(self, request: web.Request) -> web.Response:
-        data = Json.SaveString(self.game.scene, ignore_check_sum=False)
+        data = Json.SaveString(self.game.session.ReplaySnapshot(), ignore_check_sum=False)
         compressed_data = Json.DumpGZip(data)
         self.device_manager.AddSize("Save", len(compressed_data))
         return web.Response(body=compressed_data, content_type='application/json', headers={'Content-Encoding': 'gzip'})
@@ -154,6 +219,9 @@ class GameServerNewGame(GameServerBase):
 
     async def load_puzzle(self, request: web.Request) -> web.Response:
         puzzle = Json.LoadAs(request.rel_url.query_string, PuzzleData, check_sum="Warn")
+        blocked = self.ArtworkSelectionResponse('puzzle', puzzle)
+        if blocked is not None:
+            return blocked
         self.play_puzzle(puzzle)
         return web.json_response({'result': "New game created"})
 
@@ -162,6 +230,9 @@ class GameServerNewGame(GameServerBase):
 
         scene = Json.LoadsAs(request.rel_url.query_string, Scene)
         scene.UpdateVersion()
+        blocked = self.ArtworkSelectionResponse('scene', scene)
+        if blocked is not None:
+            return blocked
 
         self.game.session.LoadScene(scene, None, 'Replay')
         self.controller_manager.skip.SetSkipTo(0)
@@ -169,6 +240,9 @@ class GameServerNewGame(GameServerBase):
 
     async def new_puzzle(self, request: web.Request) -> web.Response:
         puzzle = Json.LoadsAs(request.rel_url.query_string, PuzzleData)
+        blocked = self.ArtworkSelectionResponse('puzzle', puzzle)
+        if blocked is not None:
+            return blocked
         self.play_puzzle(puzzle)
         return web.json_response({'result': "New game created"})
 
@@ -189,8 +263,14 @@ class GameServerNewGame(GameServerBase):
         super().__init__()
         self.AddAwaitGetSecurity('/new', self.new_game)
         self.AddPostSecurity('/save_campaign_settings', self.save_campaign_settings)
+        self.AddPostSecurity('/clear_campaign_settings', self.clear_campaign_settings)
         self.AddAwaitGetSecurity('/new_debug', self.new_debug)
         self.AddAwaitGetSecurity('/load_replay', self.load_replay)
+        self.AddAwaitGetSecurity('/resume_replay', self.resume_replay)
+        self.AddPostSecurity('/continue_replay', self.continue_replay)
+        self.AddPostSecurity('/save_local', self.save_local)
+        # Older cached clients used GET for this explicit save button.
+        self.AddAwaitGetSecurity('/save_local', self.save_local)
         self.AddPostSecurity('/load_replay_data', self.load_replay_data)
         self.AddAwaitGetSecurity('/save_replay_data', self.save_replay_data)
         self.AddAwaitGetSecurity('/load_puzzle', self.load_puzzle)

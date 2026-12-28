@@ -50,11 +50,65 @@ class HasThwart(HasAttribute):
     @final
     @property
     def thwart(self) -> int:
+        from game.buff import BuffUseDefenseForAttackAndThwart
+        if self.GetBuff(BuffUseDefenseForAttackAndThwart):
+            from game.card.face.attribute.can_defense import HasDefense
+            if HasDefense.IsType(self):
+                return self.CastTo(HasDefense).defense
+            return 0
         return max(0, self.GetKeyword('THW'))
 
 ################################################################################
 #
 class CanThwart(CardFace):
+
+    def GrantedBasicThwartAbilities(self, *, ignore_keywords: Sequence[str]=()) -> List['Ability']:
+        """Reuse this character's basic thwart, including divided targets and costs."""
+        from copy import copy
+        from game.message import Message
+
+        abilities = []
+        for effect in self.effect.Find(func_name="THW"):
+            original = effect.ability
+            ability = copy(original)
+            ability.when = Message.WhenPlayerChooseAbility
+            ability.is_choose = True
+            ability.ignore = copy(original.ignore)
+            ability.ignore.ability = ability
+            ability.ignore.keyword = dict(original.ignore.keyword)
+            ability.SetIgnoreKeyword(*ignore_keywords)
+            ability.cost_funcs = [cost for cost in effect.cost_func.GetAll()
+                                  if cost is not original.basic_power_exhaust_cost]
+            abilities.append(ability)
+        return abilities
+
+    def CanMakeGrantedBasicThwart(self, by_effect: 'Effect', *, ignore_keywords: Sequence[str]=()) -> bool:
+        from game.effect.effect import Effect
+        from game.message import Message
+
+        player = by_effect.GetInitiator()
+        message = Message.WhenPlayerChooseAbility(player, by_effect, (1, 1), False)
+        for ability in self.GrantedBasicThwartAbilities(ignore_keywords=ignore_keywords):
+            effect = Effect(self, ability, world=by_effect.world)
+            effect.context.initiator = player
+            effect.context.ask_player = player
+            effect.context.bind_message = message
+            if effect.checker.CheckCondition(message, player):
+                return True
+        return False
+
+    def MakeGrantedBasicThwart(self, by_effect: 'Effect', *, thwart_bonus: int=0,
+                              ignore_keywords: Sequence[str]=()) -> None:
+        """Resolve a basic thwart without its normal exhaust cost, then clean up."""
+        abilities = self.GrantedBasicThwartAbilities(ignore_keywords=ignore_keywords)
+        if not abilities:
+            return
+        this = self.CastTo(HasThwart)
+        this.GainThwart(thwart_bonus, by_effect)
+        try:
+            by_effect.GetInitiator().ChooseAbilities(by_effect, *abilities)
+        finally:
+            this.GainThwart(-thwart_bonus, by_effect)
 
     @override
     def OnRemoveSchemeThreat(self, schemes: List['Scheme2'], value: int, by_effect: 'Effect') -> int|None:
@@ -110,10 +164,24 @@ class CanThwart(CardFace):
             # assert property.base_value == self.thwart
             use_basic_power_message = Message.WhenUnitUseBasicPower(unit, "THW", would_thw_message)
             use_basic_power_message.Send()
+            from game.card.face.attribute.has_villainous import HasVillainous
+            if isinstance(unit, HasVillainous):
+                unit.ResolvePowerBoosts(use_basic_power_message, by_effect)
         else:
             use_basic_power_message = None
 
         gain_value_when_divided(would_thw_message)
+
+        is_not_delay = use_basic_power_message or not by_effect.ability.IsLabel('thwart')
+        timing_occurrence = (
+            this.card.world.event_manager.BeginTimingOccurrence()
+            if is_not_delay
+            else None
+        )
+        if not is_not_delay and by_effect.context.timing_occurrence == None:
+            by_effect.context.timing_occurrence = (
+                this.card.world.event_manager.BeginTimingOccurrence()
+            )
 
         thwart_targets: List['Scheme2'] = []
         total_remove_threat = 0
@@ -157,7 +225,7 @@ class CanThwart(CardFace):
 
         end_message = Message.AfterUnitThwartEnd(this, thwart_targets, total_remove_threat, by_effect, after_thw_messages)
 
-        if use_basic_power_message or not by_effect.ability.IsLabel('thwart'):
+        if is_not_delay:
             end_message.Send()
 
             if use_basic_power_message and not this.IsDefeated():
@@ -165,6 +233,7 @@ class CanThwart(CardFace):
                 after_use_basic_power_message = Message.AfterUnitUseBasicPower(unit, "THW", end_message, use_basic_power_message)
                 after_use_basic_power_message.Send()
             this.card.world.stat.RecordThwart(end_message)
+            this.card.world.event_manager.EndTimingOccurrence(timing_occurrence)
 
         else:
             by_effect.context.AddThwMessage(end_message)

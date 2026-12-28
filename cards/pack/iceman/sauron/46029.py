@@ -35,7 +35,8 @@ def GetAbilities() -> Sequence['Ability']:
         ),
         AbilityFactory.WhenCardBecomeBoost(
             "This",
-            sauron_boost
+            sauron_boost,
+            activating_enemy=Enemy
         ),
     ]
 

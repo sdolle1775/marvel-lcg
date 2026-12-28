@@ -94,3 +94,39 @@ class CampaignSettings:
             new_game.campaign_log,
             file_path,
         )
+
+    @staticmethod
+    def RecordVictory(world: 'World', file_path: str|None=None) -> bool:
+        """Apply only changes from the game that started with this saved log."""
+        from game.test import Test
+
+        if (not world.rule.mode_campaign.val or not world.campaign_updates
+                or world.scene.is_puzzle or Test.IsInTesting()
+                or world.controller_manager.replay.is_replay
+                or world.game_over.is_game_exit_or_undo or not world.game_over.players_won):
+            return False
+        campaign = world.scene.campaign
+        with CampaignSettings._lock:
+            settings = CampaignSettings.Load(file_path)
+            saved = settings.get(campaign.campaign_id)
+            # A reset, edit or different campaign launched since this game
+            # began must take precedence over its old snapshot.
+            if saved is None or saved != campaign.campaign_log:
+                return False
+            saved.update(world.campaign_updates)
+            CampaignSettings._save(settings, file_path)
+            return True
+
+    @staticmethod
+    def Clear(
+        campaign_id: str,
+        file_path: str|None=None,
+    ) -> Dict[str, Dict[str, str]]:
+        if not campaign_id:
+            return CampaignSettings.Load(file_path)
+
+        with CampaignSettings._lock:
+            settings = CampaignSettings.Load(file_path)
+            settings.pop(campaign_id, None)
+            CampaignSettings._save(settings, file_path)
+            return settings

@@ -11,6 +11,8 @@ CATEGORY_NAME = "SCENE"
 
 # These rules will be added for testing file, use when change some new rules as default
 TEST_RULES = ConfigVariables.ListStr('test_rules', [])
+ATTACHED_HEALTH_FLIP_RULE = "fix_attached_health_flip"
+ATTACHED_HEALTH_SWAP_RULE = "fix_attached_health_swap"
 GOD_OF_LIES_SHATTER_TOTAL_RULE = "fix_god_of_lies_shatter_total"
 
 METADATA_KEY_LIST = Literal[
@@ -18,11 +20,11 @@ METADATA_KEY_LIST = Literal[
 ]
 
 METADATA_KEY_BOOL = Literal[
-    "is_puzzle"
+    "is_puzzle", "replay_complete"
 ]
 
 METADATA_KEY_INT = Literal[
-    "seed"
+    "seed", "legacy_full_search_prompt_end_step", "legacy_same_name_search_end_step"
 ]
 
 METADATA_KEY_STR = Literal[
@@ -179,6 +181,10 @@ class Scene:
     # Call follow `Json.LoadAs` 
     def UpdateVersion(self):
         self.campaign.UpdateVersion()
+        self.MigrateFullSearchDisplayRule()
+        self.MigrateSameNameSearch()
+        self.MigrateAttachedHealthFlip()
+        self.MigrateAttachedHealthSwap()
         self.MigrateGodOfLiesShatterTotal()
         if "mode_skirmish" in self.metadata: # type: ignore
             self.rules.append("mode_skirmish")
@@ -211,6 +217,14 @@ class Scene:
             'fix_treachery' not in self.rules:
             self.rules.append("no_fix_treachery")
 
+        # Replays created before grouped timing windows recorded prompts in
+        # the legacy message-by-message order. Preserve that order so their
+        # recorded choices remain deterministic.
+        if not Ver(self.version).IsV18Timing() and \
+            'v18_timing' not in self.rules and \
+            'no_v18_timing' not in self.rules:
+            self.rules.append("no_v18_timing")
+
         if "encounter_cards_ignore_crisis" in self.rules:
             self.rules.remove("encounter_cards_ignore_crisis")
 
@@ -219,6 +233,66 @@ class Scene:
 
         del self.campaign.modular_sets
         self.rules = list(sorted(set(self.rules)))
+
+    def MigrateFullSearchDisplayRule(self) -> None:
+        if "show_deck_during_full_search" not in self.rules:
+            return
+        if "legacy_full_search_prompt_end_step" in self.metadata:
+            return
+
+        # The original option inserted confirmation choices into replay
+        # history. Preserve that prompt topology only for the legacy portion
+        # of an existing save; later searches use presentation-only previews.
+        self.SetMetadataInt(
+            "legacy_full_search_prompt_end_step",
+            len(self.inputs),
+        )
+
+    def UseLegacyFullSearchPrompt(self, current_step_id: int) -> bool:
+        if "show_deck_during_full_search" not in self.rules:
+            return False
+        return current_step_id < self.GetMetadataInt(
+            "legacy_full_search_prompt_end_step"
+        )
+
+    def MigrateSameNameSearch(self) -> None:
+        if "legacy_same_name_search_end_step" not in self.metadata:
+            # Old searches automatically selected different cards sharing a
+            # title. Reproduce those recorded results without inserting choices
+            # into history. New games start with an empty legacy segment.
+            self.SetMetadataInt("legacy_same_name_search_end_step", len(self.inputs))
+
+    def UseLegacySameNameSearch(self, current_step_id: int) -> bool:
+        end_step = self.GetMetadataInt("legacy_same_name_search_end_step")
+        # The controller records an action before resolving its searches, so
+        # the last recorded action must also finish under the legacy behavior.
+        return end_step > 0 and current_step_id <= end_step
+
+    def EndLegacySameNameSearch(self, current_step_id: int) -> None:
+        if self.UseLegacySameNameSearch(current_step_id):
+            self.SetMetadataInt("legacy_same_name_search_end_step", current_step_id)
+
+    def MigrateAttachedHealthFlip(self) -> None:
+        if ATTACHED_HEALTH_FLIP_RULE in self.rules:
+            return
+
+        # Attached +HP effects used to be applied again whenever an identity
+        # changed form. Rebuild legacy saves from their original choices with
+        # the corrected maximum-health state.
+        for operation in self.inputs:
+            operation.crc = ""
+        self.rules.append(ATTACHED_HEALTH_FLIP_RULE)
+
+    def MigrateAttachedHealthSwap(self) -> None:
+        if ATTACHED_HEALTH_SWAP_RULE in self.rules:
+            return
+
+        # A face swapped from another physical card used to make persistent
+        # attached +HP effects look newly applied. Rebuild legacy saves from
+        # their recorded choices without the duplicated maximum health.
+        for operation in self.inputs:
+            operation.crc = ""
+        self.rules.append(ATTACHED_HEALTH_SWAP_RULE)
 
     def MigrateGodOfLiesShatterTotal(self) -> None:
         if self.campaign.name != "Loki: God of Lies":

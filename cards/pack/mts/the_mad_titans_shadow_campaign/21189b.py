@@ -11,7 +11,7 @@ def GetAbilities() -> Sequence['Ability']:
     return [
         *AbilityFactory.GiveKeywordToAttached(
             Villain,
-            health=lambda effect: 4 * len(Worlds.GetPlayers(effect)),
+            health=lambda effect: 4 * Worlds.GetPlayerNumIcon(effect),
         ),
         AbilityFactory.WhenUnitBeDefeated(
             AbilityType.ForcedInterrupt,

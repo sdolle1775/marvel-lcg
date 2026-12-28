@@ -16,6 +16,10 @@ class CampaignDescriptor:
     encounters: List[str] = field(default_factory=lambda: [])
     encounter_sets: List[str] = field(default_factory=lambda: []) # "standard", "expert"
     modular_sets: List[str] = field(default_factory=lambda: []) # Only for json
+    modular_sets_random: List[str] = field(default_factory=list)
+    modular_sets_count: List[int] = field(default_factory=list)
+    scheme_options: List[List[str]] = field(default_factory=list)
+    default_schemes: List[str] = field(default_factory=list)
     campaign_log: Dict[str, str] = field(default_factory=lambda: {})
 
     def UpdateVersion(self):
@@ -38,6 +42,8 @@ class CampaignDescriptor:
             "40": "next_evolution",
             "45": "age_of_apocalypse",
             "50": "agents_of_shield",
+            "60": "fear_no_evil",
+            "65": "shadowland",
         }
         for card_id in [*self.villain, *self.schemes, *self.encounters]:
             campaign_id = campaign_ids_by_prefix.get(card_id[:2])

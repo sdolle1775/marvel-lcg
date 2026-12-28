@@ -11,6 +11,7 @@ class WorldStat:
         self.once_per_round_player_effects: Dict['Player', List['Effect']] = {}
         self.once_per_phase_player_effects: Dict['Player', List['Effect']] = {}
         self.once_per_phase_effects: List['Effect'] = []
+        self.phase_attacks = []
         self.this_turn_made_attack: List[Tuple[CardFace, 'Effect', Sequence['CardFace']]] = []
         self.this_turn_made_thwart: List[Tuple[CardFace, 'Effect', Sequence['CardFace']]] = []
         # self.played_cards_this_turn: List[Tuple['Player', 'CardFace']] = []
@@ -30,6 +31,7 @@ class WorldStat:
         self.once_per_round_player_effects = {}
 
     def OnPhaseEnd(self):
+        self.phase_attacks.clear()
         self.once_per_phase_effects = []
         self.once_per_phase_player_effects = {}
 
@@ -51,6 +53,14 @@ class WorldStat:
         self.once_per_phase_effects.append(effect)
 
     def RecordAttack(self, end_message: 'Message.AfterUnitAttackEnd'):
+        # Snapshot traits and form here. A subsequent flip must not change
+        # who qualified as an attacker earlier in the phase.
+        from game.card.face.card_type import Hero
+        attacker = end_message.attacker
+        if attacker:
+            for target in end_message.attacked_targets:
+                self.phase_attacks.append((attacker.card, target.card, isinstance(attacker, Hero),
+                                           attacker.HasTrait("MARTIAL ARTIST")))
         self.this_turn_made_attack.append((end_message.attacker, end_message.by_effect, end_message.attacked_targets))
 
     def RecordThwart(self, end_message: 'Message.AfterUnitThwartEnd'):

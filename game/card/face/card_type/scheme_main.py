@@ -143,14 +143,22 @@ class MainScheme(Scheme2, HasStage, EncounterCard, FinalType):
     @override
     def RemoveThreatInternal(self, by_face: 'CardFace', value: Literal["All"]|INT_TYPE, by_effect: 'Effect', thw_message: 'Message.WhenSchemeBeingThwart|None' = None) -> int:
         from game.operate.worlds import Worlds
+        event_manager = self.card.world.event_manager
+        timing_occurrence = (
+            event_manager.BeginTimingOccurrence()
+            if not event_manager.timing_occurrences or
+            event_manager.broadcasting_messages
+            else None
+        )
         ignored_crisis = False
         ignored_patrol = False
 
-        crisis_faces = Worlds.GetCrisisFaces(self.card.GetGameArea())
+        crisis_faces = Worlds.GetCrisisFacesAffectingMainScheme(self)
         if crisis_faces:
             if not by_effect.IsIgnoreKeyword('Crisis', by_effect):
                 message = Message.IconsActivate_Text(self, crisis_faces, 'Crisis')
                 message.Send()
+                event_manager.EndTimingOccurrence(timing_occurrence)
                 return 0
             else:
                 ignored_crisis = True
@@ -171,27 +179,37 @@ class MainScheme(Scheme2, HasStage, EncounterCard, FinalType):
             ignore_message = Message.AfterIgnoreKeywordOnCard(by_face, patrol_faces, "Patrol")
             ignore_message.Send()
 
+        event_manager.EndTimingOccurrence(timing_occurrence)
         return ret_value
 
     @override
     def PlaceThreatInternal(self, value: INT_TYPE, by_effect: 'Effect', sch_message: 'Message.WhenUnitWouldScheme|None'=None) -> 'Message.AfterSchemePlaceThreat|None':
-        from game.effect.rule import Advance
-        from game.message import Message
+        event_manager = self.card.world.event_manager
+        timing_occurrence = (
+            event_manager.BeginTimingOccurrence()
+            if not event_manager.timing_occurrences or
+            event_manager.broadcasting_messages
+            else None
+        )
         place_message = super().PlaceThreatInternal(value, by_effect, sch_message)
         if place_message and self.target_threat != None:
-            if self.threat >= self.target_threat and not self.is_completed:
-                would_complete_message = Message.WhenMainSchemeStageWouldBeCompleted(self, sch_message)
-                would_complete_message.Send()
-                if not would_complete_message.is_be_instead:
-                    self.is_completed = True
-                    when_complete_message = Message.WhenMainSchemeStageCompleted(self, would_complete_message)
-                    when_complete_message.Send()
-                    effect = Advance(self)
-                    self.Advance(None, effect)
-                    after_message = Message.AfterMainSchemeCompleted(self, when_complete_message)
-                    after_message.Send()
-            return place_message
-        return None
+            self.CheckCompletion(sch_message)
+        event_manager.EndTimingOccurrence(timing_occurrence)
+        return place_message
+
+    def CheckCompletion(self, sch_message: 'Message.WhenUnitWouldScheme|None'=None) -> None:
+        from game.effect.rule import Advance
+
+        if self.target_threat == None or self.threat < self.target_threat or self.is_completed:
+            return
+        would_complete_message = Message.WhenMainSchemeStageWouldBeCompleted(self, sch_message)
+        would_complete_message.Send()
+        if not would_complete_message.is_be_instead:
+            self.is_completed = True
+            when_complete_message = Message.WhenMainSchemeStageCompleted(self, would_complete_message)
+            when_complete_message.Send()
+            self.Advance(None, Advance(self))
+            Message.AfterMainSchemeCompleted(self, when_complete_message).Send()
 
     @staticmethod
     def GetPatrolFaces(effect: 'Effect') -> Sequence['CardFace']:
@@ -203,6 +221,17 @@ class MainScheme(Scheme2, HasStage, EncounterCard, FinalType):
     @override
     def CanBeThwartBy(self, effect: 'Effect') -> bool:
         from game.operate.worlds import Worlds
+
+        # Protection Racket gives each player their own main scheme. Player
+        # effects may only thwart the scheme assigned to that player; scenario
+        # effects still need to be able to remove threat from any of them.
+        if self.paper.set_name == "Protection Racket" and effect.IsPlayerInitiator():
+            if self.card.GetOwner() != effect.GetInitiator():
+                return False
+
+        if Worlds.GetCrisisFacesAffectingMainScheme(self) and not effect.IsIgnoreKeyword('Crisis', effect):
+            return False
+
         main_scheme = Worlds.FindMainScheme(self)
         if main_scheme == self:
             if MainScheme.GetPatrolFaces(effect) != []:
@@ -213,4 +242,8 @@ class MainScheme(Scheme2, HasStage, EncounterCard, FinalType):
     def GainTargetThreatValue(self, value: int, effect: 'Effect'):
         if self.target_threat != None:
             self.target_threat += value
+            # A scheme can complete without placing threat, for example when
+            # Negative Zone Prison captures an ally and lowers its threshold.
+            if value < 0 and self.IsInPlay():
+                self.CheckCompletion()
 

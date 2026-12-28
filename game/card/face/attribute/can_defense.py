@@ -53,6 +53,9 @@ class CanDefense(CardFace):
         if would_defense_message.property.is_basic_power:
             use_basic_power_message = Message.WhenUnitUseBasicPower(self.card.CastTo(Unit2), "DEF", would_defense_message)
             use_basic_power_message.Send()
+            from game.card.face.attribute.has_villainous import HasVillainous
+            if isinstance(unit, HasVillainous):
+                unit.ResolvePowerBoosts(use_basic_power_message, by_effect)
         else:
             use_basic_power_message = None
 

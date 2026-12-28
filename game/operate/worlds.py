@@ -93,13 +93,14 @@ class Worlds:
     ################################################################################
     # Scheme
     @staticmethod
-    def FindMainScheme(face: 'CardFace|Effect') -> 'MainScheme|None':
+    def FindMainScheme(face: 'CardFace|Effect', *, against_player: 'Player|None'=None) -> 'MainScheme|None':
         from game.message import Message
         from game.card.face.card_type import MainScheme
         from game.effect.rule import Ties
 
-        if isinstance(face, Effect):
-            face = face.this
+        source_effect = face if isinstance(face, Effect) else None
+        if source_effect:
+            face = source_effect.this
 
         # face = effect.this
         game_area = face.card.game_area
@@ -117,10 +118,27 @@ class Worlds:
             if main_scheme:
                 ret_main_scheme = main_scheme
         if not ret_main_scheme:
+            if against_player is None and source_effect is not None:
+                # Encounter effects may be initiated by the scenario itself.
+                initiator = source_effect.initiator
+                if isinstance(initiator, Player):
+                    against_player = initiator
+            if against_player is not None:
+                for scheme in schemes:
+                    if scheme.card.GetOwner() == against_player:
+                        ret_main_scheme = scheme
+                        break
+        if not ret_main_scheme:
             player = face.GetOwner()
             if isinstance(player, Player):
-                schemes = Worlds.GetMainSchemes(game_area)
-                ret_main_scheme = player.AskChooseFace(schemes, Ties("Select Main Scheme", world=face.card.world))
+                owned_schemes = [
+                    scheme for scheme in schemes
+                    if scheme.card.GetOwner() == player
+                ]
+                if len(owned_schemes) == 1:
+                    ret_main_scheme = owned_schemes[0]
+                else:
+                    ret_main_scheme = player.AskChooseFace(schemes, Ties("Select Main Scheme", world=face.card.world))
         if not ret_main_scheme:
             for scheme in Worlds.GetMainSchemes(game_area):
                 ret_main_scheme = scheme
@@ -144,10 +162,19 @@ class Worlds:
         return faces
 
     @staticmethod
-    def GetSideSchemes(game_area_effect: 'GameArea|Effect') -> List['EncounterSideScheme|PlayerSideScheme']:
+    def IsMissionSideScheme(face: 'CardFace') -> bool:
+        return EncounterSideScheme.IsType(face) and face.HasTrait("MISSION")
+
+    @staticmethod
+    def GetSideSchemes(game_area_effect: 'GameArea|Effect', *, include_missions: bool=False) -> List['EncounterSideScheme|PlayerSideScheme']:
         world = game_area_effect.world
         game_area = Worlds.CastGameArea(game_area_effect)
-        return [x for x in world.area_schemes_side.Get() if x.card.GetGameArea() == game_area and (EncounterSideScheme.IsType(x) or PlayerSideScheme.IsType(x))]
+        return [
+            x for x in world.area_schemes_side.Get()
+            if x.card.GetGameArea() == game_area and
+            (EncounterSideScheme.IsType(x) or PlayerSideScheme.IsType(x)) and
+            (include_missions or not Worlds.IsMissionSideScheme(x))
+        ]
 
     @staticmethod
     def FilterSideScheme(by_effect: 'Effect',
@@ -206,8 +233,11 @@ class Worlds:
         return [x for x in villains if x.card.GetGameArea() == game_area]
 
     @staticmethod
-    def ChooseVillain(by_effect: 'Effect', finder: 'CardFinder|None'=None, *, prompt: str="Choose a villain") -> 'Villain|None':
-        if by_effect.world.GetScenario().name == "The Wrecking Crew":
+    def ChooseVillain(by_effect: 'Effect', finder: 'CardFinder|None'=None, *,
+                      prompt: str="Choose a villain", player: 'Player|None'=None) -> 'Villain|None':
+        # This scenario starts with an empty villain deck, so the runtime
+        # Scenario object's name stays "Scenario". Use the loaded scene name.
+        if by_effect.world.scene.campaign.name == "The Wrecking Crew":
             villain = Worlds.FindVillain(by_effect)
             if villain and (finder is None or finder.Check(villain)):
                 return villain
@@ -218,7 +248,8 @@ class Worlds:
             return None
         if len(villains) == 1:
             return villains[0]
-        return by_effect.GetInitiator().AskChooseFace(
+        chooser = player if player is not None else by_effect.GetInitiator()
+        return chooser.AskChooseFace(
             villains,
             by_effect,
             prompt=prompt,
@@ -315,6 +346,71 @@ class Worlds:
     def GetCrisisFaces(game_area_effect: 'GameArea|Effect') -> List['CanCrisis']:
         faces = Worlds.GetOnFieldCards(game_area_effect)
         return CardFinder(crisis=True).Checks2(faces, CanCrisis)
+
+    @staticmethod
+    def GetPlayAreaPlayer(face: 'CardFace') -> 'Player|None':
+        """Return the player whose play area contains ``face``, if any."""
+        area = face.card.area
+        if isinstance(area.play_area, Player):
+            return area.play_area
+
+        # Upgrades and attachments live in a deck bound to the card they are
+        # attached to. Follow that card so attachments on identities/minions
+        # remain local while attachments on villains/schemes remain global.
+        if area.bind_card is not None:
+            return Worlds.GetPlayAreaPlayer(area.bind_card.face)
+
+        if SchemeSide2.IsType(face):
+            return None
+        if Minion.IsType(face):
+            return face.CastTo(Minion).engaged_player
+
+        controller = face.GetControlBy()
+        return controller if isinstance(controller, Player) else None
+
+    @staticmethod
+    def GetCrisisFacesAffectingMainScheme(scheme: 'MainScheme') -> List['CanCrisis']:
+        """Find the crisis icons that prevent threat removal from ``scheme``."""
+        if scheme.paper.set_name != "Protection Racket":
+            return Worlds.GetCrisisFaces(scheme.card.GetGameArea())
+
+        # Protection Racket gives each player their own main scheme. Its rules
+        # make scenario-area crisis icons affect every one of those schemes,
+        # while a crisis icon in a player's play area affects only that
+        # player's scheme.
+        owner = scheme.card.GetOwner()
+        crisis_faces: List['CanCrisis'] = []
+        for game_area in scheme.card.world.game_areas:
+            for face in Worlds.GetCrisisFaces(game_area):
+                play_area_player = Worlds.GetPlayAreaPlayer(face)
+                if play_area_player is None or play_area_player == owner:
+                    if face not in crisis_faces:
+                        crisis_faces.append(face)
+        return crisis_faces
+
+    @staticmethod
+    def GetMainSchemesAffectedByCrisis(face: 'CanCrisis') -> List['MainScheme']:
+        """Find main schemes whose UI should show ``face`` as an effect."""
+        world = face.card.world
+        same_area_schemes = Worlds.GetMainSchemes(face.card.GetGameArea())
+        protection_racket_schemes = [
+            scheme for scheme in Worlds.GetAllMainSchemes(world)
+            if scheme.paper.set_name == "Protection Racket"
+        ]
+        if not protection_racket_schemes:
+            return same_area_schemes
+
+        play_area_player = Worlds.GetPlayAreaPlayer(face)
+        affected = [
+            scheme for scheme in same_area_schemes
+            if scheme.paper.set_name != "Protection Racket"
+        ]
+        affected.extend(
+            scheme for scheme in protection_racket_schemes
+            if play_area_player is None or scheme.card.GetOwner() == play_area_player
+        )
+        return list(dict.fromkeys(affected))
+
     @staticmethod
     def GetCrisisIcons(game_area_effect: 'GameArea|Effect') -> int:
         return len(Worlds.GetCrisisFaces(game_area_effect))
@@ -403,7 +499,7 @@ class Worlds:
 
     @staticmethod
     # No include status card
-    def GetOnFieldCards(game_area_effect: 'GameArea|Effect') -> List['CardFace']:
+    def GetOnFieldCards(game_area_effect: 'GameArea|Effect', *, include_missions: bool=False) -> List['CardFace']:
         # from game.card.face.card_type import Identity
         world = game_area_effect.world
         game_area = Worlds.CastGameArea(game_area_effect)
@@ -427,7 +523,13 @@ class Worlds:
                     found = get_faces(face)
                     faces.extend(found)
 
-        faces = [x for x in faces if x.IsFaceUp()]
+        faces = [
+            x for x in faces
+            if x.IsFaceUp() and (
+                include_missions or
+                not Worlds.IsMissionSideScheme(x)
+            )
+        ]
         return faces
 
     ################################################################################
@@ -438,9 +540,12 @@ class Worlds:
         return world.area_schemes_main.Get()
 
     @staticmethod
-    def GetAllSideSchemes(by_effect: 'Effect|World') -> List['SchemeSide2']:
+    def GetAllSideSchemes(by_effect: 'Effect|World', *, include_missions: bool=False) -> List['SchemeSide2']:
         world = Worlds.CastWorld(by_effect)
-        return world.area_schemes_side.Get()
+        return [
+            x for x in world.area_schemes_side.Get()
+            if include_missions or not Worlds.IsMissionSideScheme(x)
+        ]
 
     @staticmethod
     def GetOnAllFieldScheme(by_effect: 'Effect|World') -> List['MainScheme|SchemeSide2']:

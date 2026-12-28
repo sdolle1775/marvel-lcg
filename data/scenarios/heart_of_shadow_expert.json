@@ -1,0 +1,36 @@
+{
+    "version": "0.5.9",
+    "name": "Heart of Shadow",
+    "expert": true,
+    "villain": [
+        "65058",
+        "65059"
+    ],
+    "schemes": [
+        "65060a,65060b",
+        "65061a,65061b"
+    ],
+    "set_aside": [],
+    "encounters": [
+        "65062",
+        "65063",
+        "65064",
+        "65065",
+        "65066",
+        "65067",
+        "65068",
+        "65069",
+        "65070",
+        "65071",
+        "65070",
+        "65071"
+    ],
+    "encounter_sets": [
+        "standard",
+        "expert",
+        "black_flower"
+    ],
+    "modular_sets": [
+        "ninja_swarm"
+    ]
+}

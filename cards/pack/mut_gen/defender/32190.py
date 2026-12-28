@@ -7,6 +7,7 @@ def GetAbilities() -> Sequence['Ability']:
     def bodyguard(effect: 'Effect', message: 'Message.WhenPlayerPayingResources') -> None:
         effect.GetInitiator().DrawUp(1, effect)
         Faces.RemoveAllFromGame([effect.this], effect)
+        CampaignLog.RecordSpentUpgrade(effect)
 
     return [
         AbilityFactory.CanGenerateResources(

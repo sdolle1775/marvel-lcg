@@ -142,7 +142,7 @@ class AlterEgo(HasRecover, CanRecover, CanThwart, Identity, FinalType):
 ################################################################################
 #
 @final
-class Hero(HasThwart, CanThwart, HasAttack, CanAttack, HasDefense, CanDefense, HasAccelerationIcon, Identity, FinalType):
+class Hero(HasThwart, CanThwart, HasAttack, CanAttack, HasDefense, CanDefense, HasVillainous, HasAccelerationIcon, Identity, FinalType):
     @override
     def __init__(self, paper: 'Paper') -> None:
 

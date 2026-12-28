@@ -48,8 +48,9 @@ class AbilityFactoryCampaign:
             for player in Worlds.GetPlayers(effect):
                 player_id = player.player_id
                 value = CampaignLog.GetIntByPlayer("Remaining hit points", player_id, effect)
-                if value:
-                    player.GetIdentity().SetHealth(value, effect)
+                if value > 0:
+                    identity = player.GetIdentity()
+                    identity.SetHealth(min(value, identity.max_health), effect)
 
         return AbilityFactoryCampaign.WhenCampaignSetup(
             action,
@@ -141,9 +142,12 @@ class AbilityFactoryCampaign:
                     player.player_deck.Shuffle(effect)
 
             for player in Worlds.GetPlayers(effect):
-                def action(targets: Sequence['CardFace']):
+                def action(targets: Sequence['CardFace'], player=player):
                     card_id = Random.RandomChoice(rest_obligations[player])
                     CardFactory.GenerateCard(card_id, player.player_deck, effect.world)
+                    previous = CampaignLog.GetListByPlayer("Obligations", player.player_id, effect)
+                    CampaignLog.SetStr(f"Player {player.player_id + 1} Obligations",
+                                       ";".join([*previous, card_id]), effect.world)
                     this.HealthUnits(targets, "All", effect)
                     player.player_deck.Shuffle(effect)
 

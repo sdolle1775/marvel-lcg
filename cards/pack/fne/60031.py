@@ -29,5 +29,5 @@ def GetAbilities() -> Sequence['Ability']:
             dance_with_the_devil,
         ).SetLabel("attack")
         .SetCostFunc(CostFunc.Discard("This"))
-        .SetTarget("AttachedEnemy"),
+        .SetTarget("Attached"),
     ]

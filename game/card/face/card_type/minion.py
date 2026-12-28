@@ -43,15 +43,9 @@ class Minion(Enemy, CanQuickstrike, CanTeamwork, HasGuard, HasPatrol, HasVillain
 
     @override
     def OnWhenCardRevealed(self, revealed_message: 'Message.WhenCardRevealed') -> None:
-        from game.effect.rule import UniqueMinionRevealed
         player = revealed_message.GetToPlayer()
         if self.PutIntoPlay(player, revealed_message.by_effect):
             return super().OnWhenCardRevealed(revealed_message)
-        else:
-            # If a unique minion is revealed from the encounter deck and attempts to enter play while another unique character with the same title is already in play, the player who is revealing that minion discards it, then reveals a new card from the encounter deck.
-            if revealed_message.IsFromEncounterDeck():
-                player.DealEncounterCards(1, UniqueMinionRevealed(self))
-            return None
 
     @override
     def OnPutIntoPlay(self, message: 'Message.WhenCardPutIntoPlay') -> 'bool':
@@ -118,12 +112,20 @@ class Minion(Enemy, CanQuickstrike, CanTeamwork, HasGuard, HasPatrol, HasVillain
         engaged_message = Message.WhenMinionEngagePlayer(would_message)
         engaged_message.Send()
 
-        self.ResolveQuickstrike(player)
+        if not bool(self.card.world.rule.v18_timing):
+            self.ResolveQuickstrike(player)
 
         after_message = Message.AfterMinionEngagePlayer(self, player, engaged_message)
         after_message.Send()
 
         self.SetGuardPatrolEffectedBy(self.IsGuard(), self.IsPatrol())
+
+    @override
+    def OnWhenCardFaceActivated(self, message: 'Message.WhenCardFaceActivated') -> bool:
+        if not super().OnWhenCardFaceActivated(message):
+            return False
+        self.SetGuardPatrolEffectedBy(self.IsGuard(), self.IsPatrol())
+        return True
 
     def EngagePlayer(self, player: 'Player', by_effect: 'Effect') -> bool:
         from game.effect.rule import GameRule

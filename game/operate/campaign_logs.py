@@ -12,7 +12,9 @@ PLAYER_LIST_KEY: TypeAlias = Literal[
 
 PLAYER_STR_KEY: TypeAlias = Literal[
     "Tech Upgrade",
+    "tech upgrade removed from campaign",
     "Basic Upgrade",
+    "Basic Condition replaced with Improved side",
     "Role",
     "S.H.I.E.L.D. Tech: Reputation Track Reward",
     "Planning Ahead: Reputation Track Reward",
@@ -73,8 +75,6 @@ LOG_STR_KEY: TypeAlias = Literal[
     "Scenario 3 Player Side Scheme",
     "Scenario 4 Player Side Scheme",
     "Scenario 5 Player Side Scheme",
-    "Scenario 4 Hope Damage Placement",
-    "Scenario 5 Hope Damage Placement",
     "Age of Apocalypse Scenario",
     "Power Stone Control",
     "Reveal Kree Supremacy",
@@ -87,15 +87,6 @@ LOG_STR_KEY: TypeAlias = Literal[
     "The Infinity Stones 1B was completed",
     "Norn Stone in campaign pool",
     "Odin in campaign pool",
-    "Scenario 1 Mission Side Scheme",
-    "Scenario 2 Mission Side Scheme",
-    "Scenario 3 Mission Side Scheme",
-    "Scenario 4 Mission Side Scheme",
-    "Scenario 1 Overseer",
-    "Scenario 2 Overseer",
-    "Scenario 3 Overseer",
-    "Scenario 4 Overseer",
-    "Scenario 5 Overseer",
     "Chief Medical Officer Flipped",
     "Chief Surveillance Officer Flipped",
     "Chief Tactical Officer Flipped",
@@ -113,15 +104,16 @@ class CampaignLog:
     @staticmethod
     def GetIntInternal(key: str, by_effect: 'Effect') -> int:
         value = CampaignLog.GetStrInternal(key, by_effect)
-        if value:
-            return int(value)
-        return 0
+        try:
+            return int(value or 0)
+        except ValueError:
+            return 0
 
     @staticmethod
     def GetListInternal(key: str, by_effect: 'Effect') -> List[str]:
         value = CampaignLog.GetStrInternal(key, by_effect)
         if value:
-            return value.split(";")
+            return [part.strip() for part in value.split(";") if part.strip()]
         else:
             return []
 
@@ -171,3 +163,21 @@ class CampaignLog:
     @staticmethod
     def SetStr(key: str, value: str, world: 'World'):
         world.store.SetStr(key, value)
+        if key != "Age of Apocalypse Scenario":
+            world.campaign_updates[key] = value
+
+    @staticmethod
+    def RecordSpentUpgrade(effect: 'Effect') -> None:
+        from game.operate.worlds import Worlds
+
+        cid = effect.this.paper.card_id
+        if cid.startswith("32") and Worlds.IsCampaignSelected(effect, "mutant_genesis"):
+            key = "Role Upgrades removed from campaign"
+            removed = CampaignLog.GetList(key, effect)
+            if cid not in removed:
+                CampaignLog.SetStr(key, ";".join([*removed, cid]), effect.world)
+        elif cid.startswith("04") and Worlds.IsCampaignSelected(effect, "rise_of_red_skull"):
+            player_id = effect.GetInitiator().player_id
+            if CampaignLog.GetStrByPlayer("Tech Upgrade", player_id, effect) == cid:
+                CampaignLog.SetStr(f"Player {player_id + 1} tech upgrade removed from campaign",
+                                   "Yes", effect.world)

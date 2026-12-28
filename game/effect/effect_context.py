@@ -14,6 +14,7 @@ class EffectContext:
         self.effect = effect
         self.end_attack_messages: List['Message.AfterUnitAttackEnd'] = []
         self.end_thwart_messages: List['Message.AfterUnitThwartEnd'] = []
+        self.timing_occurrence: 'TimingOccurrence|None' = None
         self.initialized_targets: List[bool] = []
         self.paid_this_cost: 'Cost' = Cost("0")
         self.paid_this_resources: 'Resources' = Resources("0")
@@ -31,6 +32,7 @@ class EffectContext:
 
         self.this_effect_need_cost: 'Cost|None' = None
         self.paid_this_res_effects: List['Effect'] = []
+        self.excluded_payment_faces: List['CardFace'] = []
 
         # Spell effect
         self.initiator: User = self.effect.this.GetControlByOrOwner()
@@ -44,6 +46,7 @@ class EffectContext:
     def ResetBeforeOperation(self):
         self.end_attack_messages = []
         self.end_thwart_messages = []
+        self.timing_occurrence = None
         self.initialized_targets = [False, False, False]
 
     def GetTargetsInternal(self, index: int) -> List['CardFace']:
@@ -73,6 +76,7 @@ class EffectContext:
 
         self.this_effect_need_cost: 'Cost|None' = None
         self.paid_this_res_effects: List['Effect'] = []
+        self.excluded_payment_faces = []
 
         self.initiator: User = self.effect.this.GetControlByOrOwner()
 

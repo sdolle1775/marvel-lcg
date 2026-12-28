@@ -90,6 +90,7 @@ def PrepareEvidenceEnvelopes() -> 'Ability':
         ]
         shield_envelope = Worlds.ScenarioDeck(effect, "S.H.I.E.L.D.Envelope")
         shield_envelope.Create(effect, villain)
+        randomizer.shuffle(shield_ids)
         shield_envelope.PushCards([evidence[card_id] for card_id in shield_ids], effect)
 
         # Gained evidence is campaign information, not a card in play or in a
@@ -158,7 +159,7 @@ def PrepareExecutiveBoard(level: int) -> 'Ability':
 
 
 def ResolveEarnedEvidenceSetup() -> 'Ability':
-    def action(effect: 'Effect', message: 'Message.WhenCampaignSetup') -> None:
+    def action(effect: 'Effect', message: 'Message.AfterPlayersResolveMulligans') -> None:
         earned_ids = set(_campaign_list("Evidence Earned", effect))
         for card_id in EVIDENCE_IDS:
             if card_id not in earned_ids:
@@ -167,10 +168,12 @@ def ResolveEarnedEvidenceSetup() -> 'Ability':
             if evidence and Evidence.IsType(evidence):
                 evidence.Setup(False)
 
-    return AbilityFactoryCampaign.WhenCampaignSetup(
+    return Ability(
+        AbilityType.Campaign,
+        Message.AfterPlayersResolveMulligans,
+        [lambda effect, message: Worlds.IsCampaignSelected(effect, CAMPAIGN_ID)],
         action,
-        campaign_id=CAMPAIGN_ID,
-    )
+    ).SetName("Resolve earned evidence after mulligans")
 
 
 def ResolveCampaignVictory(level: int) -> 'Ability':
@@ -178,6 +181,7 @@ def ResolveCampaignVictory(level: int) -> 'Ability':
         members = Worlds.FindCardsOnField(effect, trait="BOARD MEMBER")
 
         if level <= 4:
+            RecordScenarioResult(level, effect)
             for name in BOARD_MEMBERS:
                 member = next((face for face in members if face.name == name), None)
                 if not member:
@@ -245,6 +249,32 @@ def ResolveCampaignVictory(level: int) -> 'Ability':
         ],
         action,
     ).NoOutOfPlayLimit()
+
+
+def RecordScenarioResult(level: int, effect: 'Effect') -> None:
+    if level == 1:
+        count = len(Worlds.GetOnFieldMinions(effect)) + len(Worlds.GetSideSchemes(effect))
+        CampaignLog.SetStr("Scenario 1 Minions and side schemes in play", str(count), effect.world)
+    elif level == 2:
+        captives = Worlds.FindCardsOnField(effect, card_type=Ally, card_ids=["50091"])
+        CampaignLog.SetStr("Scenario 2 Rescued Captives", str(len(captives)), effect.world)
+    elif level in (3, 4):
+        if level == 3:
+            key = "Scenario 3 Adaptoid environments"
+            ids = ADAPTOID_ENVIRONMENT_IDS
+        else:
+            key = "Scenario 4 Surviving Thunderbolts"
+            ids = list(SURVIVING_THUNDERBOLT_SETS)
+        in_play = {card.paper.card_id for card in Worlds.FindCardsOnField(effect, card_ids=ids)}
+        CampaignLog.SetStr(key, ";".join(sorted(in_play)), effect.world)
+
+    if Worlds.IsExpert(effect):
+        for player in effect.world.const_seat_order_players:
+            hp = 0
+            if not player.is_eliminated:
+                identity = player.GetIdentity()
+                hp = min(identity.health, identity.base_health)
+            CampaignLog.SetStr(f"Player {player.player_id + 1} Remaining hit points", str(hp), effect.world)
 
 
 def ApplyBatrocCampaignSetup() -> 'Ability':
@@ -339,9 +369,22 @@ def ApplyBaronZemoCampaignSetup() -> 'Ability':
 
 
 def ExpertCampaignEachPlayerMayHealAtSecretCost() -> 'Ability':
-    def action(effect: 'Effect', message: 'Message.WhenCampaignSetup') -> None:
+    def action(effect: 'Effect', message: 'Message.AfterPlayersResolveMulligans') -> None:
         for player in Worlds.GetPlayers(effect):
             identity = player.GetIdentity()
+            value = CampaignLog.GetStrInternal(f"Player {player.player_id + 1} Remaining hit points", effect).strip()
+            if not value.isdecimal():
+                continue
+            if int(value) == 0:
+                # A defeated player must pay the scenario's healing cost to rejoin.
+                player.ChooseAbilities(effect, AbilityFactory.ForChoiceAbility(
+                    "Place 1 secret counter to rejoin at full health",
+                    lambda targets: Faces.PlaceCountersOn(targets, 1, "secret", effect),
+                ).SetTarget(Environment, trait="BOARD MEMBER"))
+                continue
+            identity.SetHealth(min(int(value), identity.max_health), effect)
+            if identity.health >= identity.max_health:
+                continue
             recovery = identity.GetAlterEgoFace().recover
 
             def heal(targets: Sequence['CardFace'], player=player, recovery=recovery) -> None:
@@ -356,19 +399,35 @@ def ExpertCampaignEachPlayerMayHealAtSecretCost() -> 'Ability':
                 ).SetTarget(Environment, trait="BOARD MEMBER"),
             )
 
-    return AbilityFactoryCampaign.WhenCampaignSetupExpertOnly(
+    return Ability(
+        AbilityType.Campaign,
+        Message.AfterPlayersResolveMulligans,
+        [lambda effect, message: Worlds.IsCampaignSelected(effect, CAMPAIGN_ID)
+         and Worlds.IsExpert(effect)],
         action,
-        campaign_id=CAMPAIGN_ID,
-    )
+    ).SetName("Restore expert campaign health and offer recovery")
 
 
 def CampaignSetup(level: int) -> List['Ability']:
+    def reserve_campaign_sets(effect: 'Effect', message: 'Message.WhenGameBeginSetup') -> None:
+        # Zemo lists these sets for standalone play. The campaign restores
+        # its own board and envelopes and runs Setup only on earned evidence.
+        message.encounter_set_names[:] = [
+            name for name in message.encounter_set_names
+            if name not in ("shield_executive_board", "executive_board_evidence")
+        ]
+
     abilities: List['Ability'] = [
+        AbilityFactory.WhenGameBeginSetup(
+            reserve_campaign_sets,
+            conditions=[lambda effect, message: Worlds.IsCampaignSelected(effect, CAMPAIGN_ID)],
+        ),
         PrepareEvidenceEnvelopes(),
         PrepareExecutiveBoard(level),
-        ResolveEarnedEvidenceSetup(),
-        ResolveCampaignVictory(level),
     ]
+    if level < 5:
+        # The finale ends the campaign. There is no next evidence reward.
+        abilities.append(ResolveCampaignVictory(level))
 
     if level == 2:
         abilities.append(ApplyBatrocCampaignSetup())
@@ -379,9 +438,7 @@ def CampaignSetup(level: int) -> List['Ability']:
 
     if level >= 2:
         abilities.extend([
-            AbilityFactoryCampaign.CampaignSetPlayersHPToTheirRemainingHP(
-                campaign_id=CAMPAIGN_ID,
-            ),
+            ResolveEarnedEvidenceSetup(),
             ExpertCampaignEachPlayerMayHealAtSecretCost(),
         ])
 

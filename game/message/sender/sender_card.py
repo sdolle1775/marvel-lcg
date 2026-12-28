@@ -2,7 +2,11 @@ from . import *
 from typing import Final
 
 
-def _get_activation_target_player(being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme') -> 'Player':
+def _get_activation_target_player(being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme|Message.WhenUnitUseBasicPower') -> 'Player':
+    from game.card.face.base import Friend
+    actor = getattr(being_message.would_message, "trigger", None)
+    if isinstance(actor, Friend):
+        return actor.GetControlByPlayer()
     defender = getattr(being_message, "defender", None)
     if defender:
         return defender.GetControlByPlayer()
@@ -12,6 +16,17 @@ def _get_activation_target_player(being_message: 'Message.WhenUnitBeingAttack|Me
 
 
 class SenderCard:
+
+    class DiscardedCardFound_Text(TextMessage):
+        def __init__(self, face: 'CardFace') -> None:
+            super().__init__(world=face.card.world)
+            # The final discarded card may already be back in a shuffled deck.
+            # Keep its printed identity available without exposing its position.
+            text = TransText(
+                "Discarded card found: {face}",
+                face=face.GetDisplayName(no_hidden=True, no_object_id=True),
+            )
+            self.Present(text, "")
 
     class LookAt_Text(TextMessage):
         def __init__(self, player: 'Player', faces: Sequence['CardFace']) -> None:
@@ -258,10 +273,11 @@ class SenderCard:
     # We don't extend `CanBeInstead` because when game is over, all `CanBeInstead` will be instead
     # Some cards may trigger the assert
     class WhenCardWouldMoveToArea(TriggerFaceMessage):
-        def __init__(self, face: 'CardFace', from_area: 'Deck', into_area: 'Deck', by_effect: 'Effect', ui_group: bool) -> None:
+        def __init__(self, face: 'CardFace', from_area: 'Deck', into_area: 'Deck', by_effect: 'Effect', ui_group: bool, index: int=-1) -> None:
             # from game.message import Message
             self.from_area: Final = from_area
             self.into_area = into_area
+            self.index = index
             self.cannot = False
             self.by_effect = by_effect
 
@@ -276,19 +292,37 @@ class SenderCard:
                     text = TransText("{face} is moving to {into_area}", face=face, into_area=into_area)
                     self.Present(text, "", face)
 
-        def ChangeToArea(self, into_area: 'Deck|None', by_effect: 'Effect'):
+        def ChangeToArea(self, into_area: 'Deck|None', by_effect: 'Effect', *, index: int=-1):
             if into_area != None:
                 self.into_area = into_area
+                self.index = index
                 text = TransText("{this} changes the area to {into_area}", this=by_effect.this, into_area=into_area)
             else:
                 self.into_area = self.from_area
                 text = TransText("{this} cancels this move", this=by_effect.this)
             self.Present_Activate(text, by_effect)
 
+        def ChangeToBottomOfDeck(self, into_area: 'Deck', by_effect: 'Effect'):
+            self.ChangeToArea(into_area, by_effect, index=0)
+
         def SetCannot(self, by_effect: 'Effect'):
             self.cannot = True
             text = TransText("{this} prevents {face} from moving", this=by_effect.this, face=self.trigger)
             self.Present_Activate(text, by_effect)
+
+    class AfterCardControlChanged(TriggerFaceMessage):
+        def __init__(
+            self,
+            face: 'CardFace',
+            from_controller: 'Player|Scenario|None',
+            to_controller: 'Player|Scenario|None',
+            by_effect: 'Effect',
+        ) -> None:
+            self.from_controller: Final = from_controller
+            self.to_controller: Final = to_controller
+            self.by_effect: Final = by_effect
+            super().__init__(trigger=face)
+            self.AddRelatedFace(from_controller, to_controller, by_effect)
 
     class AfterCardEnterHand(TriggerFaceMessage, TriggerPlayerMessage):
         def __init__(self, face: 'CardFace', from_area: 'Deck', into_area: 'Deck', by_effect: 'Effect') -> None:
@@ -297,12 +331,13 @@ class SenderCard:
             super().__init__(trigger=face, player=into_area.GetOwnerPlayer())
 
     class WhenCardWouldLeavePlay(TriggerFaceMessage, CanBeInstead, HasEndEventMessage):
-        def __init__(self, face: 'CardFace', from_area: 'Deck', into_area: 'Deck', by_effect: 'Effect', by_swapping: bool) -> None:
+        def __init__(self, face: 'CardFace', from_area: 'Deck', into_area: 'Deck', by_effect: 'Effect', by_swapping: bool, index: int=-1) -> None:
             from game.message import Message
             self.into_area: Final = into_area
             self.by_effect: Final = by_effect
             self.by_swapping: Final = by_swapping
             self.from_area: Final = from_area
+            self.index: Final = index
             super().__init__(trigger=face, end_event=Message.WhenCardLeavePlay)
 
     class WhenCardLeavePlay(TriggerFaceMessage, HasPreEventMessage, HasEndEventMessage):
@@ -316,6 +351,7 @@ class SenderCard:
             self.by_effect: Final = pre_message.by_effect
             self.by_swapping: Final = pre_message.by_swapping
             self.from_area: Final = pre_message.from_area
+            self.index: Final = pre_message.index
             super().__init__(trigger=face, pre_message=pre_message, end_event=Message.AfterCardLeavePlay)
             # self.TriggerOnEvent(OnEvent.LeavePlayWhen)
 
@@ -506,7 +542,16 @@ class SenderCard:
             if not message.can_be_cancel:
                 return False
             if cancel_level == 'WhenRevealed':
-                return not not self.trigger.effect.Find(type=AbilityType.WhenRevealed) and \
+                when_revealed_effects = self.trigger.effect.Find(
+                    type=AbilityType.WhenRevealed,
+                )
+                if not bool(self.world.rule.v18_timing):
+                    when_revealed_effects = [
+                        effect
+                        for effect in when_revealed_effects
+                        if not effect.ability.v18_timing_keyword
+                    ]
+                return not not when_revealed_effects and \
                     not self.cancel_all_effects and \
                     not self.cancel_when_revealed
             if cancel_level == 'All':
@@ -628,7 +673,7 @@ class SenderCard:
             self.Present_ByEffect(text, "", self.trigger, by_effect.this)
 
     class WhenBoostCardWouldTurnedFaceUp(TriggerFaceMessage, TriggerNonePlayerMessage, AttackerNoneMessage, CanBeInstead):
-        def __init__(self, face: 'CardFace', being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme') -> None:
+        def __init__(self, face: 'CardFace', being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme|Message.WhenUnitUseBasicPower') -> None:
             from game.message import Message
             player = _get_activation_target_player(being_message)
             self.being_message: Final = being_message
@@ -644,7 +689,7 @@ class SenderCard:
             self.Present(text, "set", *faces)
 
     class WhenBoostCardTurnedFaceUp(TriggerFaceMessage, TriggerNonePlayerMessage):
-        def __init__(self, face: 'CardFace', being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme') -> None:
+        def __init__(self, face: 'CardFace', being_message: 'Message.WhenUnitBeingAttack|Message.WhenSchemeBeingScheme|Message.WhenUnitUseBasicPower') -> None:
             from game.card.face.base import EncounterNonVillainCard
             from game.message import Message
             player = _get_activation_target_player(being_message)
@@ -691,7 +736,7 @@ class SenderCard:
             if isinstance(self.being_message, Message.WhenUnitBeingAttack):
                 self.would_atk_message: Final = self.being_message.would_atk_message
 
-            self.activating_enemy: Final = self.would_message.trigger.CastTo(Enemy)
+            self.activating_enemy: Final = self.would_message.trigger if isinstance(self.would_message.trigger, Enemy) else None
 
             # Any constant or boost abilities that refer to "you" refer to the defending player.
             super().__init__(player=player, trigger=face, end_event=Message.AfterCardBecomeBoost)
@@ -736,6 +781,8 @@ class SenderCard:
             from game.card.face.attribute.can_boost import CanBoost
             from game.card.face.base import Villain
             from game.card.face.card_face import CardFace
+            if not self.activating_enemy:
+                return
             trigger = self.being_message.by_face
             face = None
             if isinstance(card_type, CardFace):
@@ -749,7 +796,8 @@ class SenderCard:
 
         def AfterThisActivation(self, effect: 'Effect', action: Callable[[], Any]):
             from game.operate.run_at import RunAt
-            RunAt.AfterEnemyActivationEnd(effect, self.being_message, action)
+            if self.activating_enemy:
+                RunAt.AfterEnemyActivationEnd(effect, self.being_message, action)
 
         @override
         def GetToPlayer(self) -> 'Player':
@@ -998,10 +1046,22 @@ class SenderCard:
     # Environment
     ################################################################################
 
-    # This only happens when card enter play, include flip
-    # And it will also apply Environment at this event
+    class WhenCardFaceActivated(TriggerFaceMessage, HasEndEventMessage):
+        """Initialize the active face and refresh its effects without an entry."""
+        def __init__(self, face: 'CardFace', by_effect: 'Effect') -> None:
+            from game.message import Message
+            self.by_effect: Final = by_effect
+            super().__init__(trigger=face, end_event=Message.AfterCardFaceActivated)
+
+    class AfterCardFaceActivated(TriggerFaceMessage, HasPreEventMessage):
+        def __init__(self, face: 'CardFace', message: 'Message.WhenCardFaceActivated') -> None:
+            self.by_effect: Final = message.by_effect
+            super().__init__(trigger=face, pre_message=message)
+
+    # Actual entry into play. Changing the active face uses the internal
+    # face-activation messages above, so entry abilities cannot fire on flips.
     class WhenCardEnterPlay(TriggerFaceMessage, HasEndEventMessage):
-        def __init__(self, face: 'CardFace', by_effect: 'Effect', *, is_flip: bool) -> None:
+        def __init__(self, face: 'CardFace', by_effect: 'Effect') -> None:
             from game.card.face.attribute.has_cost import HasCost
             from game.element.resources import Resources
             from game.element.cost import Cost
@@ -1009,7 +1069,6 @@ class SenderCard:
             from game.message import Message
 
             self.by_effect: Final = by_effect
-            self.is_flip: Final = is_flip
 
             paid_cost = Resources("0")
             need_cost = Cost("0")
@@ -1042,9 +1101,6 @@ class SenderCard:
             self.Present(text, "", face)
 
     class AfterCardEnterPlay(TriggerFaceMessage, HasPreEventMessage):
-        """
-        Includes after flip
-        """
         def __init__(self, face: 'CardFace', from_area: 'Deck', into_area: 'Deck', by_effect: 'Effect', enter_play_message: 'Message.WhenCardEnterPlay') -> None:
             self.from_area: Final = from_area
             self.into_area: Final = into_area

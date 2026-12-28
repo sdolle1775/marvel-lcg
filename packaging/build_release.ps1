@@ -62,7 +62,7 @@ if ($NoArchive -and $CustomBootloader) {
 
 $variantSuffix = if ($CustomBootloader) { "-customboot" } elseif ($NoArchive) { "-noarchive" } else { "" }
 $packagingVariant = if ($CustomBootloader) {
-    "PyInstaller onedir with locally compiled bootloader"
+    "PyInstaller onedir with the verified v1.1.1 locally compiled bootloader"
 }
 elseif ($NoArchive) {
     "PyInstaller onedir with individual Python modules"
@@ -76,9 +76,13 @@ $requiredPaths = @(
     "main.py",
     "launch.json",
     "data\cards.json",
+    "data\artwork-manifest.json",
+    "packaging\artwork\reviewed-mapping.json",
+    "packaging\verify_artwork_release.py",
     "public\marvel.html",
     "assets\sounds",
     "assets\textures",
+    "assets\textures\sparkles.gif",
     "deck\starter",
     "PATCH_NOTES.md",
     "ATTRIBUTION.md",
@@ -117,13 +121,33 @@ if (-not (Test-Path -LiteralPath $python)) {
 if (-not (Test-Path -LiteralPath $pyinstaller)) {
     throw "PyInstaller was not found at $pyinstaller. Install requirements-release.txt into .venv-release."
 }
-$pythonVersion = (& $python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')").Trim()
-if ($LASTEXITCODE -ne 0 -or $pythonVersion -ne "3.12") {
-    throw "Release builds require Python 3.12; $python reports '$pythonVersion'."
+$pythonVersion = (& $python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}')").Trim()
+if ($LASTEXITCODE -ne 0 -or $pythonVersion -ne "3.12.13") {
+    throw "Release builds require Python 3.12.13; $python reports '$pythonVersion'."
+}
+
+if ($CustomBootloader) {
+    $bootloader = (& $python -c "from pathlib import Path; import PyInstaller; print(Path(PyInstaller.__file__).parent / 'bootloader' / 'Windows-64bit-intel' / 'run.exe')").Trim()
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $bootloader)) {
+        throw "Could not locate the PyInstaller Windows x64 bootloader in $pythonEnvironmentRoot."
+    }
+
+    $expectedBootloaderSha256 = "1ab6b9e06ed50d4fb489b017af71520a3d22566ee4372bcd2b12902264a4f32d"
+    $actualBootloaderSha256 = (Get-FileHash -LiteralPath $bootloader -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actualBootloaderSha256 -ne $expectedBootloaderSha256) {
+        throw "The custom-bootloader build requires the verified v1.1.1 bootloader. Expected SHA-256 $expectedBootloaderSha256, got $actualBootloaderSha256 at $bootloader."
+    }
 }
 $typescript = Get-Command "tsc.cmd" -ErrorAction SilentlyContinue
 if (-not $typescript) {
     throw "TypeScript compiler tsc.cmd was not found. Install TypeScript with npm install -g typescript."
+}
+
+# Artwork must be complete and its immutable assets reachable before an app
+# archive referring to them can be distributed. This never publishes a release.
+& $python (Join-Path $projectRoot "packaging\verify_artwork_release.py") --verify-hosted
+if ($LASTEXITCODE -ne 0) {
+    throw "Artwork release preflight failed. Review and publish verified artwork packs before building the application."
 }
 
 if ($PreflightOnly) {
@@ -240,9 +264,11 @@ Application version: $applicationVersion
 Source commit: $commit
 Packaging variant: $packagingVariant
 
-Included assets: sounds and interface textures
-Excluded assets: downloaded card cache and optional offline card-image pack
-Card artwork is retrieved using the image servers configured in launch.json.
+Included assets: sounds, interface textures, and the verified artwork manifest
+Excluded assets: downloaded card artwork and optional local artwork overrides
+The complete reviewed artwork collection downloads automatically before first play.
+Verified artwork stays in the persistent user library and is reused across installations.
+Explicit local artwork and custom image providers configured in launch.json remain supported.
 "@
 Set-Content -LiteralPath (Join-Path $stageRoot "RELEASE-MANIFEST.txt") -Value $manifest -Encoding UTF8
 

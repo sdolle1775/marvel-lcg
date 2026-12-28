@@ -41,7 +41,7 @@ class TestNewGameScreen(unittest.TestCase):
         html = self.scene_html
 
         self.assertIn(
-            "const scenario_buttons = await Promise.all(scenario_names.map(text => createButtons(text)))",
+            "const scenario_buttons = await Promise.all(scenario_choices.map(([text, choiceType]) => createButtons(text, choiceType)))",
             html,
         )
         self.assertIn(

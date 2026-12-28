@@ -1,5 +1,5 @@
 import { Lib } from './lib.js'
-import { ButtonSetting, Setting } from './settings.js'
+import { ButtonSetting, ClientPreferences, Setting } from './settings.js'
 import { Game } from './game.js'
 import { UI } from './ui.js'
 import { SelectStep } from './select.js'
@@ -25,6 +25,14 @@ export class Effect {
     private static available_card_bind_object_ids: number[] = [] // Which CardFace.cards did the effects bind with?
 
     static response_json_ask: AskOptionPayload
+
+    static getFullSearchDisplayTargets(): number[] {
+        const playerId = Effect.select_effect_obj.bind_player_id ?? Setting.player_id
+        if( !ClientPreferences.showDeckDuringFullSearch(playerId) ) {
+            return []
+        }
+        return Effect.select_effect_obj.full_search_display_targets
+    }
     static select_effect_obj = new EffectDescriptor({})
 
     static is_in_event: 'response' | 'interrupt' | 'in_turn' | 'asking' | '' = ''
@@ -37,6 +45,16 @@ export class Effect {
         const response = Effect.response_json_ask
         const last_option = response?.options?.[response.options.length - 1]
         return response?.show_cancel == true || last_option?.name == "Cancel"
+    }
+
+    static isForcedTimingChoice() {
+        return !Effect.show_cancel &&
+            ['ForcedResponse', 'ForcedInterrupt'].includes(Effect.response_json_ask?.ability_type)
+    }
+
+    static isTimingChoice() {
+        return ['Response', 'ForcedResponse', 'Interrupt', 'ForcedInterrupt']
+            .includes(Effect.response_json_ask?.ability_type)
     }
 
     static reset() {
@@ -59,16 +77,22 @@ export class Effect {
 
     static updateHighLight() {
         let new_added_highlight_target: number[] = []
+        let changed_search_target: number[] = []
+        const search_display_targets = new Set([
+            ...Effect.select_effect_obj.all_legal_targets,
+            ...Effect.getFullSearchDisplayTargets(),
+        ])
         for( const card_div of document.querySelectorAll<HTMLElement>('.card') ) {
             const object_id = Number(card_div.dataset.id!)
             const pay_effect_id = Number(card_div.dataset.pay_effect_id!)
+            const was_being_searched = card_div.classList.contains(ClassName.being_searching)
             card_div.classList.remove(ClassName.select_card)
             card_div.classList.remove(ClassName.select_pay_card)
 
             let should_peek = SelectStep.isCost() && Effect.select_effect_obj.getResources().includes(pay_effect_id)
 
             if( Effect.select_effect_obj.is_search || should_peek ) {
-                if( Effect.select_effect_obj.all_legal_targets.includes(object_id) || should_peek) {
+                if( search_display_targets.has(object_id) || should_peek) {
                     card_div.classList.add(ClassName.being_searching)
                 } else {
                     card_div.classList.remove(ClassName.being_searching)
@@ -172,12 +196,18 @@ export class Effect {
                     card_div.classList.remove('show-cost')
                 }
             }
+
+            if( was_being_searched != card_div.classList.contains(ClassName.being_searching) ) {
+                changed_search_target.push(object_id)
+            }
         }
 
-        if( Effect.select_effect_obj.is_search ) {
-            if( new_added_highlight_target.length > 0 && !SelectStep.isCost() ) {
-                Cards.render.printDeckWhenHighlightTarget(new_added_highlight_target)
-            }
+        const changed_deck_targets = [...new Set([
+            ...new_added_highlight_target,
+            ...changed_search_target,
+        ])]
+        if( changed_deck_targets.length > 0 && !SelectStep.isCost() ) {
+            Cards.render.printDeckWhenHighlightTarget(changed_deck_targets)
         }
     }
 
@@ -701,7 +731,29 @@ export class Effect {
         console.log(options)
 
         function UpdateCards(option: EffectDescriptor, can_auto_activate = false) {
-            Effect.select_effect_obj = new EffectDescriptor(option)
+            const selected = new EffectDescriptor(option)
+            if( selected.failure_reason ) {
+                return
+            }
+            Effect.select_effect_obj = selected
+
+            // Opening a response (including a forced one) only selects it.
+            // Never enter the automatic submission/payment paths below, even
+            // for older descriptors or cards with Auto Activate enabled.
+            if( Effect.isTimingChoice() ) {
+                const selected = Effect.select_effect_obj
+                selected.automatic_submit = false
+                const [minimum, maximum] = selected.target_num_range
+                const targets = selected.all_legal_targets
+                selected.selected_targets = minimum > 0 && minimum == maximum &&
+                    targets.length == minimum &&
+                    targets.every(target => selected.automatic_targets.includes(target)) &&
+                    !selected.is_search && selected.full_search_display_targets.length == 0
+                    ? [...targets] : []
+                SelectStep.setTargets(maximum > 0)
+                Effect.updateHighLight()
+                return
+            }
 
             console.log('current effect:', Effect.select_effect_obj)
             let can_select_all_as_target = false
@@ -714,6 +766,15 @@ export class Effect {
             {
                 UI.prompt.setTempPromptText(`<span class='effect-text'>${Effect.select_effect_obj.name_with_space}</span>`)
                 if( targets.length > 0 && Effect.select_effect_obj.target_num_range[1] > 0 ) {
+                    if( Effect.select_effect_obj.automatic_targets.length > 0 ) {
+                        SelectStep.setTargets(true)
+                        if( Effect.select_effect_obj.automatic_submit &&
+                            !ButtonSetting.is_replay ) {
+                            Button.doPost(true)
+                        }
+                        Effect.updateHighLight()
+                        return
+                    }
                     if( targets.length >= Effect.select_effect_obj.target_num_range[0] &&
                         // Effect.select_effect_obj.target_num_range[0] > 0 && // Fix for "03006", also fix 'End Phase' 'Resolve Mulligans'
                         targets.length <= Effect.select_effect_obj.target_num_range[1] ) {
@@ -727,7 +788,10 @@ export class Effect {
                         can_select_all_as_target = false
                     }
 
-                    if( (can_select_all_as_target || ButtonSetting.auto_target_forced) && 
+                    if( Effect.getFullSearchDisplayTargets().length == 0 &&
+                        (can_select_all_as_target || ButtonSetting.auto_target_forced) &&
+                        (Effect.select_effect_obj.automatic_submit ||
+                            Effect.select_effect_obj.target_num_range[0] > 0) &&
                         !ButtonSetting.is_replay &&
                         ButtonSetting.auto_target )
                     {
@@ -793,7 +857,9 @@ export class Effect {
         if( (
                 options.length == 1 || ( options.length == 2 && options[1].name == 'Cancel' )
             ) &&
-            ( ["", "Play", "Play 1", "Play 2", "Defense", "Recover", "Change Form",
+            (Effect.isTimingChoice() || options[0].name_with_space != "Ask") &&
+            ( (Effect.isTimingChoice() && options[0].failure_reason == '') ||
+            ["", "Play", "Play 1", "Play 2", "Defense", "Recover", "Change Form",
                 "Interrupt", "Hero Interrupt", "Alter-Ego Interrupt", "First Player Interrupt",
                 "Response", "Hero Response", "Alter-Ego Response", "Forced Response",
                 "Action", "Action 1", "Forced Action", "Hero Action", "Hero Action 1", "Alter-Ego Action", "First Player Action", 
@@ -863,11 +929,11 @@ export class Effect {
         Effect.options_button_div.replaceChildren()
 
         Effect.is_in_event = ''
-        if( Effect.response_json_ask.ability_type == "Response" ) {
+        if( ['Response', 'ForcedResponse'].includes(Effect.response_json_ask.ability_type) ) {
             Effect.is_in_event = 'response'
         }
         else
-        if( Effect.response_json_ask.ability_type == "Interrupt" ) {
+        if( ['Interrupt', 'ForcedInterrupt'].includes(Effect.response_json_ask.ability_type) ) {
             Effect.is_in_event = 'interrupt'
         }
         else
@@ -896,6 +962,39 @@ export class Effect {
 
     static update() {
         if( !Effect.response_json_ask || Effect.response_json_ask.options.length < 1 ) {
+            return
+        }
+
+        if( Effect.isTimingChoice() ) {
+            // Count eligible abilities, not bound cards: one card may offer
+            // several abilities or the same ability for different triggers.
+            // Rendering again must preserve any targets/payments chosen so far.
+            if( SelectStep.isCard() && !ButtonSetting.is_replay ) {
+                const options = Effect.response_json_ask.options.filter(option =>
+                    option.name != 'Cancel' && option.failure_reason == '')
+                // Nested choice prompts already display their option buttons
+                // without a card click, including when Auto Target is off.
+                if( Effect.is_ex_effect && Effect.available_card_bind_object_ids.length == 1 ) {
+                    const object_id = Effect.available_card_bind_object_ids[0]
+                    const div = Cards.getDiv(object_id)
+                    if( div ) {
+                        Effect.clicking_card_div = div
+                        Effect.clicked_card_div = div
+                        Effect.updateButtons(Effect.getSelectAbleObject(object_id))
+                    }
+                }
+                else if( ButtonSetting.auto_target && options.length == 1 ) {
+                    const option = options[0]
+                    const card = Cards.getCard(option.bind_id)
+                    const div = Cards.getDiv(option.bind_id)
+                    if( card && div && !Setting.auto_effect_black_list.includes(card.card_id) ) {
+                        Effect.clicking_card_div = div
+                        Effect.clicked_card_div = div
+                        Effect.updateButtons(options)
+                    }
+                }
+            }
+            Effect.updateHighLight()
             return
         }
 

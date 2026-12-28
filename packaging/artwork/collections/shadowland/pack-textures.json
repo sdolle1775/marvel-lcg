@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-26",
+  "textures": [
+    {
+      "path": "assets/textures/sets/65. Shadowland.webp",
+      "source_page": "https://www.fantasyflightgames.com/product/shadowland/",
+      "source_url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/image-converter/2026/09/mc65-image0500.webp",
+      "sha256": "be75e3693c0d78e3d27b6d709d249014d5787d55de817d03222225db3dab4b3e",
+      "dimensions": [
+        500,
+        500
+      ],
+      "bytes": 40172,
+      "preparation": "Original transparent WebP from the publisher, saved without modification."
+    }
+  ]
+}

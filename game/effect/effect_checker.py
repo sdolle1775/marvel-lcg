@@ -79,9 +79,11 @@ class EffectChecker:
                 effect.context.target_range = (0, 0)
             return True
 
-        if effect.world.rule.v16_confuse_stun:
+        if effect.world.rule.v18_timing or effect.world.rule.v16_confuse_stun:
             # A stunned character can attempt to attack or use an attack ability even if it has no valid target for an attack.
-            # Only for play cards, we cannot use `is_like_xxx` here
+            # This also applies to attack/thwart Specials: an undamaged
+            # Vibranium Suit can remove stun before the next upgrade resolves.
+            # We cannot use `is_like_xxx` here; basic powers handle their own targets.
             status_cancels_ability = (
                 ability.is_label_attack and effect.initiator.GetRoleCharacter().IsStunned()
             ) or (
@@ -179,7 +181,12 @@ class EffectChecker:
                     self.cost_for_different_target.AddPayment(target, cost_effect, res, check_effect)
                 pass
 
-            if "09039" in [x.paper.card_id for x in effect.context.all_legal_targets]:
+            # Upgrade costs can depend on the attached card (Iron Man) or
+            # its play area (Pawn Shop Showdown). Price each destination.
+            if effect.context.all_legal_targets and (
+                (ability.is_play and Upgrade.IsType(effect.this)) or
+                "09039" in [x.paper.card_id for x in effect.context.all_legal_targets]
+            ):
                 for target in effect.context.all_legal_targets:
                     process_target(target)
             else:
@@ -291,6 +298,11 @@ class EffectChecker:
         if self.ability.flags.is_when_reveal and \
             this.CanResolveWhenRevealed():
             return True
+        # A Ninja may become a facedown boost before its pending Surge.
+        # Finish only the keyword in the original reveal window.
+        if (self.ability.v18_timing_keyword and this.card.state.is_revealing
+                and this.card.area.flags.is_attach_boost_area):
+            return True
         if self.ability.flags.is_boost and \
             this.card.area.flags.is_boost_area and \
             this.IsFaceUp():
@@ -347,7 +359,9 @@ class EffectChecker:
 
         if self.ability.is_play:
             if asked_player:
-                if this.card.area == asked_player.hand_cards:
+                if this.card.can_state.is_like_in_hand is True:
+                    pass
+                elif this.card.area == asked_player.hand_cards:
                     pass
                 elif this.GetOwner() != asked_player:
                     self.failures.SetText(asked_player, f"{asked_player} doesn't have this card")

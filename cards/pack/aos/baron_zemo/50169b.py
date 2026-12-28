@@ -22,8 +22,9 @@ def GetAbilities() -> Sequence['Ability']:
         assert evidence
 
         mole = evidence.GetBindFace()
-        mole.FlipTo(effect, card_type=Attachment)
-        mole.card.face.CastTo(Attachment).AttachTo2(villain, effect)
+        if not Attachment.IsType(mole.card.face):
+            mole.card.face.FlipTo(effect, card_type=Attachment)
+            mole.card.face.CastTo(Attachment).AttachTo2(villain, effect)
 
         attachments = Worlds.FindCardsOnField(effect, trait="BOARD MEMBER", card_type=Attachment)
         size = Worlds.GetPlayerNumIcon(effect) * Faces.GetTotalCounters(attachments, 'secret')

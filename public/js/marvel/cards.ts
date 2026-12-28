@@ -11,6 +11,7 @@ import { ClassName } from './class_name.js'
 import { copyToClipboard } from '../lib/clipboard.js'
 import { AutoActivate } from './auto_activate.js'
 import { CardAnimation } from './card_animation.js'
+import { CardImages } from '../module/card_images.js'
 
 function delete_all_data(card_div: HTMLElement) {
     let last_child = card_div.querySelector('.info') as HTMLElement
@@ -119,9 +120,11 @@ class CardRender {
         // -- 2. Sort cards according to area and settings --
         const cardArea = CardRender.getCardArea(areaName);
         const sortedCards = CardRender.getSortedCards(areaCards, cardArea, areaName, isSelecting, isTempSort);
+        const displaysTargetOrder = isSelecting && cardArea === 'deck' && Effect.select_effect_obj.display_in_target_order;
+        const displaysFullSearch = isSelecting && cardArea === 'deck' && Effect.getFullSearchDisplayTargets().length > 0;
         parent.classList.toggle(
             'selection-order-top-first',
-            isSelecting && cardArea === 'deck' && Effect.select_effect_obj.display_in_target_order
+            displaysTargetOrder || displaysFullSearch
         );
     
         // -- 3. Filter visible/rendered cards based on hide rules --
@@ -210,6 +213,12 @@ class CardRender {
                 }
                 return [...areaCards];
             } else {
+                if (Effect.getFullSearchDisplayTargets().length > 0) {
+                    // Preserve the deck's live bottom-to-top array order. The
+                    // top card remains the rightmost card in the open deck.
+                    return [...areaCards];
+                }
+
                 if (Effect.select_effect_obj.display_in_target_order) {
                     // Ordered selectors provide targets in the order they will be
                     // drawn or placed. Display that sequence from right to left so
@@ -704,6 +713,11 @@ class CardRender {
         if( card_div.style.getPropertyValue('--bg-image-false') != `url("${card.down_card_id}")` ) {
             card_div.style.setProperty('--bg-image-false', `url("${card.down_card_id}")`)
         }
+        // Hover/flip controls use the card IDs on the outer element. Override
+        // only the displayed face so recovered blob URLs do not change them.
+        const card_face = card_div.querySelector('.face') as HTMLElement
+        CardImages.setBackground(card_face, '--bg-image-true', pic_id)
+        CardImages.setBackground(card_face, '--bg-image-false', card.down_card_id)
 
         let is_facedown = card_div.classList.contains(ClassName.facedown)
         let url_text = ""

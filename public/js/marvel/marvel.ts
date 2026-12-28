@@ -65,6 +65,7 @@ import { Mobile } from './mobile.js';
 import { AutoActivate } from './auto_activate.js';
 import { ErrorDialog } from './error_dialog.js';
 import { Message } from './message.js';
+import { FullSearchPresentation } from './full_search_presentation.js';
 Scene.init()
 FillScreen.init()
 Mobile.init()
@@ -72,6 +73,7 @@ Mobile.init()
 UI.init()
 ErrorDialog.init()
 Message.init()
+FullSearchPresentation.init()
 UI.update()
 Button.initializeButtons()
 Button.doShow()

@@ -10,8 +10,12 @@ def GetAbilities() -> Sequence['Ability']:
 
         player = Worlds.GetFirstPlayer(effect)
 
-        earned = set(CampaignLog.GetListInternal("Evidence Earned", effect)) \
-            if Worlds.IsCampaignSelected(effect, "agents_of_shield") else set()
+        # Both previously earned evidence and cards uncovered this game
+        # cross out combinations. Never expose the hidden envelope.
+        earned = {face.paper.card_id for face in effect.world.area_evidence.Get()}
+        if Worlds.IsCampaignSelected(effect, "agents_of_shield"):
+            earned.update(face.paper.card_id for face in effect.world.area_removed.GetAll()
+                          if Evidence.IsType(face))
         means = player.AskChoosePaper([
             card_id for card_id in ["50185", "50186", "50187"]
             if card_id not in earned
@@ -24,9 +28,7 @@ def GetAbilities() -> Sequence['Ability']:
             card_id for card_id in ["50191", "50192", "50193"]
             if card_id not in earned
         ])
-        units = Worlds.FindCardsOnField(effect, names=["Chief Medical Officer", "Chief Surveillance Officer", "Chief Tactical Officer"])
-        accused = player.AskChooseFace(units, effect)
-        assert accused
+        accused = ImplicatedOfficer(effect, [means, motive, opportunity])
 
         buff = this.GetBuff(Buff_50168a)
         buff.means = means

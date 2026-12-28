@@ -72,7 +72,9 @@ class ModelOnEvent(ModelBase):
 
         this.card.components.OnAfterFlip(by_effect)
         if this.IsInPlay():
-            this.ApplyAfterEnterPlay(this.card.area, this.card.area, GameRule(this), is_flip=True)
+            activation = Message.WhenCardFaceActivated(this, GameRule(this))
+            if this.OnWhenCardFaceActivated(activation):
+                this.OnAfterCardFaceActivated(Message.AfterCardFaceActivated(this, activation))
             # Hack, fix "01114" "01127"
             this.card.state.is_swapping_end = False
             if this.IsFaceUp() and \
@@ -225,7 +227,8 @@ class ModelOnEvent(ModelBase):
         this = self.GetThis()
         if CanIncite.IsType(this):
             # Hack
-            if this.card.world.rule.fix_treachery or not Treachery.IsType(this):
+            if not bool(this.card.world.rule.v18_timing) and \
+                (this.card.world.rule.fix_treachery or not Treachery.IsType(this)):
                 effect = this.ResolveIncite()
                 if effect:
                     revealed_message.reveal_message.AddResolved(effect)
@@ -248,8 +251,9 @@ class ModelOnEvent(ModelBase):
                 if_no_entered_play: Callable[[], Any]|None=None,
                 if_entered_play: Callable[[], Any]|None=None
                 ) -> 'Message.WhenPlayerRevealCard|Message.WhenCardRevealed|None':
-        from game.effect.rule import GameRule
+        from game.effect.rule import GameRule, UniqueEncounterCardRevealed
         from game.message import Message
+        from game.card.face.base.card_encounter import EncounterNonVillainCard
         from game.card.face.attribute.can_surge import CanSurge
         from game.card.face.card_type import MainScheme
         from game.operate.faces import Faces
@@ -257,6 +261,7 @@ class ModelOnEvent(ModelBase):
 
         this = self.GetThis()
         world = this.card.world
+        event_manager = world.event_manager
 
         if player == "FirstPlayer":
             player = world.GetFirstPlayer()
@@ -272,6 +277,13 @@ class ModelOnEvent(ModelBase):
         if would_message.is_be_instead:
             return None
 
+        # v1.8 holds every response created during the reveal process until
+        # the card has entered play/resolved, its When Revealed abilities and
+        # keywords have resolved, and a treachery has been discarded.
+        reveal_occurrence = event_manager.BeginTimingOccurrence(
+            delay_reveal_responses=True,
+        )
+
         if not this.IsInPlay():
             if not this.card.area.flags.is_boost_area: # Fix "32029"
                 this.Reset(False)
@@ -286,9 +298,11 @@ class ModelOnEvent(ModelBase):
         reveal_message = Message.WhenPlayerRevealCard(this, would_message)
         if not this.OnPlayerRevealCard(reveal_message):
             this.card.state.is_revealing = False
+            event_manager.EndTimingOccurrence(reveal_occurrence)
             return None
         if reveal_message.is_be_instead: # "52008"
             this.card.state.is_revealing = False
+            event_manager.EndTimingOccurrence(reveal_occurrence)
             return None
 
         entered = False
@@ -310,7 +324,22 @@ class ModelOnEvent(ModelBase):
             unregister_after_exec=False
         )
 
-        if not reveal_message.cancel_all_effects:
+        # Unique non-villain encounter cards cannot enter play alongside a
+        # matching unique card. Ignore their reveal effects (including
+        # keywords) and deal one facedown replacement, regardless of which
+        # out-of-play area they were revealed from (Rules Reference, Unique).
+        unique_conflict = (
+            not reveal_message.cancel_all_effects
+            and EncounterNonVillainCard.IsType(this)
+            and not this.IsInPlay()
+            and world.IsThisUniqueInPlay(this)
+        )
+        if unique_conflict:
+            unique_rule = UniqueEncounterCardRevealed(this)
+            Faces.DiscardAll([this], unique_rule)
+            player.DealEncounterCards(1, unique_rule)
+
+        if not reveal_message.cancel_all_effects and not unique_conflict:
             revealed_message = Message.WhenCardRevealed(this, reveal_message)
             this.OnWhenCardRevealed(revealed_message)
         else:
@@ -323,8 +352,8 @@ class ModelOnEvent(ModelBase):
 # revealed_message  |   None        | None
 # reveal_message    |   Yes         | Yes
 #
-        if not reveal_message.cancel_all_effects:
-            if CanSurge.IsType(this):
+        if not reveal_message.cancel_all_effects and not unique_conflict:
+            if CanSurge.IsType(this) and not bool(world.rule.v18_timing):
                 effect = this.ResolveSurge(player)
                 if effect:
                     reveal_message.AddResolved(effect)
@@ -343,6 +372,8 @@ class ModelOnEvent(ModelBase):
             if if_entered_play:
                 if_entered_play()
 
+        event_manager.EndTimingOccurrence(reveal_occurrence)
+
         if revealed_message:
             return revealed_message
         else:
@@ -350,6 +381,13 @@ class ModelOnEvent(ModelBase):
 
     ################################################################################
     #
+    def OnWhenCardFaceActivated(self, message: 'Message.WhenCardFaceActivated') -> bool:
+        message.Send()
+        return self.GetThis().IsInPlay()
+
+    def OnAfterCardFaceActivated(self, message: 'Message.AfterCardFaceActivated') -> None:
+        message.Send()
+
     def OnWhenCardEnterPlay(self, message: 'Message.WhenCardEnterPlay') -> bool:
         this = self.GetThis()
         message.Send()
@@ -363,13 +401,16 @@ class ModelOnEvent(ModelBase):
         message.Send()
 
     @final
-    def ApplyAfterEnterPlay(self, from_area: 'Deck', into_area: 'Deck', by_effect: 'Effect', is_flip: bool):
+    def ApplyAfterEnterPlay(self, from_area: 'Deck', into_area: 'Deck', by_effect: 'Effect'):
         from game.message import Message
         this = self.GetThis()
-        enter_play_message = Message.WhenCardEnterPlay(this, by_effect, is_flip=is_flip)
+        enter_play_message = Message.WhenCardEnterPlay(this, by_effect)
         if not this.OnWhenCardEnterPlay(enter_play_message):
             return
 
+        # A setup mode ability may have flipped the card during its entry.
+        # The final face is the one that actually finishes entering play.
+        this = this.card.face
         # "32088b"
         # assert this.card.area == into_area, f"{this.card.area=} {into_area=}"
         after_message = Message.AfterCardEnterPlay(this, from_area, into_area, by_effect, enter_play_message)

@@ -77,7 +77,14 @@ class CostFunc:
                             targets = self.selector.GetRandomTarget(targets, effect)
                             targets = targets[:num_range[0]]
                         elif isinstance(player, Player):
-                            targets = player.AskChooseFaces(targets, num_range, effect, prompt=f"Pay cost {self}")
+                            targets = player.AskChooseFaces(
+                                targets,
+                                num_range,
+                                effect,
+                                prompt=f"Pay cost {self}",
+                                select_rule=self.selector.selector_rule.raw_select_rule,
+                                target_must_include_traits=self.selector.selector_rule.target_must_include_traits,
+                            )
                 else:
                     targets = []
 
@@ -594,6 +601,8 @@ class CostFunc:
         def __init__(self, target: 'Literal["This"]',
                     ) -> None:
             def on_call(targets: Sequence['CardFace'], effect: 'Effect', player: 'Player|None') -> bool:
+                from game.operate.campaign_logs import CampaignLog
+                CampaignLog.RecordSpentUpgrade(effect)
                 return True
 
             selector = Select.From(
@@ -1077,6 +1086,8 @@ class CostFunc:
                 if not player:
                     return False
 
+                encounter_deck_reset = False
+
                 if isinstance(size, int):
                     max_size = size
                     min_size = size
@@ -1094,9 +1105,14 @@ class CostFunc:
                 if which_deck == "YourDeck":
                     discarded_cards = player.DiscardDeckTopCards(select_size, effect)
                 else:
+                    encounter_deck = Worlds.GetEncounterDeck(effect)
+                    reset_count = encounter_deck.shuffle_with_discard_count
                     discarded_cards = Worlds.DiscardEncounterCards(select_size, effect)
+                    # Emptying the encounter deck fulfills a specified discard,
+                    # even when fewer cards than requested were available.
+                    encounter_deck_reset = encounter_deck.shuffle_with_discard_count != reset_count
                 self.return_discarded_cards = discarded_cards
-                return len(self.return_discarded_cards) == select_size
+                return len(self.return_discarded_cards) == select_size or encounter_deck_reset
 
             super().__init__(Select.From("This"), on_call)
 

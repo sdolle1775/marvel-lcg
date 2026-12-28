@@ -14,6 +14,6 @@ def GetAbilities() -> Sequence['Ability']:
             "You",
             swagger,
             is_basic_defense=True,
-        ).SetCostFunc(CostFunc.RemoveFromGame("This"))
+        ).SetLabel("defense").SetCostFunc(CostFunc.RemoveFromGame("This"))
         .SetCostFunc(CostFunc.RemoveFromCampaignLog("This")),
     ]

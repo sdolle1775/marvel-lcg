@@ -11,14 +11,20 @@ def GetAbilities() -> Sequence['Ability']:
         initiator = effect.GetInitiator()
         faces = initiator.DiscardDeckTopCards(4, effect)
         value = FacesCounter.GetPrintedResourcesTypes(faces)
-        initiator.ChooseAbilities(
-            effect,
-            AbilityFactory.ForChoiceAbility(
-                "",
-                lambda targets:
-                    this.DealDamageTotal(targets, value, effect)
-            ).SetTarget(Enemy, range=(1, value), repeat_rules="Health")
-        )
+        if value:
+            eligible = CardFinder(card_type=Enemy, check_face_fn=lambda face:
+                                  not face.IsDefeated() and face.CanBeAttackBy(effect))
+            targets = []
+            initiator.ChooseAbilities(
+                effect,
+                AbilityFactory.ForChoiceAbility(
+                    "Assign damage", targets.extend
+                ).SetTarget(eligible, range=Select.ExactTargetCountUpToAvailable(value),
+                            repeat_rules="Health")
+            )
+            # Finish the selection before opening the event's attack window.
+            if targets:
+                this.DealDamageTotal(targets, value, effect)
         initiator.DrawUp(1, effect)
 
     return [

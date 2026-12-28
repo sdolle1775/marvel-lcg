@@ -13,7 +13,7 @@ def GetAbilities() -> Sequence['Ability']:
         AbilityFactory.WhenInYourPlayTurn(
             AbilityType.HeroAction,
             mentorship,
-        ).SetCost(Cost("3"))
+        ).SetLabel("thwart").SetCost(Cost("3"))
         .SetCostFunc(CostFunc.RemoveFromGame("This"))
         .SetCostFunc(CostFunc.RemoveFromCampaignLog("This"))
         .SetTarget(

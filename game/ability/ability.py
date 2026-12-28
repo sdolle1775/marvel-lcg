@@ -52,6 +52,15 @@ class Ability:
         self.paper: Paper|None = None # Why not save the card face? Because card is dynamic, paper is static
 
         self.cannot_be_cancel = False
+        # Internal marker for rules-reference keyword abilities that only
+        # participate in the v1.8 timing workflow.  Legacy reveal checks use
+        # this to distinguish printed When Revealed abilities from the v1.8
+        # Surge/Incite equivalents.
+        self.v18_timing_keyword = False
+
+        # Mandatory bookkeeping that can run at its normal timing priority
+        # without asking players to order it against other forced abilities.
+        self.resolve_automatically = False
 
         self.cost_fn: Callable[['Effect', List['CardFace']], Cost]|None = None
         self.play_cost: Cost|None = None
@@ -60,6 +69,9 @@ class Ability:
 
         self.selectors: List['Selector|None'] = [] # Only use the first one, the others are used to check if it has the legal target, remove "Zero" in range
         self.cost_funcs: List[CostFunc.Base] = []
+        # The ordinary exhaustion cost can be waived by a granted basic power
+        # without waiving any additional costs imposed by other cards.
+        self.basic_power_exhaust_cost: CostFunc.Base|None = None
         self.const_condition: List[Callable[['Effect', when], bool]] = conditions
         self.conditions: List[Callable[['Effect', when], bool]] = conditions
 
@@ -111,6 +123,11 @@ class Ability:
         ability_type_flags = ability_type.flags
         if ability_type_flags.is_hero_type:
             def player_is_hero(effect: 'Effect', message: 'Message2') -> bool:
+                # Quickstrike's printed "Forced Response (hero)" qualifier
+                # refers to the player the minion just engaged, not to the
+                # encounter card's controller/ability initiator.
+                if isinstance(message, Message.AfterMinionEngagePlayer):
+                    return message.engaged_player.IsHero()
                 return effect.GetInitiator().IsHero()
             conditions.append(player_is_hero)
         if ability_type_flags.is_first_player_type:
@@ -1101,6 +1118,9 @@ class Ability:
         self.any_player_can_trigger_this_when = effect.ability.any_player_can_trigger_this_when[:]
         self.labels = effect.ability.labels[:]
         self.func_names = set(effect.ability.func_names)
+        # Target checks run on the delayed response as well as its registrar.
+        # Preserve keyword exceptions such as non-thwart threat removal's patrol bypass.
+        self.ignore.keyword = dict(effect.ability.ignore.keyword)
         # self.conditions += effect.ability.conditions
         for condition in [Condition.LimitOncePerRound,
                         Condition.LimitOncePerRoundPerPlayer,

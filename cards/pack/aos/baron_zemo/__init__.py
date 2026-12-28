@@ -146,6 +146,11 @@ def PreparingTheEvidence(effect: 'Effect'):
     deck2.PushCards([x for x in evidences if x not in faces], effect)
 
 def CalcMole(by_effect: 'Effect') -> 'CardFace':
+    envelope = Worlds.ScenarioDeck(by_effect, "A.I.M.Envelope")
+    return ImplicatedOfficer(by_effect, [face.paper.card_id for face in envelope.deck.GetAll()])
+
+
+def ImplicatedOfficer(by_effect: 'Effect', evidence_ids: Sequence[str]) -> 'CardFace':
     ORANGE1 = "50185"
     BLUE1   = "50186"
     RED1    = "50187"
@@ -192,10 +197,7 @@ def CalcMole(by_effect: 'Effect') -> 'CardFace':
         [RED1,      YELLOW2,    BLUE3],
     ]
 
-    deck = Worlds.ScenarioDeck(by_effect, "A.I.M.Envelope")
-    faces = deck.deck.GetAll()
-    card_ids = [x.paper.card_id for x in faces]
-    card_ids.sort()
+    card_ids = sorted(evidence_ids)
 
     if card_ids in ChiefMedicalOfficer:
         face = Worlds.FindCardOnField(by_effect, name="Chief Medical Officer")

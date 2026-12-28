@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card artwork · Marvel Champions</title>
+    <style>
+        :root { color-scheme: dark; font-family: Arial, sans-serif; background: #20242b; color: #e9edf3; }
+        body { margin: 0; padding: 48px 20px; }
+        main { max-width: 760px; margin: auto; }
+        h1 { margin-bottom: 12px; font-size: 30px; }
+        p { line-height: 1.55; color: #bbc7d8; }
+        .panel { background: #2c333e; border: 1px solid #495464; border-radius: 12px; padding: 24px; margin: 24px 0; }
+        h2 { font-size: 20px; margin-top: 0; }
+        progress { width: 100%; height: 22px; accent-color: #41b5eb; }
+        dl { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 14px; font-size: 15px; }
+        dd { margin: 0; overflow-wrap: anywhere; }
+        dt { color: #bbc7d8; }
+        button, .button { font: inherit; padding: 10px 18px; border: 1px solid #77889f; border-radius: 6px; background: #344357; color: white; cursor: pointer; text-decoration: none; display: inline-block; }
+        button:disabled { opacity: .5; cursor: default; }
+        .primary { background: #0876a9; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        #errors { color: #ffd197; white-space: pre-wrap; overflow-wrap: anywhere; }
+        a { color: #80d5ff; }
+        small { color: #bbc7d8; }
+        details { margin: 16px 0; }
+        summary { cursor: pointer; font-weight: bold; line-height: 1.5; }
+        code { overflow-wrap: anywhere; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Prepare card artwork</h1>
+    <p>Artwork for every card supported by this build downloads automatically before your first game. It stays on the host computer for fast loading, offline play, and future updates.</p>
+    <p><strong>Supported up to: Luke Cage.</strong></p>
+    <section class="panel" aria-labelledby="state">
+        <h2 id="state" aria-live="polite">Checking artwork…</h2>
+        <progress id="progress" max="1" value="0" aria-label="Artwork preparation progress"></progress>
+        <p id="message">Connecting to the game host.</p>
+        <dl>
+            <dt>Cards ready</dt><dd id="cards">—</dd>
+            <dt>Packs ready</dt><dd id="packs">—</dd>
+            <dt>Download</dt><dd id="download">—</dd>
+            <dt>Stored artwork</dt><dd id="installed">—</dd>
+            <dt>Additional space needed</dt><dd id="required">—</dd>
+            <dt>Saved on host</dt><dd id="folder">—</dd>
+        </dl>
+        <p id="errors" role="alert" hidden></p>
+        <div class="actions">
+            <button id="pause" type="button" disabled>Pause</button>
+            <button id="resume" type="button" disabled>Resume</button>
+            <button id="retry" type="button" disabled>Retry failed downloads</button>
+            <button id="continue" class="primary" type="button" disabled>Continue</button>
+        </div>
+    </section>
+    <p><small>You can close the browser while the game host continues downloading. Closing the host pauses the download; it resumes when you reopen the game. Existing games stay open while new artwork is prepared.</small></p>
+    <section class="panel" aria-labelledby="maintenance">
+        <h2 id="maintenance">Keeping your artwork library</h2>
+        <p>The first download is about 1.7 GiB, separate from the application ZIP. Keep the library in the <strong>Saved on host</strong> folder shown above: new installations reuse it automatically. Only the host needs the full library, including for LAN and Cloudflare games.</p>
+        <details>
+            <summary>Updating the game and artwork</summary>
+            <p>Extract each application update into a new folder. Leave your artwork library in place; the new build checks it and downloads only missing or changed packs. Return here using <strong>Card artwork</strong> on the main menu to check progress.</p>
+            <p>Artwork and game progress are stored separately. Copy your saves, replays, custom decks and <code>campaign_settings.json</code> from the old installation when updating. Copy any personal artwork overrides you want to keep, too.</p>
+        </details>
+        <details>
+            <summary>Interrupted downloads or missing images</summary>
+            <p>Use <strong>Resume</strong> after pausing. If a download fails, check the error above, restore the internet connection or free the required space, then choose <strong>Retry failed downloads</strong>. Keep completed artwork; you do not need to clear the library.</p>
+            <p>Restarting the host checks the stored artwork and prepares any missing or damaged files again. If an image looks wrong, check for a personal override in <code>assets/pics</code> or your configured <code>image_folders</code>; those take priority over managed artwork.</p>
+        </details>
+        <details>
+            <summary>Moving or backing up the library</summary>
+            <p>Close all running copies of the host before copying the entire artwork folder. To use a different location, set <code>"artwork_folder": "D:/MarvelArtwork"</code> in <code>launch.json</code> in every installation that should share it. An empty value uses the default user location.</p>
+            <p>Keep the library's files and subfolders together. Do not rename or edit its managed image files. Use <code>assets/pics</code> for personal replacements; <code>cache_folder</code> is a separate legacy setting. Deleting the managed library means downloading it again.</p>
+        </details>
+    </section>
+    <a href="/credits">Credits</a> · <a href="/report">Diagnostics</a>
+</main>
+<script type="module">
+    import { startArtworkPage } from '/public/js/module/artwork.js';
+    startArtworkPage();
+</script>
+</body>
+</html>

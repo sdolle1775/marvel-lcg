@@ -26,6 +26,13 @@ class CanCrisis(HasAttribute):
         self.GainCrisis(self.printed_crisis, by_effect)
         return super().OnResetKeywords(by_effect)
 
+    @override
+    def OnWhenCardFaceActivated(self, message: 'Message.WhenCardFaceActivated') -> bool:
+        if super().OnWhenCardFaceActivated(message):
+            self.SetCrisisEffectedBy(self.IsCrisis())
+            return True
+        return False
+
     ################################################################################
     #
     @final
@@ -43,7 +50,7 @@ class CanCrisis(HasAttribute):
         from game.operate.worlds import Worlds
 
         if diff != 0 and (self.IsInPlay() or forced):
-            for scheme in Worlds.GetMainSchemes(self.card.game_area):
+            for scheme in Worlds.GetMainSchemesAffectedByCrisis(self):
                 scheme.card.ui.SetEffectedBy(diff, GameRule(self))
 
     @final

@@ -215,10 +215,11 @@ class World(WorldAction, WorldFind):
         self.controller_manager = controllers[0].manager
         self.cheat = CheatCommand(self)
 
-        from game.operate.campaign_logs import CampaignLog
-        for name in scene.campaign.campaign_log:
-            value = scene.campaign.campaign_log[name]
-            CampaignLog.SetStr(name, value, self)
+        # Keep the replay's initial log intact. Only the final, winning
+        # world's changes can carry into another scenario.
+        self.campaign_updates: Dict[str, str] = {}
+        for name, value in scene.campaign.campaign_log.items():
+            self.store.SetStr(name, value)
 
         self.insert: Insert
 
@@ -387,6 +388,12 @@ class World(WorldAction, WorldFind):
         for scheme in Worlds.GetAllMainSchemes(self):
             scheme.Setup(True)
 
+        # Black Flower supplies one setup upgrade per player, including
+        # when the modular set is used outside Shadowland.
+        if "black_flower" in message.encounter_set_names:
+            from cards.pack.shadowland import create_corruption
+            create_corruption(game_start_effect)
+
         # [x] 11. Put Setup Cards Into Play
         # A card with the setup keyword begins the game in play.
         decks = [x.player_deck for x in self.const_players] + \
@@ -446,6 +453,14 @@ class World(WorldAction, WorldFind):
             def process_player(player: 'Player'):
                 player.phase.ResolveMulligans(Message.WhenPlayerResolveMulligans(player))
             JobManager.Simultaneous(process_player, self.const_players)
+
+        # Campaign instructions that happen after player setup must wait
+        # until every configured mulligan pass is over. Send this even when
+        # mulligans are disabled so campaign setup reaches the same printed
+        # checkpoint.
+        if self.rule.mode_campaign.val and \
+            self.scene.campaign.campaign_id in ("fear_no_evil", "agents_of_shield"):
+            Message.AfterPlayersResolveMulligans(self).Send()
 
         # [x] 16. Resolve Character Setup Abilities
         Message.TextRender("\n--- Resolve Character Setup Abilities ---", self)
@@ -679,7 +694,8 @@ class World(WorldAction, WorldFind):
                 end_round_effect = GameRule(self.const_players[0].GetIdentity())
                 self.players = Types.Rotate(self.players, 1)
                 self.UpdatePlayersOrder(end_round_effect)
-                self.ProcessTemporary(end_round_effect)
+                if not bool(self.rule.v18_timing):
+                    self.ProcessTemporary(end_round_effect)
 
                 end_message = Message.AfterRoundEnd(round_message)
                 end_message.Send()
@@ -729,15 +745,18 @@ class World(WorldAction, WorldFind):
             if self.is_game_over:
                 return
 
-            phase_begin("Villain")
-            if self.is_game_over:
-                return
-            self.VillainPhase()
-            if self.is_game_over:
-                return
-            phase_end("Villain")
-            if self.is_game_over:
-                return
+            # A skipped phase never begins or ends. End-of-round effects still
+            # resolve, and effects awaiting the next villain phase keep waiting.
+            if not self.phase.ConsumeVillainPhaseSkip():
+                phase_begin("Villain")
+                if self.is_game_over:
+                    return
+                self.VillainPhase()
+                if self.is_game_over:
+                    return
+                phase_end("Villain")
+                if self.is_game_over:
+                    return
 
             end_round()
 

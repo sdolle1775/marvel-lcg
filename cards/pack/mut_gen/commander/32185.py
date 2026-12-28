@@ -12,6 +12,7 @@ def GetAbilities() -> Sequence['Ability']:
             Faces.ReadyAll([ally], effect)
             effect.this.HealthUnits([ally], 2, effect)
         Faces.RemoveAllFromGame([effect.this], effect)
+        CampaignLog.RecordSpentUpgrade(effect)
 
     return [
         AbilityFactory.CanGenerateResources(

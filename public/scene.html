@@ -57,14 +57,25 @@
         display: none;
     }
 
+    #split-scenario-selector[hidden] {
+        display: none;
+    }
+    #split-scenarios button[hidden],
+    #default-scheme-button[hidden],
+    #faction-modular-button[hidden] {
+        display: none;
+    }
+
     div:has(#modular-sets),
-    div:has(#encounter-sets) {
+    div:has(#encounter-sets),
+    div:has(#split-scenarios) {
         flex: 0 0 100%;
         width: 0px; /* hack */
         max-width: 100%;
         flex: 0 0 100%;
     }
     #set-content .details,
+    #split-scenarios,
     #modular-sets,
     #encounter-sets {
         flex: 0 0 100%;
@@ -122,7 +133,8 @@
     }
 
     #modular-sets div img,
-    #encounter-sets div img {
+    #encounter-sets div img,
+    #split-scenarios div img {
         padding: 0;
         margin: 0;
     }
@@ -140,12 +152,24 @@
 
     #modular-sets button,
     #encounter-sets button,
+    #split-scenarios button,
     #set-content button {
         position: relative;
         margin: 2px;
         padding: 0;
         display: inline-flex;
         border-radius: .25em;
+    }
+
+    #split-scenarios button:disabled,
+    #encounter-sets button:disabled {
+        cursor: not-allowed;
+        filter: grayscale(1) brightness(.38);
+        opacity: .72;
+    }
+
+    #split-scenario-selector.disabled-choice > legend {
+        color: #777;
     }
 
     .debug-only-option {
@@ -317,7 +341,7 @@
 </head>
 <body>
     <fieldset style="flex-direction: column;">
-        <legend>Scenario</legend>
+        <legend id="scenario-selector-title">Scenario</legend>
 
         <div id="set-images"></div>
 
@@ -347,6 +371,11 @@ class SetInfo{
             /** @type {string[]} */
             this.scenarios = obj['scenarios'];
             /** @type {string[]} */
+            this.underlings = obj['underlings'] || [];
+            this.leaders = obj['leaders'] || [];
+            /** @type {string[]} */
+            this.fixed_scenarios = obj['fixed_scenarios'] || [];
+            /** @type {string[]} */
             this.heroes = obj['heroes'];
             /** @type {string[]} */
             this.encounters = obj['encounters'];
@@ -356,6 +385,125 @@ class SetInfo{
 
 /** @type{Object.<string, SetInfo>} */
 let sets_json = {}
+
+let selected_underling = null
+let selected_main_scenario = null
+let selected_main_stages = {}
+
+function mergeInterchangeableScenario(resetSets = true) {
+    const staged = selected_underling?.kind === 'leader'
+    const parts = staged ? [selected_main_stages[1], selected_main_stages[2]] : [selected_main_scenario]
+    if( !selected_underling || parts.some(part => !part) ) {
+        if( staged && resetSets ) SetScenario(selected_underling)
+        scenario = ""
+        return
+    }
+
+    const combine = (first, second) => [...(first || []), ...(second || [])]
+    const combineUnique = (first, second) => [...new Set(combine(first, second))]
+    const main = parts.reduce((result, part) => ({
+        ...part,
+        schemes: combine(result.schemes, part.schemes),
+        set_aside: combine(result.set_aside, part.set_aside),
+        encounters: combine(result.encounters, part.encounters),
+        encounter_sets: combineUnique(result.encounter_sets, part.encounter_sets),
+        modular_sets: combineUnique(result.modular_sets, part.modular_sets),
+    }), {})
+    const merged = {
+        ...selected_underling,
+        ...main,
+        name: `${selected_underling.name} / ${parts.map(part => part.name).join(' / ')}`,
+        villain: [...selected_underling.villain],
+        expert: selected_underling.expert,
+        schemes: [...main.schemes],
+        set_aside: combine(selected_underling.set_aside, main.set_aside),
+        encounters: combine(selected_underling.encounters, main.encounters),
+        encounter_sets: combineUnique(selected_underling.encounter_sets, main.encounter_sets),
+        modular_sets: combineUnique(selected_underling.modular_sets, main.modular_sets),
+    }
+    delete merged.kind
+    delete merged.scheme_stage
+    SetScenario(merged, resetSets)
+}
+
+function selectInterchangeableVillain(data) {
+    if( selected_underling?.scenario_side !== data.scenario_side ) selected_main_stages = {}
+    selected_underling = data
+    updateDefaultSchemeButton()
+    document.querySelectorAll('#split-scenarios button').forEach(button => {
+        const choice = JSON.parse(button.dataset.scenario)
+        button.hidden = Boolean(choice.scenario_side && choice.scenario_side !== data.scenario_side)
+        if( choice.scheme_stage ) {
+            button.classList.toggle('click', selected_main_stages[choice.scheme_stage]?.name === choice.name)
+        }
+    })
+    if( data.kind === 'leader' && data.default_schemes?.length ) {
+        default_schemes(true)
+    } else {
+        mergeInterchangeableScenario()
+    }
+}
+
+function selectInterchangeableMainScenario(data) {
+    if( data.scheme_stage && data.scenario_side !== selected_underling?.scenario_side ) return
+    if( data.scheme_stage ) {
+        selected_main_stages[data.scheme_stage] = data
+    } else {
+        selected_main_scenario = data
+    }
+    document.querySelectorAll('#split-scenarios button').forEach(button => {
+        const choice = JSON.parse(button.dataset.scenario)
+        if( choice.scheme_stage === data.scheme_stage ) button.classList.toggle('click', choice.name === data.name)
+    })
+    mergeInterchangeableScenario(!data.scheme_stage)
+}
+
+function updateDefaultSchemeButton(show = selected_underling?.kind === 'leader') {
+    const button = document.querySelector('#default-scheme-button')
+    button.hidden = !show
+    button.disabled = !show || !selected_underling?.default_schemes?.length
+}
+
+function default_schemes(resetSets = false) {
+    if( selected_underling?.kind !== 'leader' || !selected_underling.default_schemes?.length ) return
+    const buttons = Array.from(document.querySelectorAll('#split-scenarios button'))
+    const choices = buttons.map(button => JSON.parse(button.dataset.scenario))
+    const defaults = selected_underling.default_schemes.map(scheme => choices.find(choice =>
+        choice.scenario_side === selected_underling.scenario_side && choice.schemes[0] === scheme))
+    if( defaults.some(choice => !choice) ) return
+    selected_main_stages = Object.fromEntries(defaults.map(choice => [choice.scheme_stage, choice]))
+    buttons.forEach((button, index) => button.classList.toggle('click', defaults.includes(choices[index])))
+    mergeInterchangeableScenario(resetSets)
+}
+
+function resetInterchangeableScenario() {
+    selected_underling = null
+    selected_main_scenario = null
+    selected_main_stages = {}
+    scenario = ""
+    updateDefaultSchemeButton()
+    updateFactionModularButton()
+}
+
+function setInterchangeableScenarioSelectionEnabled(enabled) {
+    const splitSelector = document.querySelector("#split-scenario-selector")
+    splitSelector.classList.toggle('disabled-choice', !enabled)
+    document.querySelectorAll("#split-scenarios button").forEach(button => {
+        button.disabled = !enabled
+    })
+}
+
+function setStandardEncounterSetSelectionEnabled(enabled) {
+    enabled = enabled || document.getElementById('remove_standard_set_restriction').checked
+    document.querySelectorAll('#encounter-sets button[data-family="standard"]').forEach(button => {
+        button.disabled = !enabled
+        if( !enabled ) {
+            button.classList.remove('click')
+            button.classList.remove('lock')
+            button.classList.remove('required-family')
+        }
+    })
+}
 
 var last_current_package = ""
 
@@ -419,7 +567,9 @@ async function createScenarios() {
 
     var select = document.querySelector("#set-images");
     for( let key in sets_json ) {
-        if( sets_json[key].scenarios.length == 0 ) {
+        const villains = [...sets_json[key].underlings, ...sets_json[key].leaders]
+        const hasInterchangeableParts = villains.length > 0
+        if( sets_json[key].scenarios.length == 0 && !hasInterchangeableParts ) {
             continue
         }
 
@@ -428,7 +578,10 @@ async function createScenarios() {
             const img = document.createElement("img");
             img.style.pointerEvents = "none"
             img.src = "/sets/" + key
-            summary.dataset.total = sets_json[key].scenarios.length * 2
+            const primaryChoices = hasInterchangeableParts
+                ? [...villains, ...sets_json[key].fixed_scenarios]
+                : sets_json[key].scenarios
+            summary.dataset.total = primaryChoices.length * 2
             // summary.innerHTML = key
             summary.appendChild(img)
             summary.classList.add("set")
@@ -438,8 +591,10 @@ async function createScenarios() {
             const match = key.match(/^([\w\d]+)\./);
             summary.setAttribute('data-title', match ? match[1] : key);
             details.classList.add("details")
+            details.classList.add("primary-details")
             details.style.display = "none"
             summary.dataset.package = key
+            summary.dataset.interchangeable = hasInterchangeableParts
             if( key == "Weekly Challenges" ) {
                 summary.dataset.total = sets_json[key].scenarios.length
                 for( let text of sets_json[key].scenarios ) {
@@ -456,9 +611,10 @@ async function createScenarios() {
 
         const [summary, details] = createDetailsButton()
 
-        async function createButtons(text) {
+        async function createButtons(text, choiceType="combined") {
             var option = document.createElement("button");
             option.value = text;
+            option.dataset.choiceType = choiceType
             if( !file_names.includes(text) ) {
                 option.disabled = true
                 option.textContent = getFileName(text);
@@ -467,17 +623,24 @@ async function createScenarios() {
             else {
                 let img = document.createElement("img");
                 let data = await getScenario(option.value)
-                let scheme = data["villain"][0]
+                let villain = data["villain"]?.[0]
+                let scheme = data["schemes"]?.[0]
                 let image_name = ""
                 if( 'challenges' in data ) {
                     image_name = `${data['challenges'][0]}`
                     img.classList.add('challenge')
-                } else if( scheme ) {
-                    image_name = get_name(scheme)
                 } else {
-                    image_name = get_name(data["schemes"][0])
+                    // Some villains (such as Typhoid Mary) begin set aside and
+                    // enter play through setup, so their preset has no villain
+                    // or scheme available to use as the selector image.
+                    const image_card = villain || scheme || data["set_aside"]?.[0]
+                    image_name = image_card ? get_name(image_card) : "no_image"
+                    if( data.selector_image ) image_name = data.selector_image
                 }
-                option.setAttribute('data-text', data['encounters'].length)
+                option.setAttribute('data-text', (data['encounters'] || []).length)
+                option.dataset.scenario = JSON.stringify(data)
+                option.title = data.name
+                if( data.scheme_stage ) option.dataset.stage = data.scheme_stage
 
                 img.src = image_name
                 option.appendChild(img)
@@ -486,22 +649,64 @@ async function createScenarios() {
             return option
         }
 
+        const primaryChoices = hasInterchangeableParts
+            ? [...villains, ...sets_json[key].fixed_scenarios]
+            : sets_json[key].scenarios
         // Every scenario of the set is requested at once. Waiting for one button
         // before starting the next made the picker appear one card at a time.
-        const scenario_names = []
-        for( let text of sets_json[key].scenarios ) {
-            scenario_names.push(text)
+        const scenario_choices = []
+        for( let text of primaryChoices ) {
+            const choiceType = hasInterchangeableParts && !sets_json[key].fixed_scenarios.includes(text)
+                ? "underling"
+                : "combined"
+            scenario_choices.push([text, choiceType])
             if( key != "Weekly Challenges" && key != 'Custom' ) {
-                scenario_names.push(`${text}_expert`)
+                scenario_choices.push([`${text}_expert`, choiceType])
             }
         }
-        const scenario_buttons = await Promise.all(scenario_names.map(text => createButtons(text)))
+        const scenario_buttons = await Promise.all(scenario_choices.map(([text, choiceType]) => createButtons(text, choiceType)))
         for( let button of scenario_buttons ) {
             details.appendChild(button)
         }
 
+        const scenarioDetails = document.createElement("div")
+        scenarioDetails.classList.add("details")
+        scenarioDetails.classList.add("scenario-details")
+        scenarioDetails.style.display = "none"
+        if( hasInterchangeableParts ) {
+            const stageRows = {}
+            if( sets_json[key].leaders.length ) {
+                for( const stage of [1, 2] ) {
+                    const group = document.createElement('fieldset')
+                    const legend = document.createElement('legend')
+                    legend.textContent = `Stage ${stage} (choose one)`
+                    group.appendChild(legend)
+                    stageRows[stage] = group
+                    scenarioDetails.appendChild(group)
+                }
+                scenarioDetails.style.flexDirection = 'column'
+            }
+            for( let text of sets_json[key].scenarios ) {
+                if( sets_json[key].fixed_scenarios.includes(text) ) {
+                    continue
+                }
+                const button = await createButtons(text, "main-scenario")
+                const group = stageRows[button.dataset.stage] || scenarioDetails
+                if( button.dataset.stage ) button.hidden = true
+                group.appendChild(button)
+            }
+            if( sets_json[key].scenarios.length == 0 ) {
+                const message = document.createElement("p")
+                message.textContent = "No scenarios from this set have been implemented yet."
+                scenarioDetails.appendChild(message)
+            }
+            summary.appendChild(scenarioDetails)
+        }
+
         summary.onclick = (e0) =>{
-            let details = e0.target.querySelector(".details")
+            const selectedSet = e0.currentTarget
+            const interchangeable = selectedSet.dataset.interchangeable == "true"
+            let details = selectedSet.querySelector(".primary-details")
             let details2 = details.cloneNode(true)
             details2.style.display = "flex"
             details2.querySelectorAll("button").forEach(e => {
@@ -509,15 +714,49 @@ async function createScenarios() {
                     e.parentNode.querySelectorAll("button").forEach(e2 => {
                         e2.classList.remove('click')
                     })
-                    loadScenario(e.value)
-                    generateInputs(e0.target.dataset.package)
+                    if( e.dataset.choiceType == "underling" ) {
+                        setInterchangeableScenarioSelectionEnabled(true)
+                        setStandardEncounterSetSelectionEnabled(true)
+                        selectInterchangeableVillain(JSON.parse(e.dataset.scenario))
+                    } else {
+                        resetInterchangeableScenario()
+                        setInterchangeableScenarioSelectionEnabled(false)
+                        loadScenario(e.value)
+                    }
+                    generateInputs(selectedSet.dataset.package)
                     e.classList.add('click')
                 }
             })
             document.querySelectorAll('#set-images>div').forEach(e => {
                 e.classList.remove('click')
             })
-            e0.target.classList.add('click')
+            selectedSet.classList.add('click')
+
+            const scenarioTitle = document.querySelector("#scenario-selector-title")
+            const splitSelector = document.querySelector("#split-scenario-selector")
+            const splitScenarios = document.querySelector("#split-scenarios")
+            resetInterchangeableScenario()
+            updateDefaultSchemeButton(sets_json[key].leaders.length > 0)
+            if( interchangeable ) {
+                scenarioTitle.textContent = "Villains"
+                splitSelector.hidden = false
+                const scenarioDetails = selectedSet.querySelector(".scenario-details").cloneNode(true)
+                scenarioDetails.style.display = "flex"
+                scenarioDetails.querySelectorAll("button").forEach(e => {
+                    e.onclick = () => {
+                        selectInterchangeableMainScenario(JSON.parse(e.dataset.scenario))
+                        generateInputs(selectedSet.dataset.package)
+                        e.classList.add('click')
+                    }
+                })
+                splitScenarios.replaceChildren(scenarioDetails)
+                setInterchangeableScenarioSelectionEnabled(true)
+            } else {
+                scenarioTitle.textContent = "Scenario"
+                splitSelector.hidden = true
+                splitScenarios.replaceChildren()
+                setInterchangeableScenarioSelectionEnabled(true)
+            }
 
             document.querySelector("#set-content").replaceChildren()
             document.querySelector("#set-content").appendChild(details2)
@@ -528,7 +767,7 @@ async function createScenarios() {
 
     document.querySelectorAll("#set-images>div.set").forEach(
         e => {
-            let length = Array.from(e.querySelectorAll('div button:not(:disabled)')).length
+            let length = Array.from(e.querySelectorAll('.primary-details button:not(:disabled)')).length
             let total = e.dataset.total
             let text = ` (${length}/${total})`
             if( length == total ) {
@@ -547,6 +786,19 @@ async function createScenarios() {
 
 </script>
 
+<fieldset id="split-scenario-selector" hidden style="flex-direction: column; position: relative;">
+    <legend>Scenarios</legend>
+    <div>
+        <button id="default-scheme-button" onclick="default_schemes()" title="Select the leader's preconstructed schemes" hidden disabled>Default</button>
+    </div>
+
+    <fieldset style="gap: 0; padding: 0; border: none">
+        <div>
+            <div id="split-scenarios"></div>
+        </div>
+    </fieldset>
+</fieldset>
+
 <fieldset style="flex-direction: column; position: relative;">
     <legend>Standard Sets</legend>
 
@@ -561,8 +813,10 @@ async function createScenarios() {
 <fieldset style="flex-direction: column; position: relative;">
     <legend>Modular Sets</legend>
     <div>
-        <button onclick="document.querySelector(`#modular-sets`).classList.toggle('hide-not-click')">Expand</button>
+        <button onclick="default_modular()">Default</button>
+        <button id="faction-modular-button" onclick="faction_modular()" hidden></button>
         <button onclick="random_modular()">Random</button>
+        <button onclick="document.querySelector(`#modular-sets`).classList.toggle('hide-not-click')">Expand</button>
         <button onclick="document.querySelectorAll(`#modular-sets .nemesis`).forEach(e=>e.classList.toggle('hide'))">Nemesis</button>
         <button onclick="document.querySelector(`#modular-sets`).classList.toggle('show-set-name')">Name</button>
     </div>
@@ -585,6 +839,41 @@ function getEncounterSetFamily(name) {
         }
     }
     return ''
+}
+
+function toggleEncounterSetSelection(div) {
+    const unrestricted = div.parentElement.id === 'encounter-sets' &&
+        document.getElementById('remove_standard_set_restriction').checked
+    if( div.disabled || (!unrestricted && div.classList.contains('lock')) ) {
+        return
+    }
+    if( div.classList.contains('click') && div.classList.contains('required-family') && !unrestricted ) {
+        return
+    }
+    div.classList.toggle('click')
+    const family = div.dataset.family
+    if( div.classList.contains('click') && family && !unrestricted ) {
+        div.parentElement.querySelectorAll(`button[data-family="${family}"]`).forEach(e => {
+            if( e != div ) e.classList.remove('click')
+        })
+    }
+}
+
+function applyStandardSetRestriction() {
+    setStandardEncounterSetSelectionEnabled(scenario?.standard_sets !== false)
+    if( document.getElementById('remove_standard_set_restriction').checked ) return
+    const row = document.getElementById('encounter-sets')
+    for( const family of ['standard', 'expert'] ) {
+        const required = scenario?.encounter_sets.find(name => getEncounterSetFamily(name) === family)
+        const buttons = [...row.querySelectorAll(`button[data-family="${family}"]`)].filter(button => !button.disabled)
+        const selected = buttons.filter(button => button.classList.contains('click'))
+        // Match the launcher's normal last-variant-wins behavior when the
+        // override is turned off, including families the scenario doesn't require.
+        selected.slice(0, -1).forEach(button => button.classList.remove('click'))
+        if( selected.length === 0 && required ) {
+            buttons.find(button => button.dataset.name === required)?.classList.add('click')
+        }
+    }
 }
 
 async function createSets() {
@@ -620,23 +909,7 @@ async function createSets() {
         div.setAttribute('data-display', `${j['encounters'][0]} ${text}`)
         div.setAttribute('data-family', getEncounterSetFamily(text))
         div.appendChild(img)
-        div.onclick = () => {
-            if( div.classList.contains('lock') ) {
-                return
-            }
-            if( div.classList.contains('click') && div.classList.contains('required-family') ) {
-                return
-            }
-            div.classList.toggle('click')
-            const family = div.dataset.family
-            if( div.classList.contains('click') && family ) {
-                div.parentElement.querySelectorAll(`button[data-family="${family}"]`).forEach(e => {
-                    if( e != div ) {
-                        e.classList.remove('click')
-                    }
-                })
-            }
-        }
+        div.onclick = () => toggleEncounterSetSelection(div)
         if( nemesis ) {
             div.classList.add('nemesis')
             div.classList.add('hide')
@@ -861,6 +1134,7 @@ p:has(#timeout_text) {
                     "v16_teamwork": "After a minion with teamwork enters play and engages a player, if there is at least one other minion that shares the specified trait in play, <b>the minion that just entered play</b> activates against the player it is engaged with. ",
                     "v16_referential_ability": "<b>If an ability refers to a title shared by multiple cards in the game, that ability refers only to the card(s) that match the criteria highest in this list:<ol><li>The card on which the referential ability is printed.</li><li>Cards that belong to the same identity or encounter set.</li><li>All other cards.</li></ol></b>",
                     "v16_confuse_stun": "A confused character can attempt to thwart or use a thwart ability even if <b>it has no valid target</b>.<br/>A stunned character can attempt to attack or use an attack ability even if <b>it has no valid target</b>.",
+                    "v18_timing": "Use Rules Reference v1.8 simultaneous timing. A single game occurrence creates one interrupt window and one response window, and players choose the order of abilities with matching priority. Disable this option to use the legacy message-by-message timing dispatcher; the v1.6 options remain unchanged.",
                     "encounter_cards_ignore_crisis": "Environment cards and encounter cards are not affected by crisis icons in play.",
                     "crisis_of_infinite_deadpools": "When setting up a game in which at least one player is using the 'Pool aspect, shuffle 1 copy of the Crisis of Infinite Deadpools treachery card into the encounter deck.",
                     // "fix_surge": "Complete the process of resolving the original card, <b>as well as any response abilities that are triggered by that card being revealed</b>, before revealing the additional card.",
@@ -1042,6 +1316,23 @@ p:has(#timeout_text) {
                 #campaign_log_container td:nth-child(2) {
                     display: flex;
                 }
+                #campaign_log_container .campaign-random-control {
+                    align-items: center;
+                    gap: 10px;
+                }
+                #campaign_log_container .campaign-random-control output {
+                    flex: 1;
+                    min-width: 20rem;
+                }
+                #campaign_log_container .campaign-list-delimiter {
+                    align-self: center;
+                    margin-left: 8px;
+                    white-space: nowrap;
+                }
+                #campaign_log_container .campaign-reference-option {
+                    color: #888;
+                    cursor: default;
+                }
                 #campaign_log_container th {
                     background-color: #f2f2f2;
                 }
@@ -1058,6 +1349,7 @@ p:has(#timeout_text) {
             </table>
             <div id="campaign_log_actions">
                 <button type="button" id="save_campaign_log_button" onclick="saveCampaignSettings(this)">Save Campaign Log</button>
+                <button type="button" id="clear_campaign_log_button" onclick="clearCampaignSettings(this)">Clear Campaign</button>
                 <span id="campaign_log_save_status" role="status" aria-live="polite"></span>
             </div>
 
@@ -1095,9 +1387,23 @@ p:has(#timeout_text) {
                         name: "Agents of S.H.I.E.L.D.",
                         package: "50. Agents of S.H.I.E.L.D.",
                     },
+                    shadowland: {
+                        name: "Shadowland",
+                        package: "65. Shadowland",
+                    },
+                    fear_no_evil: {
+                        name: "Fear No Evil",
+                        package: "60. Fear No Evil",
+                    },
                 }
 
                 let savedCampaignSettings = {}
+                const redSkullImprovedUpgrades = {
+                    "04159a": "04159b",
+                    "04160a": "04160b",
+                    "04161a": "04161b",
+                    "04162a": "04162b",
+                }
 
                 function campaignRandomSeed() {
                     if( window.crypto && window.crypto.getRandomValues ) {
@@ -1118,10 +1424,98 @@ p:has(#timeout_text) {
                     input.dispatchEvent(new Event('change', { bubbles: true }))
                 }
 
-                function applyCampaignSettings(campaign_id, container) {
-                    const settings = savedCampaignSettings[campaign_id]
-                    if( !settings ) {
+                const fearNoEvilCampaignScenarios = [
+                    "Art Museum Heist",
+                    "The Getaway",
+                    "Protection Racket",
+                    "The Raft Breakout",
+                    "Stop the Presses!",
+                ]
+                const fearNoEvilCampaignUnderlings = [
+                    "Bullseye",
+                    "Electro",
+                    "Hammerhead",
+                    "Purple Man",
+                    "Typhoid Mary",
+                ]
+
+                function campaignRandomIndex(length) {
+                    if( length <= 0 ) {
+                        return -1
+                    }
+                    if( window.crypto && window.crypto.getRandomValues ) {
+                        const value = new Uint32Array(1)
+                        window.crypto.getRandomValues(value)
+                        return value[0] % length
+                    }
+                    return Math.floor(Math.random() * length)
+                }
+
+                function campaignRandomSample(values, count) {
+                    const remaining = [...values]
+                    const selected = []
+                    while( selected.length < count && remaining.length > 0 ) {
+                        selected.push(remaining.splice(campaignRandomIndex(remaining.length), 1)[0])
+                    }
+                    return selected
+                }
+
+                function randomizeFearNoEvilCampaign(button, randomType) {
+                    const output = button.parentElement.querySelector('output')
+                    if( !output ) {
                         return
+                    }
+
+                    const campaignLog = readCampaignLog("fear_no_evil")
+                    if( randomType === "scenarios" ) {
+                        const remaining = fearNoEvilCampaignScenarios.filter(scenario => {
+                            const status = campaignLog[`${scenario} Status`]
+                            return status !== "Completed" && status !== "Failed"
+                        })
+                        const selected = campaignRandomSample(remaining, Math.min(2, remaining.length))
+                        output.textContent = selected.length > 0
+                            ? selected.join(" / ")
+                            : "No scenarios remaining"
+                        return
+                    }
+
+                    if( randomType === "underling" ) {
+                        const chosen = new Set(
+                            fearNoEvilCampaignScenarios
+                                .map(scenario => campaignLog[`${scenario} Villain`])
+                                .filter(Boolean),
+                        )
+                        const remaining = fearNoEvilCampaignUnderlings.filter(underling => !chosen.has(underling))
+                        const selected = campaignRandomSample(remaining, 1)
+                        output.textContent = selected.length > 0
+                            ? selected[0]
+                            : "No underlings remaining"
+                    }
+                }
+
+                function campaignCardTooltip(option) {
+                    const cardId = option.split(",")[0]
+                    return /^\d{5,6}[a-z]?$/.test(cardId)
+                        ? `<span class="tooltip campaign-card-tooltip"><img src="${cardId}"></img></span>`
+                        : ""
+                }
+
+                function applyCampaignSettings(campaign_id, container) {
+                    if( !savedCampaignSettings[campaign_id] ) {
+                        return
+                    }
+                    const settings = { ...savedCampaignSettings[campaign_id] }
+                    if( campaign_id === "rise_of_red_skull" ) {
+                        for( let player = 1; player <= 4; player++ ) {
+                            const key = `Player ${player} Basic Upgrade`
+                            const previousSide = Object.entries(redSkullImprovedUpgrades).find(
+                                ([basic, improved]) => improved === settings[key],
+                            )
+                            if( previousSide ) {
+                                settings[key] = previousSide[0]
+                                settings[`Player ${player} Basic Condition replaced with Improved side`] = "Yes"
+                            }
+                        }
                     }
 
                     container.querySelectorAll('input[type="text"], input[type="number"], select').forEach(input => {
@@ -1183,7 +1577,7 @@ p:has(#timeout_text) {
                     inputHidden.forEach(input => {
                         const checkedList = []
                         input.parentElement.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(option => {
-                            if( option.checked ) {
+                            if( option.checked && !option.disabled ) {
                                 checkedList.push(option.getAttribute('data-key'))
                             }
                         })
@@ -1223,6 +1617,43 @@ p:has(#timeout_text) {
                     } catch(error) {
                         console.error('Unable to save campaign settings:', error)
                         status.textContent = 'Unable to save campaign log.'
+                    } finally {
+                        button.disabled = false
+                    }
+                }
+
+                async function clearCampaignSettings(button) {
+                    const campaign_id = document.querySelector('#campaign_selector').value
+                    const status = document.querySelector('#campaign_log_save_status')
+                    if( !campaign_id ) {
+                        status.textContent = 'Select a campaign first.'
+                        return
+                    }
+
+                    const campaignName = campaignDefinitions[campaign_id]?.name ?? campaign_id
+                    if( !window.confirm('Clear all saved settings for ' + campaignName + '? This cannot be undone.') ) {
+                        return
+                    }
+
+                    button.disabled = true
+                    status.textContent = 'Clearing...'
+                    try {
+                        const response = await fetch('clear_campaign_settings', {
+                            method: 'POST',
+                            cache: 'no-store',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ campaign_id }),
+                        })
+                        const result = await response.json()
+                        if( !response.ok ) {
+                            throw new Error(result.error || ('HTTP ' + response.status))
+                        }
+                        savedCampaignSettings = result.settings
+                        generateInputs("")
+                        status.textContent = 'Campaign log cleared.'
+                    } catch(error) {
+                        console.error('Unable to clear campaign settings:', error)
+                        status.textContent = 'Unable to clear campaign log.'
                     } finally {
                         button.disabled = false
                     }
@@ -1292,14 +1723,22 @@ p:has(#timeout_text) {
                             { description: "Player 4 Obligations", type: "checkbox", options: ["04163", "04164", "04165", "04166"] },
 
                             { description: "Player 1 Tech Upgrade", type: "select", options: ["04155", "04156", "04157", "04158"] },
+                            { description: "Player 1 tech upgrade removed from campaign", type: "checkbox", options: ["Yes"] },
                             { description: "Player 2 Tech Upgrade", type: "select", options: ["04155", "04156", "04157", "04158"] },
+                            { description: "Player 2 tech upgrade removed from campaign", type: "checkbox", options: ["Yes"] },
                             { description: "Player 3 Tech Upgrade", type: "select", options: ["04155", "04156", "04157", "04158"] },
+                            { description: "Player 3 tech upgrade removed from campaign", type: "checkbox", options: ["Yes"] },
                             { description: "Player 4 Tech Upgrade", type: "select", options: ["04155", "04156", "04157", "04158"] },
+                            { description: "Player 4 tech upgrade removed from campaign", type: "checkbox", options: ["Yes"] },
 
-                            { description: "Player 1 Basic Upgrade", type: "select", options: ["04159a", "04159b", "04160a", "04160b", "04161a", "04161b", "04162a", "04162b"] },
-                            { description: "Player 2 Basic Upgrade", type: "select", options: ["04159a", "04159b", "04160a", "04160b", "04161a", "04161b", "04162a", "04162b"] },
-                            { description: "Player 3 Basic Upgrade", type: "select", options: ["04159a", "04159b", "04160a", "04160b", "04161a", "04161b", "04162a", "04162b"] },
-                            { description: "Player 4 Basic Upgrade", type: "select", options: ["04159a", "04159b", "04160a", "04160b", "04161a", "04161b", "04162a", "04162b"] },
+                            { description: "Player 1 Basic Upgrade", type: "select", options: ["04159a", "04159b", "04160a", "04160b", "04161a", "04161b", "04162a", "04162b"], disabledOptions: Object.values(redSkullImprovedUpgrades) },
+                            { description: "Player 1 Basic Condition replaced with Improved side", label: 'Player 1 "Basic" Condition replaced with "Improved" side', type: "checkbox", options: ["Yes"] },
+                            { description: "Player 2 Basic Upgrade", type: "select", options: ["04159a", "04159b", "04160a", "04160b", "04161a", "04161b", "04162a", "04162b"], disabledOptions: Object.values(redSkullImprovedUpgrades) },
+                            { description: "Player 2 Basic Condition replaced with Improved side", label: 'Player 2 "Basic" Condition replaced with "Improved" side', type: "checkbox", options: ["Yes"] },
+                            { description: "Player 3 Basic Upgrade", type: "select", options: ["04159a", "04159b", "04160a", "04160b", "04161a", "04161b", "04162a", "04162b"], disabledOptions: Object.values(redSkullImprovedUpgrades) },
+                            { description: "Player 3 Basic Condition replaced with Improved side", label: 'Player 3 "Basic" Condition replaced with "Improved" side', type: "checkbox", options: ["Yes"] },
+                            { description: "Player 4 Basic Upgrade", type: "select", options: ["04159a", "04159b", "04160a", "04160b", "04161a", "04161b", "04162a", "04162b"], disabledOptions: Object.values(redSkullImprovedUpgrades) },
+                            { description: "Player 4 Basic Condition replaced with Improved side", label: 'Player 4 "Basic" Condition replaced with "Improved" side', type: "checkbox", options: ["Yes"] },
 
                             { description: "Player 1 Rescued Allies", type: "checkbox", options: ["04097", "04098", "04099", "04100"] },
                             { description: "Player 2 Rescued Allies", type: "checkbox", options: ["04097", "04098", "04099", "04100"] },
@@ -1433,9 +1872,7 @@ p:has(#timeout_text) {
                             { description: "Campaign Environments Earned", type: "checkbox", options: ["40190b", "40191b", "40192b", "40193b", "40194b", "40195b"] },
 
                             { description: "Scenario 3 Hope Summers Damage", type: "number" },
-                            { description: "Scenario 4 Hope Damage Placement", type: "select", options: ["Hope Summers", "Teleported Away"] },
                             { description: "Scenario 4 Hope Summers Damage", type: "number" },
-                            { description: "Scenario 5 Hope Damage Placement", type: "select", options: ["Hope Summers", "Stryfe's Grasp"] },
                         ],
                         age_of_apocalypse:
                         [
@@ -1444,25 +1881,14 @@ p:has(#timeout_text) {
                             { description: "Player 3 Remaining hit points", type: "number" },
                             { description: "Player 4 Remaining hit points", type: "number" },
 
-                            { description: "Scenario 1 Mission Side Scheme", type: "select", options: ["45166a", "45167a", "45168a", "45169a"] },
-                            { description: "Scenario 2 Mission Side Scheme", type: "select", options: ["45166a", "45167a", "45168a", "45169a"] },
-                            { description: "Scenario 3 Mission Side Scheme", type: "select", options: ["45166a", "45167a", "45168a", "45169a"] },
-                            { description: "Scenario 4 Mission Side Scheme", type: "select", options: ["45166a", "45167a", "45168a", "45169a"] },
-
-                            { description: "Scenario 1 Overseer", type: "select", options: ["45179a", "45180a", "45181a", "45182a", "45183a"] },
-                            { description: "Scenario 2 Overseer", type: "select", options: ["45179a", "45180a", "45181a", "45182a", "45183a"] },
-                            { description: "Scenario 3 Overseer", type: "select", options: ["45179a", "45180a", "45181a", "45182a", "45183a"] },
-                            { description: "Scenario 4 Overseer", type: "select", options: ["45179a", "45180a", "45181a", "45182a", "45183a"] },
-                            { description: "Scenario 5 Overseer", type: "select", options: ["45179a", "45180a", "45181a", "45182a", "45183a"] },
-
                             { description: "Mission Side Schemes Removed from campaign", type: "checkbox", options: ["45166a", "45167a", "45168a", "45169a"] },
                             { description: "Mission Side Schemes Defeated", type: "checkbox", options: ["45166a", "45167a", "45168a", "45169a"] },
                             { description: "Overseers Defeated", type: "checkbox", options: ["45179a", "45180a", "45181a", "45182a", "45183a"] },
 
-                            { description: "Player 1 Campaign Ally", type: "select", options: ["45172", "45173", "45174", "45175"] },
-                            { description: "Player 2 Campaign Ally", type: "select", options: ["45172", "45173", "45174", "45175"] },
-                            { description: "Player 3 Campaign Ally", type: "select", options: ["45172", "45173", "45174", "45175"] },
-                            { description: "Player 4 Campaign Ally", type: "select", options: ["45172", "45173", "45174", "45175"] },
+                            { description: "Player 1 Campaign Ally", type: "checkbox", options: ["45172", "45173", "45174", "45175"] },
+                            { description: "Player 2 Campaign Ally", type: "checkbox", options: ["45172", "45173", "45174", "45175"] },
+                            { description: "Player 3 Campaign Ally", type: "checkbox", options: ["45172", "45173", "45174", "45175"] },
+                            { description: "Player 4 Campaign Ally", type: "checkbox", options: ["45172", "45173", "45174", "45175"] },
 
                             { description: "Player 1 Campaign Aspect Upgrade", type: "card" },
                             { description: "Player 2 Campaign Aspect Upgrade", type: "card" },
@@ -1472,6 +1898,47 @@ p:has(#timeout_text) {
                             { description: "Player 2 Campaign Aspect Support", type: "card" },
                             { description: "Player 3 Campaign Aspect Support", type: "card" },
                             { description: "Player 4 Campaign Aspect Support", type: "card" },
+                        ],
+                        shadowland: [
+                            { description: "First villain", type: "select", options: ["Archpriestess", "Daredevil", "Elektra", "Gorgon", "Lady Bullseye", "White Tiger"] },
+                            ...[1, 2, 3, 4].flatMap(n => [
+                                { description: `Player ${n} Remaining hit points`, type: "number" },
+                                { description: `Player ${n} Overpowering victories`, type: "select", options: ["0", "1", "2"] },
+                                { description: `Player ${n} Reward 1`, type: "card" },
+                                { description: `Player ${n} Reward 2`, type: "card" },
+                            ]),
+                        ],
+                        fear_no_evil:
+                        [
+                            { description: "Scenarios to Progress", type: "campaignRandom", randomType: "scenarios", emptyText: "Click Random to draw up to 2 remaining scenarios" },
+                            { description: "Random Underling", type: "campaignRandom", randomType: "underling", emptyText: "Click Random to draw an unused underling" },
+
+                            { description: "Player 1 Remaining hit points", type: "number" },
+                            { description: "Player 2 Remaining hit points", type: "number" },
+                            { description: "Player 3 Remaining hit points", type: "number" },
+                            { description: "Player 4 Remaining hit points", type: "number" },
+
+                            { description: "Art Museum Heist Status", type: "select", options: ["Completed", "Failed"] },
+                            { description: "The Getaway Status", type: "select", options: ["Completed", "Failed"] },
+                            { description: "Protection Racket Status", type: "select", options: ["Completed", "Failed"] },
+                            { description: "The Raft Breakout Status", type: "select", options: ["Completed", "Failed"] },
+                            { description: "Stop the Presses! Status", type: "select", options: ["Completed", "Failed"] },
+
+                            { description: "Art Museum Heist Progress", type: "number" },
+                            { description: "The Getaway Progress", type: "number" },
+                            { description: "Protection Racket Progress", type: "number" },
+                            { description: "The Raft Breakout Progress", type: "number" },
+                            { description: "Stop the Presses! Progress", type: "number" },
+
+                            { description: "Art Museum Heist Villain", type: "select", options: ["Bullseye", "Electro", "Hammerhead", "Purple Man", "Typhoid Mary"] },
+                            { description: "The Getaway Villain", type: "select", options: ["Bullseye", "Electro", "Hammerhead", "Purple Man", "Typhoid Mary"] },
+                            { description: "Protection Racket Villain", type: "select", options: ["Bullseye", "Electro", "Hammerhead", "Purple Man", "Typhoid Mary"] },
+                            { description: "The Raft Breakout Villain", type: "select", options: ["Bullseye", "Electro", "Hammerhead", "Purple Man", "Typhoid Mary"] },
+                            { description: "Stop the Presses! Villain", type: "select", options: ["Bullseye", "Electro", "Hammerhead", "Purple Man", "Typhoid Mary"] },
+
+                            { description: "Trust Established?", type: "checkbox", options: ["Yes"] },
+                            { description: "Mary Defeated?", type: "checkbox", options: ["Yes"] },
+                            { description: "Allies and Persona Supports Removed from the Campaign", type: "list", tooltip: "Enter card titles or IDs" },
                         ],
                         agents_of_shield:
                         [
@@ -1530,15 +1997,10 @@ p:has(#timeout_text) {
                         if (item.type === "select") {
                             let html = `<input type="hidden" data-key="${item.description}">`;
                             item.options.forEach(option => {
-                                let option0 = option.split(",")[0]
-                                if( option.length >= 5 && option.length <= 6 ) {
-                                    tooltip = `<span class="tooltip campaign-card-tooltip"><img src="${option}"></img></span>`
-                                } if( option0.length >= 5 && option0.length <= 6 ) {
-                                    tooltip = `<span class="tooltip campaign-card-tooltip"><img src="${option0}"></img></span>`
-                                } else {
-                                    tooltip = ""
-                                }
-                                html += `<label><input type="radio" data-key="${option}" name="${item.description}">${option}${tooltip}</label>`;
+                                tooltip = campaignCardTooltip(option)
+                                const disabled = item.disabledOptions?.includes(option)
+                                const labelAttributes = disabled ? 'class="campaign-reference-option" title="Improved side (reference)"' : ""
+                                html += `<label ${labelAttributes}><input type="radio" data-key="${option}" name="${item.description}" ${disabled ? "disabled" : ""}>${option}${tooltip}</label>`;
                             });
 
                             row.innerHTML += `<td>${html}</td>`
@@ -1551,18 +2013,16 @@ p:has(#timeout_text) {
 
                             let html = `<input type="hidden" data-key="${item.description}">`;
                             item.options.forEach(option => {
-                                if( option.length >= 5 && option.length <= 6 ) {
-                                    tooltip = `<span class="tooltip campaign-card-tooltip"><img src="${option}"></img></span>`
-                                } else {
-                                    tooltip = ""
-                                }
+                                tooltip = campaignCardTooltip(option)
                                 html += `<label><input type="checkbox" data-key="${option}">${option}${tooltip}</label>`;
                             });
                             row.innerHTML += `<td>${html}</td>`
 
                         } else if (item.type === "list") {
-                            tooltip = item.tooltip ? item.tooltip : "use ';' as the delimiter"
-                            row.innerHTML += `<td><input type="text" data-key="${item.description}" placeholder="${tooltip}"></td>`;
+                            tooltip = item.tooltip ? item.tooltip : "Enter list items"
+                            row.innerHTML += `<td><input type="text" data-key="${item.description}" placeholder="${tooltip}"><span class="campaign-list-delimiter">Delimiter: <code>;</code></span></td>`;
+                        } else if (item.type === "campaignRandom") {
+                            row.innerHTML += `<td class="campaign-random-control"><output aria-live="polite">${item.emptyText}</output><button type="button" onclick="randomizeFearNoEvilCampaign(this, '${item.randomType}')">Random</button></td>`;
                         } else if (item.type === "card") {
                             row.innerHTML += `<td><input type="text" data-key="${item.description}" placeholder="use 'card_id'"></td>`;
                         } else {
@@ -1579,8 +2039,12 @@ p:has(#timeout_text) {
 
         <details id="settings_other" open="">
         <summary>Other</summary>
+        <label><input type="checkbox" id="remove_standard_set_restriction" autocomplete="off" onchange="applyStandardSetRestriction()">Remove Standard Set Restriction
+            <span class="tooltip">Allow any combination of Standard and Expert encounter sets, including none.</span>
+        </label>
         <label><input type="checkbox" id="hide_bug_report">Hide Error Message</label>
         <label><input type="checkbox" id="show_achievement">Show Achievements</label>
+        <label><input type="checkbox" id="show_deck_during_full_search">Show Deck During Full Search</label>
         <div style="display: flex;">
             <p>Statistics Notification: </p>
             <select id="statistics_notification">
@@ -1728,7 +2192,37 @@ p:has(#timeout_text) {
             randomElements.forEach(e => {e.classList.add("click")})
         }
 
-        function SetScenario(j) {
+        function default_modular() {
+            const source = scenario || selected_underling
+            if( !source ) return
+            select_modular(source, source.modular_sets || [])
+        }
+
+        function faction_modular() {
+            const source = scenario || selected_underling
+            if( !source?.modular_sets_random?.length ) return
+            const [minimum, maximum] = source.modular_sets_count || [3, 4]
+            const count = minimum + Math.floor(Math.random() * (maximum - minimum + 1))
+            select_modular(source, campaignRandomSample(source.modular_sets_random, count))
+        }
+
+        function updateFactionModularButton() {
+            const source = scenario || selected_underling
+            const button = document.querySelector('#faction-modular-button')
+            button.hidden = !source?.modular_sets_random?.length
+            button.textContent = source?.scenario_side === 'registration' ? 'Registration' : 'Resistance'
+            button.title = `Choose 3-4 random ${button.textContent.toLowerCase()} modular sets`
+        }
+
+        function select_modular(source, names) {
+            document.querySelectorAll('#modular-sets button').forEach(button => {
+                const required = button.classList.contains('lock') || source.encounter_sets.includes(button.dataset.name)
+                button.classList.toggle('click', required || names.includes(button.dataset.name))
+            })
+            document.querySelector('#default-modular-sets').textContent = names.join(', ')
+        }
+
+        function SetScenario(j, resetSets = true) {
             let image
             try {
                 if( j['villain'].length > 0 ) {
@@ -1739,7 +2233,7 @@ p:has(#timeout_text) {
                 document.querySelector('#default-encounter-sets').innerHTML = "<br/>" + j['encounter_sets'].join("<br/>")
                 document.querySelector('#encounter-size').innerHTML = j['encounters'].length
 
-                document.querySelector('#default-modular-sets').innerHTML = "<br/>" + j['modular_sets'].join("<br/>")
+                if( resetSets ) document.querySelector('#default-modular-sets').textContent = j['modular_sets'].join(', ')
 
                 let div = document.querySelector('#is-expert')
                 div.innerHTML = j['expert']
@@ -1750,6 +2244,7 @@ p:has(#timeout_text) {
                 }
                 // scenario = to_string(j)
                 scenario = j
+                updateFactionModularButton()
 
                 document.querySelectorAll('input[id^="encounter-sets-"]').forEach(
                     e => Reset(e)
@@ -1779,8 +2274,13 @@ p:has(#timeout_text) {
                     }
                 }
 
-                document.querySelectorAll("#encounter-sets button").forEach(click_encounter_set)
-                document.querySelectorAll("#modular-sets button").forEach(click_encounter_set)
+                if( resetSets ) {
+                    document.querySelectorAll("#encounter-sets button").forEach(click_encounter_set)
+                    document.querySelectorAll("#modular-sets button").forEach(click_encounter_set)
+                    default_modular()
+                }
+                const allowStandardSets = j['standard_sets'] !== false
+                setStandardEncounterSetSelectionEnabled(allowStandardSets)
                 document.querySelector("#modular-sets").classList.add('hide-not-click')
                 document.querySelectorAll(`#modular-sets .nemesis`).forEach(e=>e.classList.remove('hide'))
 
@@ -1949,6 +2449,8 @@ p:has(#timeout_text) {
                 rules
                 /** @type {Record<string, string>} */
                 campaign_log
+                /** @type {boolean} */
+                remove_standard_set_restriction
             }
 
             new_game = new NewGame()
@@ -1956,6 +2458,7 @@ p:has(#timeout_text) {
             scenario.campaign_id = selected_campaign_id
             new_game.campaign_json = JSON.stringify(scenario)
             new_game.encounter_set_names = encounter_sets_names
+            new_game.remove_standard_set_restriction = document.getElementById('remove_standard_set_restriction').checked
             new_game.hero_json = []
             new_game.campaign_log = readCampaignLog(selected_campaign_id)
 
@@ -2024,12 +2527,22 @@ p:has(#timeout_text) {
                 }
             })
 
+            const showFullSearch = document.querySelector('#show_deck_during_full_search').checked
+            document.cookie = `btn_show_deck_during_full_search=${showFullSearch ? '1' : '0'}; max-age=3153600000; path=/`
+            for( let playerId = 0; playerId < heroes_jsons.length; playerId++ ) {
+                document.cookie = `btn_show_deck_during_full_search_${playerId}=${showFullSearch ? '1' : '0'}; max-age=3153600000; path=/`
+            }
+
             if( !new_game.rules.includes('crisis_of_infinite_deadpools') ) {
                 new_game.rules.push('no_crisis_of_infinite_deadpools')
             }
 
             if( !new_game.rules.includes('encounter_cards_ignore_crisis') ) {
                 new_game.rules.push('no_encounter_cards_ignore_crisis')
+            }
+
+            if( !new_game.rules.includes('v18_timing') ) {
+                new_game.rules.push('no_v18_timing')
             }
 
             let cmd = JSON.stringify(new_game)
@@ -2039,6 +2552,11 @@ p:has(#timeout_text) {
             ajax.open("GET", `new?data=${encoded}`, true);
             ajax.onreadystatechange = function () {
                 if( this.readyState == 4 ) {
+                    if (this.status === 409) {
+                        import('/public/js/module/artwork.js').then(module => module.showArtworkPreparation(() => doCreateNewGame(mode)));
+                        return;
+                    }
+                    if (this.status !== 200) return;
                     const length = heroes_jsons.length
                     enableFirstJoinButtons(length)
 
@@ -2082,6 +2600,16 @@ p:has(#timeout_text) {
         }
 
         function doJoinGame(player_id) {
+            const showFullSearch = document.querySelector('#show_deck_during_full_search').checked
+            const cookieValue = showFullSearch ? '1' : '0'
+            document.cookie = `btn_show_deck_during_full_search=${cookieValue}; max-age=3153600000; path=/`
+            if( player_id == "hot_seat" ) {
+                for( let playerId = 0; playerId < 4; playerId++ ) {
+                    document.cookie = `btn_show_deck_during_full_search_${playerId}=${cookieValue}; max-age=3153600000; path=/`
+                }
+            } else {
+                document.cookie = `btn_show_deck_during_full_search_${player_id}=${cookieValue}; max-age=3153600000; path=/`
+            }
             const newUrl = getJoinGameUrl(player_id)
             window.open(newUrl)
         }
@@ -2130,8 +2658,8 @@ p:has(#timeout_text) {
 <script>
     // Define the key for caching the form data object
     const CACHE_KEY = 'form_cache_data';
-    cache_ids = ['v16_all', 'v16_player_elimination', 'v16_reveal', 'v16_teamwork', 'v16_referential_ability', 'v16_confuse_stun', 'encounter_cards_ignore_crisis', 'crisis_of_infinite_deadpools',
-        'hide_bug_report', 'show_achievement', 'scene_3d', 'fill_screen', 'statistics_notification', 'mode_heroic_slider', 'mode_skirmish',
+    cache_ids = ['v16_all', 'v16_player_elimination', 'v16_reveal', 'v16_teamwork', 'v16_referential_ability', 'v16_confuse_stun', 'v18_timing', 'encounter_cards_ignore_crisis', 'crisis_of_infinite_deadpools',
+        'hide_bug_report', 'show_achievement', 'show_deck_during_full_search', 'scene_3d', 'fill_screen', 'statistics_notification', 'mode_heroic_slider', 'mode_skirmish',
         'mode', 'rules', 'challenge', 'settings_other',
         'timeout_slider',
     ]

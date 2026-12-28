@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-26",
+  "textures": [
+    {
+      "path": "assets/textures/sets/63. Elektra.webp",
+      "source_page": "https://www.fantasyflightgames.com/product/elektra/",
+      "source_url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/image-converter/2026/09/mc63-image0500.webp",
+      "sha256": "e09ab28c4743b5526da71eb8076708c8a8c101a0f067eafd841ab6b6c85a915d",
+      "dimensions": [
+        500,
+        500
+      ],
+      "bytes": 38778,
+      "preparation": "Original transparent WebP from the publisher, saved without modification."
+    },
+    {
+      "path": "assets/textures/sets/64. Iron Fist.webp",
+      "source_page": "https://www.fantasyflightgames.com/product/iron-fist/",
+      "source_url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/image-converter/2026/09/mc64-image0500.webp",
+      "sha256": "60eaebd48268c837c4703b0bb573b9c1207df39ad0735ffc0416b50284af662b",
+      "dimensions": [
+        500,
+        500
+      ],
+      "bytes": 38120,
+      "preparation": "Original transparent WebP from the publisher, saved without modification."
+    }
+  ]
+}

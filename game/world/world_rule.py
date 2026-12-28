@@ -30,6 +30,7 @@ class WorldRule:
         self.additional_resolve_mulligans   = VariableBool(self, False, "additional_resolve_mulligans")
         self.disable_setup_draw_cards       = VariableBool(self, False, "disable_setup_draw_cards")
         self.create_player_deck_first       = VariableBool(self, False, "create_player_deck_first")
+        self.show_deck_during_full_search  = VariableBool(self, False, "show_deck_during_full_search")
 
         self.v15_all                        = VariableBool(self, False, "v15_all")
 
@@ -39,6 +40,13 @@ class WorldRule:
         self.v16_player_elimination         = VariableBool(self, False, "v16_player_elimination")
         self.v16_referential_ability        = VariableBool(self, False, "v16_referential_ability")
         self.v16_confuse_stun               = VariableBool(self, False, "v16_confuse_stun")
+
+        # Rules Reference v1.8 treats every triggering condition created by a
+        # single occurrence as one interrupt window and one response window.
+        # Keep this independent from the cumulative v1.6 rule switches so a
+        # player can opt into the legacy dispatcher without changing any
+        # other selected rulings.
+        self.v18_timing                     = VariableBool(self, True, "v18_timing")
 
         self.fix_surge                      = VariableBool(self, True, "fix_surge")
         self.fix_treachery                  = VariableBool(self, True, "fix_treachery")

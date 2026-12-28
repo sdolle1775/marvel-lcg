@@ -293,6 +293,13 @@ class PlayerAction:
                 not filtered_effects[0].this.card.area.flags.is_processing:
                 need_choose = True
 
+            # Reproduce only the forced confirmations recorded by legacy
+            # saves. New full-deck inspection does not affect need_choose.
+            if fallthrough_effect and fallthrough_effect.ability.selectors:
+                selector = fallthrough_effect.ability.selectors[0]
+                if selector and selector.force_choose:
+                    need_choose = True
+
             if fallthrough_effect == None:
                 for find_effect in filtered_effects:
                     if find_effect.must_choose:
@@ -303,6 +310,23 @@ class PlayerAction:
 
             def choice_one_effect(effect_list: Sequence['Effect']) -> Tuple['Effect|None', bool]:
                 if not need_choose:
+                    if fallthrough_effect and fallthrough_effect.ability.selectors:
+                        selector = fallthrough_effect.ability.selectors[0]
+                        if selector and \
+                            selector.selector_end.full_search_display_faces and \
+                            not selector.force_choose:
+                            player.GetController().PresentFullSearch(
+                                [
+                                    face.card.object_id
+                                    for face in selector.selector_end.full_search_display_faces
+                                ],
+                                [
+                                    face.card.object_id
+                                    for face in fallthrough_effect.context.all_legal_targets
+                                ],
+                                fallthrough_effect.context.target_range,
+                                "Search the full deck",
+                            )
                     return fallthrough_effect, False
                     # if not fallthrough_effect or \
                     #     fallthrough_effect.is_forced or \
@@ -645,6 +669,80 @@ class PlayerAction:
                     unregister_after_exec=False
                 )
         return temp_effects
+
+    def CanPlayEffectLikeInHand(
+        self,
+        play_effect: 'Effect',
+        message: 'Message2',
+        *,
+        ignore_resources_cost: bool=False,
+        update_resources_cost: int=0,
+        excluded_payment_faces: Sequence['CardFace']|None=None,
+    ) -> bool:
+        from game.card.face.attribute.has_cost import HasCost
+        from game.event.manager import EventManager
+        from game.operate.effects import Effects
+
+        player = self.GetPlayer()
+        face = play_effect.this.CastTo(HasCost)
+        previous_like_in_hand = face.card.can_state.is_like_in_hand
+        previous_excluded = play_effect.context.excluded_payment_faces
+        temp_effects = self._RegisterLikeInTurnCostModifiers(
+            face,
+            [play_effect],
+            ignore_resources_cost=ignore_resources_cost,
+            update_resources_cost=update_resources_cost,
+        )
+
+        face.card.can_state.is_like_in_hand = True
+        play_effect.context.excluded_payment_faces = list(
+            excluded_payment_faces or []
+        )
+        try:
+            return bool(EventManager.FilterAvailableEffects(
+                message,
+                [play_effect],
+                player,
+                player.world,
+                None,
+            ))
+        finally:
+            play_effect.context.excluded_payment_faces = previous_excluded
+            face.card.can_state.is_like_in_hand = previous_like_in_hand
+            Effects.UnRegister(temp_effects)
+
+    def PlayEffectLikeInHand(
+        self,
+        play_effect: 'Effect',
+        message: 'Message2',
+        *,
+        ignore_resources_cost: bool=False,
+        update_resources_cost: int=0,
+    ) -> 'Effect|None':
+        from game.card.face.attribute.has_cost import HasCost
+        from game.operate.effects import Effects
+
+        player = self.GetPlayer()
+        face = play_effect.this.CastTo(HasCost)
+        previous_like_in_hand = face.card.can_state.is_like_in_hand
+        temp_effects = self._RegisterLikeInTurnCostModifiers(
+            face,
+            [play_effect],
+            ignore_resources_cost=ignore_resources_cost,
+            update_resources_cost=update_resources_cost,
+        )
+
+        face.card.can_state.is_like_in_hand = True
+        try:
+            return player.ChooseEffects(
+                [play_effect],
+                message,
+                forced=False,
+                priority=play_effect.ability.priority,
+            )
+        finally:
+            face.card.can_state.is_like_in_hand = previous_like_in_hand
+            Effects.UnRegister(temp_effects)
 
     def PlayOneCardLikeInTurn(self, faces: List['CardFace'],
                             by_effect: 'Effect',

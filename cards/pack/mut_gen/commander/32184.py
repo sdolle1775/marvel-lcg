@@ -13,7 +13,7 @@ def GetAbilities() -> Sequence['Ability']:
         AbilityFactory.WhenInYourPlayTurn(
             AbilityType.HeroAction,
             shock_and_awe,
-        ).SetCost(Cost("3"))
+        ).SetLabel("attack").SetCost(Cost("3"))
         .SetCostFunc(CostFunc.RemoveFromGame("This"))
         .SetCostFunc(CostFunc.RemoveFromCampaignLog("This"))
         .SetTarget(Enemy),
