@@ -86,7 +86,10 @@ export class CardImages {
         let retrySeconds = 30;
         let pending = false;
         try {
-            const response = await fetch(entry.source, { cache: 'no-store' });
+            // Finished artwork may come from the browser cache. A retry replaces a
+            // placeholder or a failure, so it must always reach the server.
+            const isRetry = entry.imageUrl !== '' || entry.failures > 0;
+            const response = await fetch(entry.source, { cache: isRetry ? 'no-store' : 'default' });
             if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/')) {
                 throw new Error('Card image unavailable');
             }

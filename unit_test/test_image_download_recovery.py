@@ -168,7 +168,7 @@ class TestImageDownloadRecovery(unittest.TestCase):
         server = object.__new__(GameServerFiles)
         server.HeaderCache = {'Cache-Control': 'public, max-age=31536000'}
         server.device_manager = Mock()
-        request = SimpleNamespace(path='/37007')
+        request = SimpleNamespace(path='/37007', headers={})
         self.get.side_effect = [requests.Timeout(), requests.Timeout(), response(self.art)]
 
         failed = server.handle_image_request(request)
@@ -182,7 +182,11 @@ class TestImageDownloadRecovery(unittest.TestCase):
         recovered = server.handle_image_request(request)
         self.assertEqual(recovered.body, self.art)
         self.assertNotIn('X-Card-Image-Retry-After', recovered.headers)
-        self.assertEqual(recovered.headers['Cache-Control'], server.HeaderCache['Cache-Control'])
+        self.assertEqual(recovered.headers['Cache-Control'], 'private, no-cache')
+        request.headers = {'If-None-Match': recovered.headers['ETag']}
+        self.assertEqual(server.handle_image_request(request).status, 304)
+        request.headers = {'If-None-Match': '"another revision"'}
+        self.assertEqual(server.handle_image_request(request).status, 200)
 
     def test_linked_image_reports_source_retry_until_recovered(self):
         Cache.SetLinkPic('alias', '37007')

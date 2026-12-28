@@ -101,7 +101,8 @@ function response(name, retry = null, contentType = 'image/png', state = null) {
     assert.equal(preview.src, 'blob:artwork');
     assert.equal(c.requests.length, 2, 'Opening a preview reuses finished artwork');
     assert.deepEqual(c.revoked, ['blob:placeholder']);
-    assert(c.requests.every(request => request.options.cache === 'no-store'));
+    assert.deepEqual(c.requests.map(request => request.options.cache), ['default', 'no-store'],
+        'Only the first request may use the browser cache');
 
     // A delayed download of the previous preview may never replace the new one.
     const switched = client();

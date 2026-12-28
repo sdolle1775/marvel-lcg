@@ -50,6 +50,7 @@ if( Setting.is_debug ) {
     console.log = (...args: any[]) => { };
 }
 
+import { ArtworkPreload } from '../module/artwork_preload.js';
 import { Lib } from './lib.js';
 import { Setting } from './settings.js';
 Setting
@@ -60,11 +61,15 @@ import { SwipeDetector } from './window.js';
 import { Client } from './client.js';
 
 import { Scene } from './scene.js';
+import { FillScreen } from './fill-screen.js';
+import { Mobile } from './mobile.js';
 import { AutoActivate } from './auto_activate.js';
 import { ErrorDialog } from './error_dialog.js';
 import { Message } from './message.js';
 import { FullSearchPresentation } from './full_search_presentation.js';
 Scene.init()
+FillScreen.init()
+Mobile.init()
 
 UI.init()
 ErrorDialog.init()
@@ -77,6 +82,9 @@ Button.doShow()
 // Usage
 SwipeDetector.attachSwipeListeners();
 Client.doConnect()
+
+// The cards already on the table come first; the rest of the decks follow.
+window.setTimeout(() => ArtworkPreload.loadCurrentGame(), 4000)
 
 AutoActivate.loadConfig(true)
 

@@ -6,6 +6,7 @@
     <title>New Game</title>
     <link rel="stylesheet" href="/public/css/menu/style.css">
     <link rel="stylesheet" href="/public/css/font-awesome.css">
+    <link rel="stylesheet" href="/public/css/menu/new-game.css">
 <style>
     * {
         --card--width: 100px;
@@ -621,6 +622,7 @@ async function createScenarios() {
             }
             else {
                 let img = document.createElement("img");
+                img.loading = "lazy"
                 let data = await getScenario(option.value)
                 let villain = data["villain"]?.[0]
                 let scheme = data["schemes"]?.[0]
@@ -641,7 +643,7 @@ async function createScenarios() {
                 option.title = data.name
                 if( data.scheme_stage ) option.dataset.stage = data.scheme_stage
 
-                img.src = image_name
+                img.src = `/thumbnail/${image_name}`
                 option.appendChild(img)
             }
 
@@ -651,14 +653,21 @@ async function createScenarios() {
         const primaryChoices = hasInterchangeableParts
             ? [...villains, ...sets_json[key].fixed_scenarios]
             : sets_json[key].scenarios
+        // Every scenario of the set is requested at once. Waiting for one button
+        // before starting the next made the picker appear one card at a time.
+        const scenario_choices = []
         for( let text of primaryChoices ) {
             const choiceType = hasInterchangeableParts && !sets_json[key].fixed_scenarios.includes(text)
                 ? "underling"
                 : "combined"
-            details.appendChild(await createButtons(text, choiceType))
+            scenario_choices.push([text, choiceType])
             if( key != "Weekly Challenges" && key != 'Custom' ) {
-                details.appendChild(await createButtons(`${text}_expert`, choiceType))
+                scenario_choices.push([`${text}_expert`, choiceType])
             }
+        }
+        const scenario_buttons = await Promise.all(scenario_choices.map(([text, choiceType]) => createButtons(text, choiceType)))
+        for( let button of scenario_buttons ) {
+            details.appendChild(button)
         }
 
         const scenarioDetails = document.createElement("div")
@@ -895,7 +904,8 @@ async function createSets() {
 
         var div = document.createElement("button");
         var img = document.createElement("img");
-        img.src = `${get_name(j['encounters'][0])}`;
+        img.loading = "lazy"
+        img.src = `/thumbnail/${get_name(j['encounters'][0])}`;
         div.setAttribute('data-text', j['encounters'].length)
         div.setAttribute('data-name', text)
         div.setAttribute('data-display', `${j['encounters'][0]} ${text}`)
@@ -917,24 +927,30 @@ async function createSets() {
         return div
     }
 
+    // Every encounter set is requested at once, for the same reason as above.
+    const encounter_names = []
     for( let key in sets_json ) {
         for( let text of sets_json[key].encounters ) {
             if( file_names.includes(text) ) {
-                let btn = await createButtons(text)
-                if( text.startsWith("standard") || text.startsWith("expert") ) {
-                    encounter_select.appendChild(btn)
-                }
-                else {
-                    modular_select.appendChild(btn)
-                }
+                encounter_names.push(text)
             }
         }
     }
-    for( let text of file_names ) {
-        if( text.endsWith("_nemesis") ) {
-            let btn = await createButtons(text, true)
+    const encounter_buttons = await Promise.all(encounter_names.map(text => createButtons(text)))
+    encounter_names.forEach((text, index) => {
+        const btn = encounter_buttons[index]
+        if( text.startsWith("standard") || text.startsWith("expert") ) {
+            encounter_select.appendChild(btn)
+        }
+        else {
             modular_select.appendChild(btn)
         }
+    })
+
+    const nemesis_names = file_names.filter(text => text.endsWith("_nemesis"))
+    const nemesis_buttons = await Promise.all(nemesis_names.map(text => createButtons(text, true)))
+    for( let btn of nemesis_buttons ) {
+        modular_select.appendChild(btn)
     }
 }
 
@@ -2044,6 +2060,11 @@ p:has(#timeout_text) {
             <input type="checkbox" id="scene_3d">3D Render
             <span class="tooltip">The 3D render mode may not function correctly in non-Chromium-based browsers.</span>
         </label>
+
+        <label>
+            <input type="checkbox" id="fill_screen">Fill Screen
+            <span class="tooltip">Removes the black bars on displays that are not 16:9, such as ultrawide monitors and phones in landscape. The play area keeps its proportions and grows sideways.</span>
+        </label>
         </details>
 
         <button type="button" id="clearCacheButton">Reset to default</button>
@@ -2297,7 +2318,7 @@ p:has(#timeout_text) {
                 // heroes[i] = to_string(j)
                 heroes[i] = j
                 size = j['player_deck'].length.toString()
-                e.src = image
+                e.src = `/thumbnail/${image}`
                 e.parentNode.setAttribute('data-text', size)
             }
             catch (err) {
@@ -2568,6 +2589,7 @@ p:has(#timeout_text) {
                 getOption('#hide_bug_report', '&hide_bug_report'),
                 document.querySelector('#statistics_notification').value == '1' ? `` : `&notification=${document.querySelector('#statistics_notification').value}`,
                 getOption('#scene_3d', '&3d_scene'),
+                getOption('#fill_screen', '&fill_screen'),
             ].join('');
 
             const newUrl = `${currentProtocol}//${currentHost}`;
@@ -2639,7 +2661,7 @@ p:has(#timeout_text) {
     // Define the key for caching the form data object
     const CACHE_KEY = 'form_cache_data';
     cache_ids = ['v16_all', 'v16_player_elimination', 'v16_reveal', 'v16_teamwork', 'v16_referential_ability', 'v16_confuse_stun', 'v18_timing', 'encounter_cards_ignore_crisis', 'crisis_of_infinite_deadpools',
-        'hide_bug_report', 'show_achievement', 'show_deck_during_full_search', 'scene_3d', 'statistics_notification', 'mode_heroic_slider', 'mode_skirmish',
+        'hide_bug_report', 'show_achievement', 'show_deck_during_full_search', 'scene_3d', 'fill_screen', 'statistics_notification', 'mode_heroic_slider', 'mode_skirmish',
         'mode', 'rules', 'challenge', 'settings_other',
         'timeout_slider',
     ]
@@ -2790,5 +2812,7 @@ p:has(#timeout_text) {
         });
     }
 </script>
+
+<script src="/public/js/menu/new_game.js?v=1.1.1r" type="module"></script>
 </body>
 </html>
