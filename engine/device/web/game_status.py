@@ -15,6 +15,7 @@ class GameStatus:
     created_at: float | None = None
     created_scenario: str = ""
     created_heroes: List[str] = []
+    created_cards: List[str] = []
     last_move_at: float | None = None
 
     @staticmethod
@@ -22,6 +23,7 @@ class GameStatus:
         GameStatus.created_at = None
         GameStatus.created_scenario = ""
         GameStatus.created_heroes = []
+        GameStatus.created_cards = []
         GameStatus.last_move_at = None
 
     @staticmethod
@@ -31,6 +33,7 @@ class GameStatus:
         GameStatus.last_move_at = None
         GameStatus.created_scenario = GameStatus._ReadScenarioName(new_game)
         GameStatus.created_heroes = GameStatus._ReadHeroNames(new_game)
+        GameStatus.created_cards = GameStatus.FindCards(new_game, kind="new_game")
 
     @staticmethod
     def OnMove() -> None:
@@ -44,6 +47,19 @@ class GameStatus:
     @staticmethod
     def GetLastMoveAge() -> float | None:
         return GameStatus._GetAge(GameStatus.last_move_at)
+
+    @staticmethod
+    def FindCards(selection: Any, kind: str | None=None) -> List[str]:
+        """The cards a selection can show. Sorted, so it does not reveal any deck order."""
+        from engine.file import Cache
+        from engine.file.artwork_selection import required_images
+        try:
+            manifest = Cache.GetArtworkLibrary().manifest.data
+            known = set(manifest["cards"]) | set(manifest["aliases"])
+            return sorted(required_images(selection, manifest, kind=kind) & known)
+        except Exception as exc:
+            Log.Warn(CATEGORY_NAME, f"Could not list the cards of the selection: {exc}")
+            return []
 
     @staticmethod
     def _GetAge(moment: float | None) -> float | None:

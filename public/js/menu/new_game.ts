@@ -1,11 +1,14 @@
 import { CardStatistics } from '../module/card_statistics.js';
 import { Card } from '../module/card_info.js';
 import { HeroDeck, MarvelCDB } from '../module/marvelcdb.js';
+import { ArtworkPreload } from '../module/artwork_preload.js';
 
 declare global {
     interface Window {
         SetHero?: (hero: unknown, slot: number) => void;
         Reset?: (element: HTMLElement) => void;
+        scenario?: string;
+        heroes?: { [slot: string]: unknown };
     }
 }
 
@@ -30,7 +33,11 @@ class NewGameScreen {
     private static open_slot: number = 1;
     private static captions: { [slot: number]: SlotCaption } = {};
 
+    private static preload_timer: number | undefined;
+    private static preloaded_selection: string = '';
+
     static init(): void {
+        document.addEventListener('click', () => NewGameScreen.schedulePreload(), true);
         NewGameScreen.watchForNewImages();
         NewGameScreen.prepareHeroSlots();
     }
@@ -45,6 +52,27 @@ class NewGameScreen {
             })();
         }
         return NewGameScreen.cards_loading;
+    }
+
+    /** Waits for a short pause, so quick changes of mind are not downloaded. */
+    private static schedulePreload(): void {
+        window.clearTimeout(NewGameScreen.preload_timer);
+        NewGameScreen.preload_timer = window.setTimeout(() => NewGameScreen.preloadSelection(), 1200);
+    }
+
+    private static preloadSelection(): void {
+        const sets = document.querySelectorAll<HTMLElement>('#encounter-sets button.click, #modular-sets button.click');
+        const selection = {
+            campaign_json: window.scenario || '',
+            encounter_set_names: Array.from(sets).map(button => button.dataset.name || ''),
+            hero_json: Object.values(window.heroes || {}).filter(hero => hero),
+        };
+        const key = JSON.stringify(selection);
+        if (!selection.campaign_json || key === NewGameScreen.preloaded_selection) {
+            return;
+        }
+        NewGameScreen.preloaded_selection = key;
+        void ArtworkPreload.loadSelection(selection);
     }
 
     static toFileName(path: string): string {
@@ -289,8 +317,8 @@ class NewGameScreen {
             button.type = 'button';
 
             const image = document.createElement('img');
-            image.src = NewGameScreen.toCardId(starter.hero[0]);
             image.loading = 'lazy';
+            image.src = `/thumbnail/${NewGameScreen.toCardId(starter.hero[0])}`;
 
             const caption = document.createElement('span');
             caption.className = 'scene-cap';

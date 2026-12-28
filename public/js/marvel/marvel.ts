@@ -50,6 +50,7 @@ if( Setting.is_debug ) {
     console.log = (...args: any[]) => { };
 }
 
+import { ArtworkPreload } from '../module/artwork_preload.js';
 import { Lib } from './lib.js';
 import { Setting } from './settings.js';
 Setting
@@ -81,6 +82,9 @@ Button.doShow()
 // Usage
 SwipeDetector.attachSwipeListeners();
 Client.doConnect()
+
+// The cards already on the table come first; the rest of the decks follow.
+window.setTimeout(() => ArtworkPreload.loadCurrentGame(), 4000)
 
 AutoActivate.loadConfig(true)
 

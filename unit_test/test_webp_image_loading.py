@@ -45,7 +45,7 @@ class TestWebPImageLoading(unittest.TestCase):
     def test_set_image_response_uses_the_webp_content_type(self):
         server = object.__new__(GameServerFiles)
         server.HeaderCache = {}
-        request = SimpleNamespace(path="/sets/1. Core Set")
+        request = SimpleNamespace(path="/sets/1. Core Set", headers={})
 
         with patch.object(server_files.Cache, "LoadImage", return_value=WEBP_BYTES):
             response = server.handle_sets_image(request)

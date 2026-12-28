@@ -2,6 +2,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import json
 import unittest
+from unittest.mock import patch
 
 from engine import Engine  # noqa: F401 - establishes the project's import order
 from engine.device.web.game_status import GameStatus
@@ -152,6 +153,15 @@ class TestGameStatusEndpoint(unittest.IsolatedAsyncioTestCase):
         self.assertIn("GameStatus.OnNewGame(new_game)", new_game)
         self.assertIn("GameStatus.OnMove()", sync)
         self.assertIn("GameServerStatus", server)
+
+    def test_a_new_game_records_the_cards_to_load_early(self):
+        with patch.object(GameStatus, "FindCards", return_value=["01113"]) as find_cards:
+            new_game = SimpleNamespace(campaign_json="{}", hero_json=[])
+            GameStatus.OnNewGame(new_game)
+        find_cards.assert_called_once_with(new_game, kind="new_game")
+        self.assertEqual(GameStatus.created_cards, ["01113"])
+        GameStatus.Reset()
+        self.assertEqual(GameStatus.created_cards, [])
 
     def test_the_main_menu_reads_the_status_from_the_game(self):
         project_root = Path(__file__).resolve().parents[1]

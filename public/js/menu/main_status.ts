@@ -1,3 +1,5 @@
+import { ArtworkPreload } from '../module/artwork_preload.js';
+
 interface StatusHero {
     name: string;
     player_id: number;
@@ -16,6 +18,8 @@ class MainStatus {
     static readonly POLL_MS = 8000;
     static readonly QUIET_MS = 2 * 60 * 60 * 1000;
     static readonly CREATED_TTL_MS = 12 * 60 * 60 * 1000;
+
+    private static preloaded_at: number = 0;
 
     static init(): void {
         const version = document.querySelector('#version');
@@ -119,6 +123,7 @@ class MainStatus {
     }
 
     private static showGame(panel: HTMLElement, status: GameStatusAnswer): void {
+        MainStatus.preloadGame(status);
         const waiting = status.state === 'created';
         const quiet_ms = MainStatus.getQuietTime(status);
 
@@ -138,6 +143,17 @@ class MainStatus {
         } else {
             panel.appendChild(MainStatus.buildState('playing', 'Game running'));
         }
+    }
+
+    /** Lets a player who is about to join start loading the cards, once per game. */
+    private static preloadGame(status: GameStatusAnswer): void {
+        const created_at = Math.round(Date.now() / 1000 - (status.created_age_seconds ?? 0));
+        const last = MainStatus.preloaded_at;
+        if (status.created_age_seconds === null || Math.abs(created_at - last) < 5) {
+            return;
+        }
+        MainStatus.preloaded_at = created_at;
+        void ArtworkPreload.loadCurrentGame();
     }
 
     /** The time since the last move, but only once it is long enough to report. */

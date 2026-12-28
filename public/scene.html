@@ -622,6 +622,7 @@ async function createScenarios() {
             }
             else {
                 let img = document.createElement("img");
+                img.loading = "lazy"
                 let data = await getScenario(option.value)
                 let villain = data["villain"]?.[0]
                 let scheme = data["schemes"]?.[0]
@@ -642,7 +643,7 @@ async function createScenarios() {
                 option.title = data.name
                 if( data.scheme_stage ) option.dataset.stage = data.scheme_stage
 
-                img.src = image_name
+                img.src = `/thumbnail/${image_name}`
                 option.appendChild(img)
             }
 
@@ -903,7 +904,8 @@ async function createSets() {
 
         var div = document.createElement("button");
         var img = document.createElement("img");
-        img.src = `${get_name(j['encounters'][0])}`;
+        img.loading = "lazy"
+        img.src = `/thumbnail/${get_name(j['encounters'][0])}`;
         div.setAttribute('data-text', j['encounters'].length)
         div.setAttribute('data-name', text)
         div.setAttribute('data-display', `${j['encounters'][0]} ${text}`)
@@ -2316,7 +2318,7 @@ p:has(#timeout_text) {
                 // heroes[i] = to_string(j)
                 heroes[i] = j
                 size = j['player_deck'].length.toString()
-                e.src = image
+                e.src = `/thumbnail/${image}`
                 e.parentNode.setAttribute('data-text', size)
             }
             catch (err) {

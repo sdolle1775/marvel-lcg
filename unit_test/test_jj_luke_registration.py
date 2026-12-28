@@ -114,7 +114,7 @@ class TestPackRegistration(unittest.TestCase):
             for texture in textures:
                 with self.subTest(texture=texture["path"]):
                     file = ROOT / texture["path"]
-                    response = server.handle_sets_image(SimpleNamespace(path="/sets/" + file.stem))
+                    response = server.handle_sets_image(SimpleNamespace(path="/sets/" + file.stem, headers={}))
                     self.assertEqual(response.content_type, "image/webp")
                     self.assertEqual(response.body, file.read_bytes())
                     self.assertEqual(len(response.body), texture["bytes"])

@@ -4,6 +4,7 @@ from aiohttp import web
 from engine.device.web.game_status import GameStatus
 from engine.device.web.server.server_base import GameServerBase
 
+from engine.task import TaskManager
 from game.render.descriptor.card import CardDescriptor
 from game.render.descriptor.world import WorldDescriptor
 
@@ -51,6 +52,17 @@ class GameServerStatus(GameServerBase):
 
         return web.json_response(answer, headers=self.HeaderCache)
 
+    async def handle_game_artwork(self, request: web.Request) -> web.Response:
+        return web.json_response({'cards': GameStatus.created_cards}, headers={'Cache-Control': 'no-store'})
+
+    async def handle_selection_artwork(self, request: web.Request) -> web.Response:
+        try:
+            selection = await request.json()
+        except Exception:
+            return web.json_response({'error': 'Invalid JSON data'}, status=400)
+        cards = await TaskManager.ToThread(GameStatus.FindCards, selection)
+        return web.json_response({'cards': cards}, headers={'Cache-Control': 'no-store'})
+
     @staticmethod
     def _GetScenarioName(world: 'WorldDescriptor') -> str:
         villains = world.area_villain
@@ -84,3 +96,5 @@ class GameServerStatus(GameServerBase):
     def __init__(self) -> None:
         super().__init__()
         self.AddAwaitGetSecurity('/game_status', self.handle_game_status)
+        self.AddAwaitGetSecurity('/game_artwork', self.handle_game_artwork)
+        self.AddPostSecurity('/selection_artwork', self.handle_selection_artwork)
